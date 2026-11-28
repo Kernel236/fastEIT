@@ -237,22 +237,3 @@ There are two kinds of record, kept apart on purpose:
   only.
 - The tidal volume is the one the ventilator measures, leaks and circuit compression
   included.
-
-## 7. File layout
-
-```
-src/fasteit/
-├── config.py                  PreprocessingConfig: the choices of a study, with their source
-├── models/eit_recording.py    Segment, RecordingContext, EITRecording
-└── preprocessing/
-    ├── cardiac_filter.py      respiratory rate, MDN, moving average, heart rate warnings
-    ├── exclusions.py          device and manual exclusions
-    ├── breaths.py             breath detection
-    ├── breath_quality.py      quality flags
-    ├── lung_mask.py           watershed lung mask
-    ├── regions.py             regions of interest
-    ├── auxiliary.py           pressures, flow, volume and device markers, cleaned, common units
-    ├── breath_pressures.py    PEEP and plateau of each breath
-    ├── tidal_volume.py        inspiratory tidal volume of each breath
-    └── pipeline.py            preprocess()
-```

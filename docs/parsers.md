@@ -108,26 +108,3 @@ images. As an example of what the measurements allow,
 [10.1088/0967-3334/30/6/S03](https://doi.org/10.1088/0967-3334/30/6/S03)). It uses a
 generic circular mesh, not the device's: its images are not those of the `.bin`, and
 the pipeline does not use them.
-
-## 6. File layout
-
-```
-src/fasteit/
-├── models/
-│   ├── base_data.py              BaseData: fields common to every container
-│   ├── reconstructed_data.py     ReconstructedFrameData: images
-│   ├── continuous_data.py        ContinuousSignalData: signals only
-│   └── raw_impedance_data.py     RawImpedanceData: raw measurements
-└── parsers/
-    ├── loader.py                 load_data, load_many, load_folder, the registry
-    ├── detection.py              detect_vendor_and_format: what file is this?
-    ├── base.py                   BaseParser: validate, parse, parse_safe
-    ├── bin_formats.py            the known .bin frame layouts
-    ├── header_formats.py         the known .eit headers
-    ├── errors.py                 ParserError and its subclasses
-    ├── draeger/
-    │   ├── bin/                  DragerBinParser, frame layouts, timestamps
-    │   ├── eit/                  DragerEitParser, header and calibration, GREIT bridge
-    │   └── asc/                  DragerAscParser
-    └── timpel/                   TimpelTabularParser, auxiliary columns
-```

@@ -357,6 +357,27 @@ Minimal coverage for a tabular parser:
 
 ## 4. Where a new device goes
 
-Create `parsers/<vendor>/` like the existing ones ([file layout](parsers.md#6-file-layout)):
-one `<vendor>_parser.py`, one `<vendor>_dtypes.py`, one `__init__.py`. Then follow the
-steps of [section 2](#2-add-a-new-parser).
+Create `parsers/<vendor>/` like the existing ones: one `<vendor>_parser.py`, one
+`<vendor>_dtypes.py`, one `__init__.py`. Then follow the steps of
+[section 2](#2-add-a-new-parser). The files of the parsing layer today:
+
+```
+src/fasteit/
+├── models/
+│   ├── base_data.py              BaseData: fields common to every container
+│   ├── reconstructed_data.py     ReconstructedFrameData: images
+│   ├── continuous_data.py        ContinuousSignalData: signals only
+│   └── raw_impedance_data.py     RawImpedanceData: raw measurements
+└── parsers/
+    ├── loader.py                 load_data, load_many, load_folder, the registry
+    ├── detection.py              detect_vendor_and_format: what file is this?
+    ├── base.py                   BaseParser: validate, parse, parse_safe
+    ├── bin_formats.py            the known .bin frame layouts
+    ├── header_formats.py         the known .eit headers
+    ├── errors.py                 ParserError and its subclasses
+    ├── draeger/
+    │   ├── bin/                  DragerBinParser, frame layouts, timestamps
+    │   ├── eit/                  DragerEitParser, header and calibration, GREIT bridge
+    │   └── asc/                  DragerAscParser
+    └── timpel/                   TimpelTabularParser, auxiliary columns
+```
