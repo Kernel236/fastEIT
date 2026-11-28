@@ -9,9 +9,9 @@ and its ventilator values (PEEP, plateau, driving pressure, tidal volume). The
 segmentation by protocol and the clinical indices (EELI, TIV, GI, CoV, compliance)
 come in the next layers.
 
-The evidence for every choice is in `notebooks/05_preprocessing_choices.ipynb`
+The evidence for every choice is in [notebook 05](notebooks/05_preprocessing_choices.ipynb)
 (11 real recordings); for the pressures of each breath, in
-`notebooks/06_peep_trial_segmentation.ipynb` (four PEEP trials). The EIT steps
+[notebook 06](notebooks/06_peep_trial_segmentation.ipynb) (four PEEP trials). The EIT steps
 reimplement [eitprocessing](https://github.com/EIT-ALIVE/eitprocessing) v1.8.8
 (Somhorst et al., *JOSS* 2026;11(117):8179, DOI: 10.21105/joss.08179) and the tests
 check them against it.
@@ -33,21 +33,19 @@ constants of their modules, with their source.
 | 2 | Device exclusions: frames with missing pixels (filled with the nearest frame), timing errors, gaps in the frame times | `exclusions` | - |
 | 3 | Respiratory rate from the Welch spectrum | `cardiac_filter` | eitprocessing `RateDetection` |
 | 4 | Cardiac step: MDN filter if the user gives the heart rate, otherwise a 0.1 s moving average (the heart is **not** removed) | `cardiac_filter` | Wisse et al., *Physiol Meas* 2024, DOI: 10.1088/1361-6579/ad46e3 |
-| 5 | Breath detection on the sum of all pixels: valley, peak, next valley | `breaths` | eitprocessing `BreathDetection`, gross outliers around the median (notebook 05 §8b) |
-| 6 | Quality flags and exclusions of each breath; `is_valid` = no flag and not excluded | `breath_quality`, `exclusions` | notebook 05 §8 |
-| 7 | Lung mask from the valid breaths: watershed of the TIV and amplitude maps at 15 % of the maximum TIV, islands < 10 pixels removed | `lung_mask` | eitprocessing `WatershedLungspace`, `FilterROIBySize`, pixel timing on the valid breaths without their EELI (notebook 05 §7c) |
-| 8 | Regions of interest inside the mask and their signals | `regions` | notebook 05 §9 |
+| 5 | Breath detection on the sum of all pixels: valley, peak, next valley | `breaths` | eitprocessing `BreathDetection`, gross outliers around the median ([notebook 05](notebooks/05_preprocessing_choices.ipynb) §8b) |
+| 6 | Quality flags and exclusions of each breath; `is_valid` = no flag and not excluded | `breath_quality`, `exclusions` | [notebook 05](notebooks/05_preprocessing_choices.ipynb) §8 |
+| 7 | Lung mask from the valid breaths: watershed of the TIV and amplitude maps at 15 % of the maximum TIV, islands < 10 pixels removed | `lung_mask` | eitprocessing `WatershedLungspace`, `FilterROIBySize`, pixel timing on the valid breaths without their EELI ([notebook 05](notebooks/05_preprocessing_choices.ipynb) §7c) |
+| 8 | Regions of interest inside the mask and their signals | `regions` | [notebook 05](notebooks/05_preprocessing_choices.ipynb) §9 |
 | 9 | Auxiliary signals (pressures, flow, volume, device breath markers): "no data" values as NaN, channels without data left out, not filtered, the same units for every vendor | `auxiliary` | - |
-| 10 | Airway pressures of each breath: PEEP, plateau, driving pressure | `breath_pressures` | notebook 06 §2, §4 |
+| 10 | Airway pressures of each breath: PEEP, plateau, driving pressure | `breath_pressures` | [notebook 06](notebooks/06_peep_trial_segmentation.ipynb) §2, §4 |
 | 11 | Inspiratory tidal volume of each breath | `tidal_volume` | - |
 
 Two changes from eitprocessing keep a change of EELI (a new PEEP, a recalibration) or a
-long artifact from spoiling the whole recording. The timing of each pixel, needed for the
-amplitude map, is found on the valid breaths only and without their EELI, so excluded parts
-count nowhere; eitprocessing uses the whole recording, where a step of EELI can leave most
-of the lung out of the mask. Gross outliers are found around the median of the signal, not
-its mean, which an artifact on a few percent of the recording can move enough to make every
-sample invalid.
+long artifact from spoiling the whole recording: the timing of each pixel is found on the
+valid breaths only, without their EELI (a step of EELI could leave most of the lung out of
+the mask: [notebook 05](notebooks/05_preprocessing_choices.ipynb) §7c), and gross outliers
+are found around the median of the signal, not its mean (§8b).
 
 There is one lung mask per recording, from the valid breaths of the whole recording:
 `preprocess()` does not know the phases. When a recording holds more than the part to
@@ -103,13 +101,9 @@ sensor cancels in the driving pressure:
 - **start of inspiration**: the last minimum of the pressure before its steepest rise,
   searched near the EIT valley;
 - **PEEP**: the median pressure in the 0.2 s before it;
-- **start of expiration**: the start of the last large fall of the pressure that
-  starts before it comes back near PEEP. A fall is large when it brings the
-  pressure down towards PEEP (counting only the part above PEEP + 2) at least a quarter
-  as much as the largest fall after the peak. So the fall from the peak (resistive
-  pressure), which can be steeper than the expiration, a slow end of expiration and a
-  dip below PEEP after it never move it. It is the start of the fall, not its steepest
-  point, so that an expiration that speeds up does not put the reading on the fall;
+- **start of expiration**: the start of the last large fall of the pressure towards PEEP,
+  not the fall from the peak (resistive pressure) nor a slow end of the expiration
+  ([notebook 06](notebooks/06_peep_trial_segmentation.ipynb) §4; the rule in detail is in `breath_pressures`);
 - **plateau**: the median pressure from 0.25 to 0.05 s before the start of
   expiration, never in the first 0.15 s after the peak, only after an end-inspiratory
   hold of at least 0.2 s (ventilators often set 0.2-0.3 s; a short hold gives a
@@ -125,15 +119,11 @@ as `start_time`), NaN without a reading and for the values computed by the venti
 which are not read on a curve. `plot_pressure_readings()` draws them
 ([review figures](review.md)).
 
-The tidal volume is read in a window from half an expiration before the EIT breath
-(but not before the middle of the expiration before) to the middle of its own
-expiration, so that it holds the whole inspiration even when the EIT valley falls a
-little after the start of the inspiratory flow, and nothing of the inspirations around
-it. On the flow curve only the run of inspiratory flow around its peak is integrated,
-so that noise and cardiac oscillations around zero flow are not counted. In volume
-control it is the volume delivered, the one set on the ventilator. If the flow does
-not rise during the EIT inspiration of most breaths (inspiration recorded as
-negative), the log gives a warning.
+The tidal volume is read around each EIT breath, wide enough to hold the whole
+inspiration and nothing of the breaths around it; on the flow curve only the inspiratory
+flow around its peak is integrated, so that noise around zero flow is not counted. In
+volume control it is the volume delivered. If the flow does not rise during the EIT
+inspiration of most breaths (inspiration recorded as negative), the log gives a warning.
 
 A tidal volume typed by the user for the whole recording goes in
 `RecordingContext.tidal_volume_ml`: the volume set in volume control, or the mean on

@@ -9,7 +9,7 @@ pressure and tidal volume. It is still preparation of the data: the clinical ind
 The PEEP, plateau and tidal volume of each breath are read in layer 2
 ([`preprocessing.md`](preprocessing.md), section 3), in cmH2O and mL for every
 vendor. The evidence for the pressure readings and the step detection is in
-`notebooks/06_peep_trial_segmentation.ipynb` (four decremental PEEP trials from two
+[notebook 06](notebooks/06_peep_trial_segmentation.ipynb) (four decremental PEEP trials from two
 patients). The 15 s left out after each change, the 10 (at least 5) breaths analysed
 and the 0.5 cmH2O tolerance are protocol choices.
 
@@ -61,7 +61,7 @@ control, where it is set), and so can the tidal volume,
 every patient, while the measured level is noisy and in cmH2O (10 mbar set on a Dräger
 ventilator is 10.2 cmH2O). Each step gets the nearest PEEP level of the protocol, given
 as `SegmentationConfig(peep_levels=(16, 14, 12, 10, 8, 6, 4, 2, 0))`, after removing the
-offset common to all steps (in a trial of notebook 06 every step read 0.6 cmH2O above the
+offset common to all steps (in a trial of [notebook 06](notebooks/06_peep_trial_segmentation.ipynb) every step read 0.6 cmH2O above the
 set level, and 1.1 cmH2O at PEEP 0, nearer to 2 than to 0). A step more than
 `step_threshold` (half of the step of the protocol) from every level gets none, with a
 warning; without the levels of the protocol `peep_set` is empty. `peep_set` is the level to compare

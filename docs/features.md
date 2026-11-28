@@ -7,7 +7,7 @@ region, and a summary. The tables are ready for a database or for statistical an
 (patient, position, side in park bench) is joined at the time of the analysis, the
 recording does not need to know it.
 
-The definitions and the evidence are in `notebooks/07_clinical_indices.ipynb` (11 tidal
+The definitions and the evidence are in [notebook 07](notebooks/07_clinical_indices.ipynb) (11 tidal
 recordings, four PEEP trials); on the four trials the functions below give the crossing
 PEEP, the best PEEP and the change of EELI in mL of the notebook.
 
