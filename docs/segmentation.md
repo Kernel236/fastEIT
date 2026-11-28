@@ -13,26 +13,13 @@ vendor. The evidence for the pressure readings and the step detection is in
 patients). The 15 s left out after each change, the 10 (at least 5) breaths analysed
 and the 0.5 cmH2O tolerance are protocol choices.
 
-## 1. Entry point
+## 1. Steps placed by hand
 
-```python
-from fasteit.models import RecordingContext, Segment
-from fasteit.parsers.loader import load_data
-from fasteit.preprocessing import preprocess
-from fasteit.segmentation import segment_peep_trial
-
-context = RecordingContext(protocol="peep_trial", tidal_volume_ml=450)  # Vt optional
-recording = preprocess(load_data("peep_trial.bin"), context=context)
-trial = segment_peep_trial(recording)
-
-trial.steps              # one row per PEEP step: level, breaths, driving pressure, Vt
-trial.analysed_breaths   # the breaths to analyse, with PEEP, plateau, driving pressure
-print("\n".join(trial.log))
-```
-
-Without a pressure signal (or to choose the breaths yourself) the steps are placed by
-hand: for each step, a segment around the breaths to analyse (e.g. the 10 stable breaths
-chosen on the figure), with the PEEP level of the step (cmH2O):
+The steps are found from the airway pressure (section 2; in use in
+[analyse a recording](guide/analyse.md#2-a-peep-trial)). Without a pressure signal, or to
+choose the breaths yourself, they are placed by hand: for each step, a segment around the
+breaths to analyse (e.g. the 10 stable breaths chosen on the figure), with the PEEP level of
+the step (cmH2O):
 
 ```python
 steps = [

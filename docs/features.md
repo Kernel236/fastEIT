@@ -11,45 +11,13 @@ The definitions and the evidence are in `notebooks/07_clinical_indices.ipynb` (1
 recordings, four PEEP trials); on the four trials the functions below give the crossing
 PEEP, the best PEEP and the change of EELI in mL of the notebook.
 
-Steps for a user: [analyse a recording](guide/analyse.md).
+## 1. Where the values are
 
-## 1. Entry points
-
-```python
-from fasteit.config import AnalysisConfig, SegmentationConfig
-from fasteit.features import peep_trial_features, tidal_features
-from fasteit.models import RecordingContext, Segment
-from fasteit.parsers.loader import load_data
-from fasteit.preprocessing import preprocess
-from fasteit.segmentation import segment_peep_trial
-
-# A recording at one setting (or the tidal phase of a longer one).
-recording = preprocess(load_data("patient01.bin"),
-                       context=RecordingContext(tidal_volume_ml=450))  # Vt optional
-tidal = tidal_features(recording)            # or phase=Segment(0, 300, category="phase", label="tidal")
-tidal.breaths    # one row per breath
-tidal.regions    # one row per breath and region
-tidal.summary    # median and quartiles over the valid breaths, by region and index
-
-# A PEEP trial, with the PEEP levels of its protocol and the two levels of R/I.
-context = RecordingContext(protocol="peep_trial", tidal_volume_ml=450)
-protocol = SegmentationConfig(peep_levels=(16, 14, 12, 10, 8, 6, 4, 2, 0))
-trial = segment_peep_trial(preprocess(load_data("peep_trial.bin"), context=context),
-                           protocol)
-features = peep_trial_features(trial, AnalysisConfig(ri_peep_high=14, ri_peep_low=4))
-features.steps          # one row per PEEP step
-features.step_regions   # one row per step and region
-features.summary        # crossing PEEP, best PEEP, R/I (global and by region)
-```
-
-The object holds everything: `features.trial.steps` (driving pressure and tidal volume of
-each step, breaths analysed), `features.trial.breaths` (step of each breath),
-`features.trial.recording.breaths` (times, quality flags, PEEP, plateau, driving
-pressure, measured tidal volume). Each value is stored once: the tables of layer 3 have
-the keys (`breath_id`, `step`, `peep`, `region`) and what layer 3 computes, and are
-joined on the keys with the tables before them. The flat tables with everything in one
-row per breath and per step, for statistical analysis and databases, are made by layer 4
-([`export.md`](export.md)).
+[Analyse a recording](guide/analyse.md) shows `tidal_features()` and `peep_trial_features()`
+in use. Each value is stored once: the tables of layer 3 hold the keys (`breath_id`, `step`,
+`peep`, `region`) and what layer 3 computes; what layers 2 and 2b measured is reached from
+the same object (`features.trial.steps`, `features.trial.recording.breaths`). The export
+joins them into flat tables, one row per breath and per step ([export](export.md)).
 
 ## 2. Indices of a breath
 

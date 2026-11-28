@@ -16,34 +16,14 @@ reimplement [eitprocessing](https://github.com/EIT-ALIVE/eitprocessing) v1.8.8
 (Somhorst et al., *JOSS* 2026;11(117):8179, DOI: 10.21105/joss.08179) and the tests
 check them against it.
 
-## 1. Entry point
+## 1. Inputs
 
-```python
-from fasteit.config import PreprocessingConfig
-from fasteit.models import RecordingContext, Segment
-from fasteit.parsers.loader import load_data
-from fasteit.preprocessing import preprocess
-
-raw = load_data("patient01.bin")
-recording = preprocess(
-    raw,                                             # never modified
-    config=PreprocessingConfig(heart_rate_bpm=85),   # the choices of a study, with their source
-    exclusions=[Segment(120, 180, label="cough")],   # parts chosen by the user
-    context=RecordingContext(
-        patient_id="PZ01",
-        protocol="tidal",
-        tidal_volume_ml=450,                         # optional: e.g. set in volume control
-    ),
-)
-```
-
-The same inputs always give the same output, so an application only needs to store
-the inputs (file, config, exclusions, context) and can recompute the rest.
-`PreprocessingConfig` is frozen: to change a parameter make a new one, e.g.
-`dataclasses.replace(config, heart_rate_bpm=80)`. It holds the choices a study may change
-(heart rate, quality flags, lung mask threshold, exclusion margin); the details of the
-methods taken from eitprocessing or fixed by the evidence are constants of their modules,
-with their source.
+`preprocess(raw, config, exclusions, context)`, in use in [analyse a recording](guide/analyse.md).
+The same inputs always give the same output, so an application only needs to store them
+(file, config, exclusions, context) and can recompute the rest. `PreprocessingConfig` holds
+the choices a study may change (heart rate, quality flags, lung mask threshold, exclusion
+margin); the details of the methods taken from eitprocessing or fixed by the evidence are
+constants of their modules, with their source.
 
 ## 2. Steps
 

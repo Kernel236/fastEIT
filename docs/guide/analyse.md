@@ -33,6 +33,8 @@ tidal = tidal_features(recording)
 **Optional inputs.** Without `heart_rate_bpm` the cardiac component is not removed (a
 0.1 s moving average only). Without a tidal volume (typed, or measured on the ventilator
 curves) the values in mL stay empty and compliance is in EIT units only.
+`PreprocessingConfig` cannot be changed once made: for another value make a new one, e.g.
+`dataclasses.replace(config, heart_rate_bpm=80)`.
 
 ## 2. A PEEP trial
 
