@@ -84,6 +84,10 @@ There is one lung mask per recording, from the valid breaths of the whole record
 analyse (a baseline before a PEEP trial, a part at another setting), exclude what is
 outside it if the mask must come from that part only.
 
+![Mean TIV map, the lung mask drawn on it, and the four quarters of the halves of the lung](assets/lung_mask_regions.png)
+
+*Patient A, supine PEEP trial; images seen from the feet, ventral on top, the patient's right on the left.*
+
 Breaths are **flagged, never removed**: the clinician decides what to use. Every
 exclusion is widened by 0.5 s on each side (`exclusion_margin_seconds`) and a breath that
 touches it is excluded. In the later layers a breath belongs to a phase or a PEEP step
@@ -142,6 +146,8 @@ sensor cancels in the driving pressure:
   plateau slightly overestimated). In pressure control the flat inspiratory pressure
   is read the same way;
 - **driving pressure** = plateau - PEEP. The peak pressure is never used instead.
+
+![Five breaths of a PEEP trial: the PEEP reading in blue, the plateau reading in orange](assets/pressure_readings.png)
 
 Where each was read, to check the method on the curve: `peep_from`, `peep_to`,
 `plateau_from`, `plateau_to` (seconds, from included to excluded, on the same time axis
