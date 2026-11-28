@@ -25,7 +25,12 @@ pip install git+https://github.com/Kernel236/fastEIT.git                        
 ```
 
 A study, or an app built on fastEIT, should install a fixed version: its results then do not change when the
-library does. Python 3.10 to 3.14.
+library does. Python 3.10 to 3.14. For development (tests, linting, the site):
+
+```bash
+git clone https://github.com/Kernel236/fastEIT.git && cd fastEIT
+pip install -e ".[dev,docs]"
+```
 
 ## From a file to the tables
 
@@ -66,11 +71,9 @@ are checked against it.
 Alpha: the pipeline from a file to the tables is complete and tested; names and tables
 may still change before 1.0.
 
-`.eit` files can be reconstructed with pyEIT through `reconstruct_greit()` (optional:
-`pip install "fasteit[pyeit] @ git+https://github.com/Kernel236/fastEIT.git"`; GREIT,
-Adler et al., *Physiol. Meas.* 2009, DOI: 10.1088/0967-3334/30/6/S03). This bridge is
-experimental: it uses a generic circular mesh, and its images do not match the Dräger
-reconstruction stored in `.bin` files.
+Dräger `.eit` files (raw measurements) are read but not analysed; an experimental
+reconstruction through pyEIT is described on the
+[parsers page](https://kernel236.github.io/fastEIT/latest/parsers/).
 
 ## Contributing
 
