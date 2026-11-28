@@ -123,7 +123,10 @@ Look at the figure before trusting the numbers: if a stretch of unstable breaths
 analysed, exclude it and preprocess again ([review figures](../review.md)). Then read the
 logs (`recording.log`, `trial.log`, `features.log`): a recording with all it needs and no
 problem has only checks (`OK:`) and facts; each `WARNING:` says what is missing or wrong
-and what it changes.
+and what it changes, once, where it is found. These logs belong to the result and are
+exported with it ([export](../export.md)). The technical messages of the library go
+through Python `logging` (loggers `fasteit.*`), which fastEIT never configures: the script
+or the application decides where they go, e.g. `logging.basicConfig(level=logging.INFO)`.
 
 ## 5. Save the tables
 
