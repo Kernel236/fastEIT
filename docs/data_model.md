@@ -135,23 +135,7 @@ and does not re-reconstruct them.
 ## 5. From a file to the clinical indices
 
 Each layer returns one object that holds the object of the layer before it, so the last
-one holds everything:
-
-```
-Dräger .bin, Timpel .csv / .txt / .asc
- └─ load_data() ───────────► ReconstructedFrameData   layer 1: the file as it is (32x32 images)
-     └─ preprocess() ──────► EITRecording             layer 2: the measured breaths
-          ├─ tidal_features() ───────► TidalFeatures       layer 3: indices
-          └─ segment_peep_trial() ───► PeepTrial           layer 2b: PEEP steps
-               └─ peep_trial_features() ► PeepTrialFeatures  layer 3: indices
-                    └─ recording_tables() ► tables, CSV        layer 4: export
-```
-
-The pipeline starts from reconstructed images. A Dräger `.eit` file holds the raw
-measurements (`RawImpedanceData`, 208 transimpedances per frame) and needs a
-reconstruction first; a Dräger `.asc` export holds signals only (`ContinuousSignalData`)
-and has no images ([parsers](parsers.md)).
-
+one holds everything (the chain of the layers is on the [home page](index.md)).
 Each value is stored once, in the table of the layer that produces it; tables are joined
 on `breath_id`, `step` (with `peep`) and `region`.
 
@@ -167,9 +151,9 @@ on `breath_id`, `step` (with `peep`) and `region`.
 | `TidalFeatures.breaths`, `PeepTrialFeatures.breaths` | breath | EELI, TIV, GI, centre of ventilation, respiratory rate, tidal volume used, compliance (EIT units and mL/cmH2O) |
 | `...Features.regions` | breath and region | EELI, TIV, share, TIV in mL, compliance (EIT units and mL/cmH2O) |
 | `PeepTrialFeatures.steps` | step | medians of the analysed breaths, compliance and % of the best, collapse, overdistension, changes vs the previous and the first step |
-| `PeepTrialFeatures.step_regions` | step and region | the regional values of each step |
+| `PeepTrialFeatures.step_regions` | step and region | the regional values of each step, Costa collapse and overdistension as % of the region |
 | `TidalFeatures.summary` | region and index | median and quartiles over the valid breaths |
-| `PeepTrialFeatures.summary` | region and feature | crossing PEEP, best PEEP, R/I steps (global), R/I and recruited volume (global and by region) |
+| `PeepTrialFeatures.summary` | region and feature | crossing PEEP, best PEEP, R/I steps (global), R/I and recruited volume (global and by region), weight of each region in Costa |
 | `PeepTrialFeatures.config` | - | `AnalysisConfig` used (R/I levels) |
 
 Layer 4 joins them into flat tables, one row per breath or step with everything, keyed
