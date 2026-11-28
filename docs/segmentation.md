@@ -13,15 +13,6 @@ vendor. The evidence for the pressure readings and the step detection is in
 patients). The 15 s left out after each change, the 10 (at least 5) breaths analysed
 and the 0.5 cmH2O tolerance are protocol choices.
 
-1. [Entry point](#1-entry-point)
-2. [Steps](#2-steps)
-3. [Driving pressure and tidal volume of each step](#3-driving-pressure-and-tidal-volume-of-each-step)
-4. [Recordings with more than one protocol](#4-recordings-with-more-than-one-protocol)
-5. [Output](#5-output)
-6. [Limits](#6-limits)
-
----
-
 ## 1. Entry point
 
 ```python
@@ -167,5 +158,3 @@ Dräger mbar, 1 mbar = 1.02 cmH2O). The channels they come from are
 - Real recordings are decremental trials in volume control with an end-inspiratory
   pause and the Dräger PressurePod; other ventilation modes and pressure sources are
   tested on synthetic data only.
-
-*Research use only - not a medical device.*

@@ -4,12 +4,6 @@ One recording, from the file to the tables, with the functions of each step call
 after the other. Every value is in the objects and in the exported tables; nothing has
 to be computed by hand.
 
-1. [A tidal recording](#1-a-tidal-recording)
-2. [A PEEP trial](#2-a-peep-trial)
-3. [A recording with two parts](#3-a-recording-with-two-parts)
-4. [Check the result](#4-check-the-result)
-5. [Save the tables](#5-save-the-tables)
-
 ## 1. A tidal recording
 
 ```python

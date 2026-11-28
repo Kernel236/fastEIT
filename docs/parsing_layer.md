@@ -3,13 +3,6 @@
 How to add what the parsing layer does not read yet. How a file is recognised and read
 is in [parsers](parsers.md); every step below plugs into that flow.
 
-1. [Add a new Dräger `.bin` frame size](#1-add-a-new-dräger-bin-frame-size)
-2. [Add a new parser](#2-add-a-new-parser)
-3. [Testing checklist](#3-testing-checklist)
-4. [Where a new device goes](#4-where-a-new-device-goes)
-
----
-
 ## 1. Add a new Dräger `.bin` frame size
 
 If a new PulmoVista firmware introduces a new frame layout (e.g., 4406
@@ -367,5 +360,3 @@ Minimal coverage for a tabular parser:
 Create `parsers/<vendor>/` like the existing ones ([file layout](parsers.md#6-file-layout)):
 one `<vendor>_parser.py`, one `<vendor>_dtypes.py`, one `__init__.py`. Then follow the
 steps of [section 2](#2-add-a-new-parser).
-
-*Research use only - not a medical device.*

@@ -6,14 +6,6 @@ analysis objects each value is stored once, in the table of the step that comput
 here the tables are joined, so that a breath or a PEEP step is one row with everything.
 Only recordings that can be analysed (Dräger `.bin`, Timpel) have tables.
 
-1. [Entry point](#1-entry-point)
-2. [Keys: patient, recording, phase](#2-keys-patient-recording-phase)
-3. [Tables](#3-tables)
-4. [Column names](#4-column-names)
-5. [CSV files](#5-csv-files)
-
----
-
 ## 1. Entry point
 
 ```python

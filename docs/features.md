@@ -13,14 +13,6 @@ PEEP, the best PEEP and the change of EELI in mL of the notebook.
 
 Steps for a user: [analyse a recording](guide/analyse.md).
 
-1. [Entry points](#1-entry-points)
-2. [Indices of a breath](#2-indices-of-a-breath)
-3. [Tidal recordings](#3-tidal-recordings)
-4. [PEEP trials](#4-peep-trials)
-5. [Limits](#5-limits)
-
----
-
 ## 1. Entry points
 
 ```python
@@ -218,5 +210,3 @@ first step has no analysed breaths, the changes vs the first step are NaN.
   PEEP.
 - One lung mask for the whole recording: GI is not comparable with cut-offs computed on
   other masks.
-
-*Research use only - not a medical device.*

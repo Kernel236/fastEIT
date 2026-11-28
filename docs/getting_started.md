@@ -56,5 +56,3 @@ user guide goes through the steps: [analyse a recording](guide/analyse.md) (both
 protocols), [cut a recording](guide/segments.md), [review figures](review.md) and
 [export the tables](export.md). How each layer works is under "How it works"
 ([data model](data_model.md)).
-
-*Research use only - not a medical device.*

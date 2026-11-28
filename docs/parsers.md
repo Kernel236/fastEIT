@@ -6,15 +6,6 @@ value: the "no data" values, the units of the device and the timestamps stay as 
 file, and the preprocessing layer cleans them. Large `.bin` and `.eit` files are
 memory-mapped: the frames are read from disk when they are used.
 
-1. [Entry point](#1-entry-point)
-2. [Steps](#2-steps)
-3. [Output](#3-output)
-4. [More than one file](#4-more-than-one-file)
-5. [The `.eit` file](#5-the-eit-file)
-6. [File layout](#6-file-layout)
-
----
-
 ## 1. Entry point
 
 ```python
@@ -140,5 +131,3 @@ src/fasteit/
     │   └── asc/                  DragerAscParser
     └── timpel/                   TimpelTabularParser, auxiliary columns
 ```
-
-*Research use only - not a medical device.*

@@ -16,16 +16,6 @@ reimplement [eitprocessing](https://github.com/EIT-ALIVE/eitprocessing) v1.8.8
 (Somhorst et al., *JOSS* 2026;11(117):8179, DOI: 10.21105/joss.08179) and the tests
 check them against it.
 
-1. [Entry point](#1-entry-point)
-2. [Steps](#2-steps)
-3. [Ventilator values of each breath](#3-ventilator-values-of-each-breath)
-4. [Output](#4-output)
-5. [Logs](#5-logs)
-6. [Limits](#6-limits)
-7. [File layout](#7-file-layout)
-
----
-
 ## 1. Entry point
 
 ```python
@@ -266,5 +256,3 @@ src/fasteit/
     ├── tidal_volume.py        inspiratory tidal volume of each breath
     └── pipeline.py            preprocess()
 ```
-
-*Research use only - not a medical device.*
