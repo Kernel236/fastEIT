@@ -145,3 +145,7 @@ Dräger mbar, 1 mbar = 1.02 cmH2O). The channels they come from are
 - Real recordings are decremental trials in volume control with an end-inspiratory
   pause and the Dräger PressurePod; other ventilation modes and pressure sources are
   tested on synthetic data only.
+- A step needs 3 breaths in a row at its level to be found: a shorter one (e.g. 2 breaths
+  at a level of the protocol) falls in a step next to it, where its breaths are not
+  analysed (their PEEP is not that of the step); with the levels of the protocol the log
+  says that the level has no step. Place such a step by hand.
