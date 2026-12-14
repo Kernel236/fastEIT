@@ -1,4 +1,4 @@
-"""Tests for ReconstructedFrameData dataclass (Task 0.5.2, updated Task 1.2.1)."""
+"""Tests for the ReconstructedFrameData dataclass."""
 
 import numpy as np
 import pytest

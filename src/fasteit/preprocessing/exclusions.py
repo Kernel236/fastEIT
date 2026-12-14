@@ -4,7 +4,7 @@ Exclusions come from the user (``source="manual"``) or from the device
 (``source="device"``: frames with a timing error or with missing pixel data). They
 are widened by a margin, because the forward-backward filters spread an artifact
 over the neighbouring samples, and a breath that touches an exclusion is marked
-``excluded``: it stays in the breath table (fastEIT design decision D5).
+``excluded``: it stays in the breath table, flagged, never removed.
 
 Frames with missing pixel data are also filled with the nearest valid frame, so that
 the filters can run on a continuous signal; the filled frames are excluded.

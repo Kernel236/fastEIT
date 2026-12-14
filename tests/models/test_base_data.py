@@ -1,4 +1,4 @@
-"""Tests for BaseData dataclass (Task 0.5.2)."""
+"""Tests for the BaseData dataclass."""
 
 import numpy as np
 

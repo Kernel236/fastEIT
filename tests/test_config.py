@@ -1,4 +1,4 @@
-"""Tests for Config dataclasses (Task 0.6.1)."""
+"""Tests for the Config dataclasses."""
 
 import dataclasses
 

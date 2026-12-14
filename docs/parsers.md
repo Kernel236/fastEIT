@@ -91,7 +91,7 @@ one bad file does not stop the others.
 from fasteit.parsers.loader import load_folder, load_many
 
 recordings = load_many(["patient01.bin", "patient02.bin"])
-all_bin = load_folder("/data/session01/", pattern="*.bin")
+all_bin = load_folder("/data/study/", pattern="*.bin")
 recursive = load_folder("/data/", pattern="**/*.bin")
 ```
 

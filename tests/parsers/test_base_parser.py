@@ -1,4 +1,4 @@
-"""Tests for BaseParser ABC (Task 0.5.1)."""
+"""Tests for the BaseParser ABC."""
 
 from pathlib import Path
 

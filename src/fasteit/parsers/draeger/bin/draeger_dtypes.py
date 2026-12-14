@@ -5,10 +5,9 @@ Each .bin file is a flat sequence of frames. Two frame sizes exist:
 - 4382 bytes: extended format with PressurePod
     (FRAME_EXT_DTYPE, +24 bytes = 6 extra Medibus fields)
 
-Layout confirmed from three independent sources:
+Layout confirmed from two independent sources:
 1. EIDORS read_draeger_bin (MATLAB, GPL - format study only, no code copied)
 2. eitprocessing draeger.py v1.8.7 (Apache-2.0; unchanged in v1.8.8)
-3. Shared professional MATLAB analysis scripts
 """
 
 from __future__ import annotations

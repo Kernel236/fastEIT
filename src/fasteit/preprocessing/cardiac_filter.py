@@ -92,10 +92,9 @@ def moving_average(signals: np.ndarray, fs: float, seconds: float) -> np.ndarray
     """Centred moving average along the time axis (axis 0).
 
     Fallback used when no heart rate is available (section 5c of the evidence
-    notebook). Same idea as the MATLAB ``smooth()`` of the original analysis
-    scripts, but with the width in seconds. It is a smoothing, not a cardiac filter:
-    a 100/min cardiac oscillation keeps about 96 % of its amplitude at 50 Hz and
-    about 91 % at 20 Hz with a 0.1 s window.
+    notebook). Same idea as MATLAB ``smooth()``, but with the width in seconds. It is
+    a smoothing, not a cardiac filter: a 100/min cardiac oscillation keeps about 96 %
+    of its amplitude at 50 Hz and about 91 % at 20 Hz with a 0.1 s window.
 
     Args:
         signals: Array with time on axis 0, e.g. pixels of shape (N, 32, 32) or a
