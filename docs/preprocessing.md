@@ -54,7 +54,7 @@ outside it if the mask must come from that part only.
 
 ![Mean TIV map, the lung mask drawn on it, and the four quarters of the halves of the lung](assets/lung_mask_regions.png)
 
-*Patient A, supine PEEP trial; images seen from the feet, ventral on top, the patient's right on the left.*
+*A supine PEEP trial; images seen from the feet, ventral on top, the patient's right on the left.*
 
 Breaths are **flagged, never removed**: the clinician decides what to use. Every
 exclusion is widened by 0.5 s on each side (`exclusion_margin_seconds`) and a breath that

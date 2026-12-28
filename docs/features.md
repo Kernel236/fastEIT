@@ -111,7 +111,7 @@ the patient's).
 
 ![Costa collapse and overdistension of a supine PEEP trial, for the whole lung with its crossing PEEP and for the ventral and dorsal halves](assets/costa_curves.png)
 
-*Patient A, supine: the dorsal half collapses at low PEEP, the ventral half overdistends at high PEEP.*
+*A supine PEEP trial: the dorsal half collapses at low PEEP, the ventral half overdistends at high PEEP.*
 
 The summary is a long table (`region`, `feature`, `value`):
 
