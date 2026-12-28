@@ -56,8 +56,8 @@ measured on the ventilator curves.
 
 ## 4. PEEP trials
 
-`peep_trial_features(trial)` gives the indices of every breath (with `peep_step` and
-`analysed`) and, for each step, from its analysed breaths:
+`peep_trial_features(trial)` gives the indices of every breath (the step of each breath and
+whether it was analysed are in `trial.breaths`) and, for each step, from its analysed breaths:
 
 | Column | Definition |
 |--------|------------|
@@ -115,8 +115,9 @@ every step has one, otherwise on the PEEP of the steps.
 given in `AnalysisConfig` (`ri_peep_high`, `ri_peep_low`): 15 and 5 in the original
 method, for example 14 and 4 in a trial with steps of 2 from 16. The steps are those at the
 two levels, never the nearest ones, so that every patient uses the same pair; without
-exactly one step at each level there is no R/I (a warning). The drop of PEEP is the
-measured one (`peep`).
+exactly one step at each level there is no R/I (a warning). The drop of PEEP is computed
+on `peep`: measured for the steps found from the pressure, typed for the steps placed by
+hand.
 
 ```
 dEELV = (EELI_high - EELI_low) x Vt_low / TIV_low        (Wang 2020)

@@ -47,7 +47,8 @@ hold counts only if its breath is inside the segment.
 given as `SegmentationConfig(peep_levels=(16, 14, 12, 10, 8, 6, 4, 2, 0))`, after removing
 the offset common to all steps (10 mbar set on a Dräger ventilator reads 10.2 cmH2O). It is
 the level to compare steps between patients; `peep` stays the measured one. A step far from
-every level gets none, and a level with no step gives a warning.
+every level gets none; a level of the protocol between the highest and the lowest step
+found that has no step gives a warning.
 
 ## 3. Driving pressure and tidal volume of each step
 

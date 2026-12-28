@@ -2,8 +2,12 @@
 
 Orientation of Draeger images (PulmoVista 500 instructions for use): seen from the
 feet, like a CT slice. Row 0 is ventral; column 0 is the patient's RIGHT, column 31
-the patient's left. Consistent with the power at the heart rate per pixel
-(notebooks/05_preprocessing_choices.ipynb, section 9). Verified on Draeger only.
+the patient's left. Checked on a clinical fact, not on the power at the heart rate
+per pixel, which does not prove it (notebooks/05_preprocessing_choices.ipynb,
+section 9): in the park bench PEEP trials, at low PEEP the ventilation goes to the
+upper lung, and the half called right gains it in the patient lying on the left side
+and loses it in the patient lying on the right side
+(notebooks/07_clinical_indices.ipynb, section 3). Verified on Draeger only.
 
 Regions (section 9):
 - ventral/dorsal halves and four layers are cut on the vertical extent of the lung

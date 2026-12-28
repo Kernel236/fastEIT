@@ -66,7 +66,9 @@ Only Dräger `.bin` and Timpel files (reconstructed images) can be cut and analy
   the edge of a phase or of a step is left out.
 - **Exclusions are widened by 0.5 s on each side** (filters spread an artifact over the
   next samples), and every breath that touches them is excluded. To exclude one breath
-  only, use a short interval around its peak, not the whole breath.
+  only, use a short interval around its peak, not the whole breath; with an inspiration
+  shorter than about 0.5 s the widened interval reaches the breath before, which is
+  excluded too.
 - **Excluding is not cutting**: the signal stays whole, with its original times, and the
   excluded breaths stay in the tables marked `excluded`.
 - **A step placed by hand is the selection of breaths to analyse**: all its valid breaths,
