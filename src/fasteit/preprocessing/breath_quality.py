@@ -1,7 +1,7 @@
 """Quality flags of the detected breaths.
 
-Flags mark a breath, they never remove it: the clinician decides (fastEIT design
-decision D5). Thresholds and the evidence for them are in
+Flags mark a breath, they never remove it: the clinician decides. Thresholds and the
+evidence for them are in
 notebooks/05_preprocessing_choices.ipynb, section 8; they are fastEIT choices, not
 taken from a paper.
 

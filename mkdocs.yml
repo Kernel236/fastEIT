@@ -4,7 +4,7 @@ site_url: https://kernel236.github.io/fastEIT/
 repo_url: https://github.com/Kernel236/fastEIT
 repo_name: Kernel236/fastEIT
 edit_uri: edit/dev/docs/
-copyright: Research use only - not a medical device
+copyright: Copyright 2026 Riccardo Del Signore - Apache License 2.0 - research use only, not a medical device
 
 theme:
   name: material
@@ -42,6 +42,7 @@ nav:
       - Cut a recording: guide/segments.md
       - Review figures: review.md
       - Export for statistical analysis: export.md
+      - How to cite: citing.md
   - How it works:
       - Data model: data_model.md
       - Parsers (layer 1): parsers.md
@@ -50,7 +51,7 @@ nav:
       - Clinical indices (layer 3): features.md
   - API reference:
       - api/index.md
-      - Parsers: api/parsers.md
+      - Reading files: api/parsers.md
       - Models: api/models.md
       - Preprocessing: api/preprocessing.md
       - Segmentation: api/segmentation.md
@@ -60,6 +61,7 @@ nav:
       - Configuration: api/config.md
   - Development:
       - Extend the parsers: parsing_layer.md
+      - Building blocks: building_blocks.md
       - Contributing: contributing.md
       - License: license.md
 

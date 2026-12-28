@@ -1,5 +1,3 @@
 # PEEP trial segmentation (layer 2b)
 
-::: fasteit.segmentation.pipeline
-
-::: fasteit.segmentation.peep_steps
+::: fasteit.segmentation.pipeline.segment_peep_trial

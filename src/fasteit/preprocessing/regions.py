@@ -8,9 +8,9 @@ the patient's left. Consistent with the power at the heart rate per pixel
 Regions (section 9):
 - ventral/dorsal halves and four layers are cut on the vertical extent of the lung
   (first to last row of the mask), not on the image, so "dorsal" is always the
-  dorsal part of that lung wherever the lungs sit in the image. Same approach as
-  the ``createSummersROIs.m`` script of the original MATLAB analysis; the published
-  source of this approach is still to be found;
+  dorsal part of that lung wherever the lungs sit in the image (studies that cut the
+  image in two equal halves, e.g. Jonkman et al., Am J Respir Crit Care Med 2023, DOI:
+  10.1164/rccm.202212-2300OC, give other values);
 - right/left halves are split at the image midline (between columns 15 and 16),
   the sternum-spine axis with the belt centred on the patient;
 - quadrants = ventral/dorsal x right/left;

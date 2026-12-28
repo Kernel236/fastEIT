@@ -110,9 +110,9 @@ def reconstruct_greit(
     two NIV interfaces in the same patient), all files must share the same external
     reference so that ``global_signal[end_exp]`` is on the same absolute scale::
 
-        # Record a stable baseline at the start of the session (before any
-        # intervention). Use its end-expiratory mean as the reference for all
-        # subsequent recordings in that session.
+        # Record a stable baseline before any intervention and use its
+        # end-expiratory mean as the reference for all the later recordings of the
+        # same patient.
         ref = data_baseline.measurements[:50].mean(axis=0)  # shape (208,)
 
         images_niv1 = reconstruct_greit(data_niv1.measurements, ref_frame=ref)

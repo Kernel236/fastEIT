@@ -32,10 +32,14 @@ class Segment:
         end:        End time in seconds (must be greater than ``start``).
         category:   What the interval is: ``"exclusion"`` (layer 2), ``"peep_step"``
                     or ``"phase"`` (layer 2b).
-        label:      Why, e.g. ``"artifact"``, ``"movement"``, ``"timing_error"``.
+        label:      For a phase its protocol (``"tidal"``, ``"peep_trial"``); for an
+                    exclusion the reason, e.g. ``"movement"``, ``"timing_error"``.
         source:     Who created it: ``"manual"``, ``"device"`` or ``"auto"``.
-        parameters: For automatic segments, how they were found. Not used for
-                    hashing, so segments can be put in a set.
+        parameters: For a PEEP step placed by hand, its level ``"peep"`` (cmH2O) and
+                    optionally ``"plateau"`` or ``"driving_pressure"`` (cmH2O) and
+                    ``"tidal_volume"`` (mL) read on the ventilator; for automatic
+                    segments, how they were found. Not used for hashing, so segments
+                    can be put in a set.
 
     Two segments that share an end point, e.g. [0, 10] and [10, 20], touch: a breath
     ending at 10 s overlaps both.

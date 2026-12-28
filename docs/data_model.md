@@ -3,10 +3,9 @@
 Specifications for all data containers. How a file is recognised and read is in
 [parsers](parsers.md); how to add a format, in [extending the parsers](parsing_layer.md).
 
-All containers of layer 1 inherit from `BaseData` (`models/base_data.py`). The
-objects of the later layers are in [section 5](#5-from-a-file-to-the-clinical-indices).
-
----
+All containers of layer 1 inherit from `BaseData` (`models/base_data.py`). What the
+user gives to the analysis is in [section 5](#5-what-the-user-gives), the objects of the
+later layers in [section 6](#6-from-a-file-to-the-clinical-indices).
 
 ## 1. `BaseData` - common base
 
@@ -19,8 +18,6 @@ metadata    dict         Header fields, firmware version, warnings, etc.
 n_frames    int          Set by subclass __post_init__ - never passed by caller
 duration    float        n_frames / fs  (0.0 if fs is None)
 ```
-
----
 
 ## 2. `ReconstructedFrameData`
 
@@ -76,9 +73,7 @@ values included. On the parsed file, `fasteit.preprocessing.pipeline` has:
 | Vendor | `ts` field | Unit |
 |--------|-----------|------|
 | Dräger `.bin` | wall-clock time from device, stored as-is | fraction of day (× 86400 for seconds) |
-| Timpel `.csv` | synthetic: `(frame_index + first_frame) / 50.0` | seconds from start |
-
----
+| Timpel `.csv`, `.txt`, `.asc` | synthetic: `(frame_index + first_frame) / 50.0` | seconds from start |
 
 ## 3. `ContinuousSignalData`
 
@@ -94,8 +89,6 @@ table   pd.DataFrame   One row per EIT frame. Snake_case column names.
 ```
 
 `n_frames` = `len(table)`. `duration` = `n_frames / fs`.
-
----
 
 ## 4. `RawImpedanceData`
 
@@ -130,28 +123,42 @@ requires optional `pyeit` dependency) or any external reconstruction library.
 For `.bin` and Timpel `.csv` files, fastEIT ingests vendor-reconstructed images
 and does not re-reconstruct them.
 
----
+## 5. What the user gives
 
-## 5. From a file to the clinical indices
+**`Segment`**: a time interval in seconds from the start of the recording.
+
+| Field | Content |
+|-------|---------|
+| `start`, `end` | the interval, in seconds |
+| `category` | `"exclusion"` (the default), `"phase"` or `"peep_step"` |
+| `label` | for a phase its protocol (`"tidal"`, `"peep_trial"`); for an exclusion the reason (`"movement"`) |
+| `parameters` | for a PEEP step placed by hand: `peep` (cmH2O) and, if read on the ventilator, `plateau` or `driving_pressure` (cmH2O) and `tidal_volume` (mL) |
+| `source` | `"manual"` (the default), `"device"` for the exclusions found in the file, `"auto"` for what fastEIT finds |
+
+```python
+Segment(285, 300, label="movement")                          # an exclusion
+Segment(0, 290, "phase", "tidal")                            # a phase
+Segment(60, 100, "peep_step", parameters={"peep": 16})       # a PEEP step placed by hand
+```
+
+How to choose them: [cut a recording](guide/segments.md).
+
+**`RecordingContext`**: what the file does not say. `patient_id` and `label` (the
+recording for that patient, e.g. a time point) key the exported tables; `position`,
+`protocol` (`"tidal"` or `"peep_trial"`), `interface` and `notes` are kept with the
+results; `tidal_volume_ml` is the tidal volume of the whole recording, when it is known
+(e.g. set in volume control), and is used before the one measured on the curves.
+
+**Configs**: the choices of an analysis, each with its source in the
+[API reference](api/config.md): `PreprocessingConfig` (heart rate, quality flags, lung
+mask threshold, exclusion margin), `SegmentationConfig` (the PEEP levels of the protocol,
+the step threshold, the breaths analysed in each step), `AnalysisConfig` (the two PEEP
+levels of R/I).
+
+## 6. From a file to the clinical indices
 
 Each layer returns one object that holds the object of the layer before it, so the last
-one holds everything:
-
-```
-Dräger .bin, Timpel .csv / .txt / .asc
- └─ load_data() ───────────► ReconstructedFrameData   layer 1: the file as it is (32x32 images)
-     └─ preprocess() ──────► EITRecording             layer 2: the measured breaths
-          ├─ tidal_features() ───────► TidalFeatures       layer 3: indices
-          └─ segment_peep_trial() ───► PeepTrial           layer 2b: PEEP steps
-               └─ peep_trial_features() ► PeepTrialFeatures  layer 3: indices
-                    └─ recording_tables() ► tables, CSV        layer 4: export
-```
-
-The pipeline starts from reconstructed images. A Dräger `.eit` file holds the raw
-measurements (`RawImpedanceData`, 208 transimpedances per frame) and needs a
-reconstruction first; a Dräger `.asc` export holds signals only (`ContinuousSignalData`)
-and has no images ([parsers](parsers.md)).
-
+one holds everything (the chain of the layers is on the [home page](index.md)).
 Each value is stored once, in the table of the layer that produces it; tables are joined
 on `breath_id`, `step` (with `peep`) and `region`.
 
@@ -167,9 +174,9 @@ on `breath_id`, `step` (with `peep`) and `region`.
 | `TidalFeatures.breaths`, `PeepTrialFeatures.breaths` | breath | EELI, TIV, GI, centre of ventilation, respiratory rate, tidal volume used, compliance (EIT units and mL/cmH2O) |
 | `...Features.regions` | breath and region | EELI, TIV, share, TIV in mL, compliance (EIT units and mL/cmH2O) |
 | `PeepTrialFeatures.steps` | step | medians of the analysed breaths, compliance and % of the best, collapse, overdistension, changes vs the previous and the first step |
-| `PeepTrialFeatures.step_regions` | step and region | the regional values of each step |
+| `PeepTrialFeatures.step_regions` | step and region | the regional values of each step, Costa collapse and overdistension as % of the region |
 | `TidalFeatures.summary` | region and index | median and quartiles over the valid breaths |
-| `PeepTrialFeatures.summary` | region and feature | crossing PEEP, best PEEP, R/I steps (global), R/I and recruited volume (global and by region) |
+| `PeepTrialFeatures.summary` | region and feature | crossing PEEP, best PEEP, R/I steps (global), R/I and recruited volume (global and by region), weight of each region in Costa |
 | `PeepTrialFeatures.config` | - | `AnalysisConfig` used (R/I levels) |
 
 Layer 4 joins them into flat tables, one row per breath or step with everything, keyed

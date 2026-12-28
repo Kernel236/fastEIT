@@ -47,19 +47,19 @@ class PreprocessingConfig:
             It is a snapshot: a heart rate that drifts during the recording, or an
             arrhythmia such as atrial fibrillation, is not removed by the MDN filter.
         moving_average_seconds: Width of the centred moving average used when no heart
-            rate is given (section 5c): the ``smooth()`` of the original MATLAB analysis
-            scripts, in seconds so that it behaves the same at 20 and 50 Hz. It leaves
-            the cardiac component almost untouched (a 100/min oscillation keeps about
-            96 % of its amplitude at 50 Hz, 91 % at 20 Hz).
+            rate is given (section 5c): like MATLAB ``smooth()``, but in seconds so that
+            it behaves the same at 20 and 50 Hz. It leaves the cardiac component almost
+            untouched (a 100/min oscillation keeps about 96 % of its amplitude at 50 Hz,
+            91 % at 20 Hz).
         breath_short_seconds, breath_long_seconds: A breath shorter or longer than this
-            is flagged (``flag_short``, ``flag_long``; roadmap task 4.11). 0.5 s is
+            is flagged (``flag_short``, ``flag_long``). 0.5 s is
             120 breaths/min, below the 2/3 s minimum of the detection, so it mainly
             catches detection artefacts; above 20 s: a pause, an apnoea or a missed
             breath (section 8).
         ti_ratio_low, ti_ratio_high: A breath with Ti/Ttot outside this range is
             flagged (``flag_suspect_ti_ratio``). Ti/Ttot here is the rise fraction of
             the impedance curve, a plausibility check on the detection, not a clinical
-            judgement (roadmap task 4.11, section 8). The low limit, 0.1 (I:E of the
+            judgement (section 8). The low limit, 0.1 (I:E of the
             impedance curve up to 1:9), is below the slow breathing of anaesthesia: at
             8 breaths/min with I:E 1:4 the impedance Ti/Ttot is about 0.2, and a limit
             of 0.2 flagged about half of those breaths at random.

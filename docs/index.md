@@ -4,10 +4,6 @@ Python library for electrical impedance tomography (EIT) recordings of the Dräg
 PulmoVista 500 and of Timpel: it reads the files, prepares each breath and computes the
 clinical indices of tidal recordings and PEEP trials, as tables ready for statistical analysis.
 
-!!! warning "Research use only"
-    fastEIT is for research. It is not a medical device and has not been validated for
-    clinical decisions.
-
 ## From a file to the clinical indices
 
 Each layer returns one object that holds the object of the layer before it:

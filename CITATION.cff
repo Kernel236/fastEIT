@@ -1,0 +1,379 @@
+cff-version: 1.2.0
+message: "If you use fastEIT, please cite it using these metadata."
+type: software
+title: "fastEIT"
+abstract: >-
+  Python library for electrical impedance tomography recordings of the Dräger
+  PulmoVista 500 and of Timpel: it reads the files, detects and checks each breath,
+  computes the clinical indices of tidal recordings and PEEP trials, and writes them
+  as tables for statistical analysis.
+authors:
+  - family-names: "Del Signore"
+    given-names: "Riccardo"
+    orcid: "https://orcid.org/0009-0003-0177-4008"
+version: "0.7.0a8"
+license: Apache-2.0
+repository-code: "https://github.com/Kernel236/fastEIT"
+url: "https://kernel236.github.io/fastEIT/"
+keywords:
+  - electrical impedance tomography
+  - mechanical ventilation
+  - PEEP trial
+  - lung monitoring
+# The papers of the methods fastEIT implements, and eitprocessing, whose steps it
+# reimplements and checks against.
+references:
+  - type: article
+    title: "eitprocessing: a Python package for analysis of Electrical Impedance Tomography data"
+    authors:
+      - family-names: "Somhorst"
+        given-names: "Peter"
+      - family-names: "Bodor"
+        given-names: "Dani L."
+      - family-names: "Francovich"
+        given-names: "Juliette"
+      - family-names: "Wisse"
+        given-names: "Jantine J."
+      - family-names: "Baccinelli"
+        given-names: "Walter"
+      - family-names: "Jonkman"
+        given-names: "Annemijn H."
+    year: 2026
+    journal: "Journal of Open Source Software"
+    volume: 11
+    issue: 117
+    start: "8179"
+    doi: "10.21105/joss.08179"
+  - type: article
+    title: "Chest electrical impedance tomography examination, data analysis, terminology, clinical use and recommendations: consensus statement of the TRanslational EIT developmeNt stuDy group"
+    authors:
+      - family-names: "Frerichs"
+        given-names: "Inéz"
+      - family-names: "Amato"
+        given-names: "Marcelo B P"
+      - family-names: "van Kaam"
+        given-names: "Anton H"
+      - family-names: "Tingay"
+        given-names: "David G"
+      - family-names: "Zhao"
+        given-names: "Zhanqi"
+      - family-names: "Grychtol"
+        given-names: "Bartłomiej"
+      - family-names: "Bodenstein"
+        given-names: "Marc"
+      - family-names: "Gagnon"
+        given-names: "Hervé"
+      - family-names: "Böhm"
+        given-names: "Stephan H"
+      - family-names: "Teschner"
+        given-names: "Eckhard"
+      - family-names: "Stenqvist"
+        given-names: "Ola"
+      - family-names: "Mauri"
+        given-names: "Tommaso"
+      - family-names: "Torsani"
+        given-names: "Vinicius"
+      - family-names: "Camporota"
+        given-names: "Luigi"
+      - family-names: "Schibler"
+        given-names: "Andreas"
+      - family-names: "Wolf"
+        given-names: "Gerhard K"
+      - family-names: "Gommers"
+        given-names: "Diederik"
+      - family-names: "Leonhardt"
+        given-names: "Steffen"
+      - family-names: "Adler"
+        given-names: "Andy"
+      - name: "TREND study group"
+    year: 2017
+    journal: "Thorax"
+    volume: 72
+    issue: 1
+    start: "83"
+    end: "93"
+    doi: "10.1136/thoraxjnl-2016-208357"
+  - type: article
+    title: "Improved filtering methods to suppress cardiovascular contamination in electrical impedance tomography recordings"
+    authors:
+      - family-names: "Wisse"
+        given-names: "Jantine J"
+      - family-names: "Somhorst"
+        given-names: "Peter"
+      - family-names: "Behr"
+        given-names: "Joris"
+      - family-names: "van Nieuw Amerongen"
+        given-names: "Arthur R"
+      - family-names: "Gommers"
+        given-names: "Diederik"
+      - family-names: "Jonkman"
+        given-names: "Annemijn H"
+    year: 2024
+    journal: "Physiological Measurement"
+    volume: 45
+    issue: 5
+    start: "055010"
+    doi: "10.1088/1361-6579/ad46e3"
+  - type: article
+    title: "Bedside estimation of recruitable alveolar collapse and hyperdistension by electrical impedance tomography"
+    authors:
+      - family-names: "Costa"
+        given-names: "Eduardo L. V."
+      - family-names: "Borges"
+        given-names: "João Batista"
+      - family-names: "Melo"
+        given-names: "Alexandre"
+      - family-names: "Suarez-Sipmann"
+        given-names: "Fernando"
+      - family-names: "Toufen"
+        given-names: "Carlos"
+      - family-names: "Bohm"
+        given-names: "Stephan H."
+      - family-names: "Amato"
+        given-names: "Marcelo B. P."
+    year: 2009
+    journal: "Intensive Care Medicine"
+    volume: 35
+    issue: 6
+    start: "1132"
+    end: "1137"
+    doi: "10.1007/s00134-009-1447-y"
+  - type: article
+    title: "Clinical implication of monitoring regional ventilation using electrical impedance tomography"
+    authors:
+      - family-names: "Shono"
+        given-names: "Atsuko"
+      - family-names: "Kotani"
+        given-names: "Toru"
+    year: 2019
+    journal: "Journal of Intensive Care"
+    volume: 7
+    issue: 1
+    start: "4"
+    doi: "10.1186/s40560-019-0358-4"
+  - type: article
+    title: "Potential for Lung Recruitment Estimated by the Recruitment-to-Inflation Ratio in Acute Respiratory Distress Syndrome. A Clinical Trial"
+    authors:
+      - family-names: "Chen"
+        given-names: "Lu"
+      - family-names: "Del Sorbo"
+        given-names: "Lorenzo"
+      - family-names: "Grieco"
+        given-names: "Domenico L."
+      - family-names: "Junhasavasdikul"
+        given-names: "Detajin"
+      - family-names: "Rittayamai"
+        given-names: "Nuttapol"
+      - family-names: "Soliman"
+        given-names: "Ibrahim"
+      - family-names: "Sklar"
+        given-names: "Michael C."
+      - family-names: "Rauseo"
+        given-names: "Michela"
+      - family-names: "Ferguson"
+        given-names: "Niall D."
+      - family-names: "Fan"
+        given-names: "Eddy"
+      - family-names: "Richard"
+        given-names: "Jean-Christophe M."
+      - family-names: "Brochard"
+        given-names: "Laurent"
+    year: 2020
+    journal: "American Journal of Respiratory and Critical Care Medicine"
+    volume: 201
+    issue: 2
+    start: "178"
+    end: "187"
+    doi: "10.1164/rccm.201902-0334oc"
+  - type: article
+    title: "Use of Electrical Impedance Tomography (EIT) to Estimate Global and Regional Lung Recruitment Volume (VREC) Induced by Positive End-Expiratory Pressure (PEEP): An Experiment in Pigs with Lung Injury"
+    authors:
+      - family-names: "Wang"
+        given-names: "Yu-Mei"
+      - family-names: "Sun"
+        given-names: "Xiu-Mei"
+      - family-names: "Zhou"
+        given-names: "Yi-Min"
+      - family-names: "Chen"
+        given-names: "Jing-Ran"
+      - family-names: "Cheng"
+        given-names: "Kun-Ming"
+      - family-names: "Li"
+        given-names: "Hong-Liang"
+      - family-names: "Yang"
+        given-names: "Yan-Lin"
+      - family-names: "Zhang"
+        given-names: "Linlin"
+      - family-names: "Zhou"
+        given-names: "Jian-Xin"
+    year: 2020
+    journal: "Medical Science Monitor"
+    volume: 26
+    doi: "10.12659/msm.922609"
+  - type: article
+    title: "Evaluation of an electrical impedance tomography-based global inhomogeneity index for pulmonary ventilation distribution"
+    authors:
+      - family-names: "Zhao"
+        given-names: "Zhanqi"
+      - family-names: "Möller"
+        given-names: "Knut"
+      - family-names: "Steinmann"
+        given-names: "Daniel"
+      - family-names: "Frerichs"
+        given-names: "Inéz"
+      - family-names: "Guttmann"
+        given-names: "Josef"
+    year: 2009
+    journal: "Intensive Care Medicine"
+    volume: 35
+    issue: 11
+    start: "1900"
+    end: "1906"
+    doi: "10.1007/s00134-009-1589-y"
+  - type: article
+    title: "Lung Volume Recruitment after Surfactant Administration Modifies Spatial Distribution of Ventilation"
+    authors:
+      - family-names: "Frerichs"
+        given-names: "Inéz"
+      - family-names: "Dargaville"
+        given-names: "Peter A."
+      - family-names: "van Genderingen"
+        given-names: "Huibert"
+      - family-names: "Morel"
+        given-names: "Denis R."
+      - family-names: "Rimensberger"
+        given-names: "Peter C."
+    year: 2006
+    journal: "American Journal of Respiratory and Critical Care Medicine"
+    volume: 174
+    issue: 7
+    start: "772"
+    end: "779"
+    doi: "10.1164/rccm.200512-1942oc"
+  - type: article
+    title: "Lung Recruitment Assessed by Electrical Impedance Tomography (RECRUIT): A Multicenter Study of COVID-19 Acute Respiratory Distress Syndrome"
+    authors:
+      - family-names: "Jonkman"
+        given-names: "Annemijn H."
+      - family-names: "Alcala"
+        given-names: "Glasiele C."
+      - family-names: "Pavlovsky"
+        given-names: "Bertrand"
+      - family-names: "Roca"
+        given-names: "Oriol"
+      - family-names: "Spadaro"
+        given-names: "Savino"
+      - family-names: "Scaramuzzo"
+        given-names: "Gaetano"
+      - family-names: "Chen"
+        given-names: "Lu"
+      - family-names: "Dianti"
+        given-names: "Jose"
+      - family-names: "Sousa"
+        given-names: "Mayson L. de A."
+      - family-names: "Sklar"
+        given-names: "Michael C."
+      - family-names: "Piraino"
+        given-names: "Thomas"
+      - family-names: "Ge"
+        given-names: "Huiqing"
+      - family-names: "Chen"
+        given-names: "Guang-Qiang"
+      - family-names: "Zhou"
+        given-names: "Jian-Xin"
+      - family-names: "Li"
+        given-names: "Jie"
+      - family-names: "Goligher"
+        given-names: "Ewan C."
+      - family-names: "Costa"
+        given-names: "Eduardo"
+      - family-names: "Mancebo"
+        given-names: "Jordi"
+      - family-names: "Mauri"
+        given-names: "Tommaso"
+      - family-names: "Amato"
+        given-names: "Marcelo"
+      - family-names: "Brochard"
+        given-names: "Laurent J."
+    year: 2023
+    journal: "American Journal of Respiratory and Critical Care Medicine"
+    volume: 208
+    issue: 1
+    start: "25"
+    end: "38"
+    doi: "10.1164/rccm.202212-2300oc"
+  - type: article
+    title: "Targeted lateral positioning decreases lung collapse and overdistension in COVID-19-associated ARDS"
+    authors:
+      - family-names: "Mlček"
+        given-names: "Mikuláš"
+      - family-names: "Otáhal"
+        given-names: "Michal"
+      - family-names: "Borges"
+        given-names: "João Batista"
+      - family-names: "Alcala"
+        given-names: "Glasiele Cristina"
+      - family-names: "Hladík"
+        given-names: "Dominik"
+      - family-names: "Kuriščák"
+        given-names: "Eduard"
+      - family-names: "Tejkl"
+        given-names: "Leoš"
+      - family-names: "Amato"
+        given-names: "Marcelo"
+      - family-names: "Kittnar"
+        given-names: "Otomar"
+    year: 2021
+    journal: "BMC Pulmonary Medicine"
+    volume: 21
+    issue: 1
+    start: "133"
+    doi: "10.1186/s12890-021-01501-x"
+  - type: article
+    title: "GREIT: a unified approach to 2D linear EIT reconstruction of lung images"
+    authors:
+      - family-names: "Adler"
+        given-names: "Andy"
+      - family-names: "Arnold"
+        given-names: "John H"
+      - family-names: "Bayford"
+        given-names: "Richard"
+      - family-names: "Borsic"
+        given-names: "Andrea"
+      - family-names: "Brown"
+        given-names: "Brian"
+      - family-names: "Dixon"
+        given-names: "Paul"
+      - family-names: "Faes"
+        given-names: "Theo J C"
+      - family-names: "Frerichs"
+        given-names: "Inéz"
+      - family-names: "Gagnon"
+        given-names: "Hervé"
+      - family-names: "Gärber"
+        given-names: "Yvo"
+      - family-names: "Grychtol"
+        given-names: "Bartłomiej"
+      - family-names: "Hahn"
+        given-names: "Günter"
+      - family-names: "Lionheart"
+        given-names: "William R B"
+      - family-names: "Malik"
+        given-names: "Anjum"
+      - family-names: "Patterson"
+        given-names: "Robert P"
+      - family-names: "Stocks"
+        given-names: "Janet"
+      - family-names: "Tizzard"
+        given-names: "Andrew"
+      - family-names: "Weiler"
+        given-names: "Norbert"
+      - family-names: "Wolf"
+        given-names: "Gerhard K"
+    year: 2009
+    journal: "Physiological Measurement"
+    volume: 30
+    issue: 6
+    start: "S35"
+    end: "S55"
+    doi: "10.1088/0967-3334/30/6/s03"
