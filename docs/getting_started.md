@@ -3,12 +3,12 @@
 ## Install
 
 ```bash
-pip install fasteit                                        # the latest version
-pip install fasteit==1.0.0                               # a fixed version
+pip install fasteit-lib                                    # the latest version
+pip install fasteit-lib==1.0.0                             # a fixed version
 pip install git+https://github.com/Kernel236/fastEIT.git   # the development version
 ```
 
-Python 3.10 to 3.14.
+The package is installed as `fasteit-lib` and imported as `fasteit`. Python 3.10 to 3.14.
 
 For development (tests, linting) and to build this site:
 

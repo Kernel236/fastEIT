@@ -3,7 +3,7 @@ requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [project]
-name = "fasteit"
+name = "fasteit-lib"
 version = "1.0.0"
 description = "EIT data parsing, preprocessing, and clinical feature extraction for Dräger PulmoVista"
 authors = [{ name = "Riccardo Del Signore" }]
