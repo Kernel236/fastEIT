@@ -56,6 +56,20 @@ Documentation = "https://kernel236.github.io/fastEIT/"
 [tool.hatch.build.targets.wheel]
 packages = ["src/fasteit"]
 
+# The source archive holds only what is needed to build, test and cite the package: never
+# the local folders (test recordings, caches, private notebooks), even if not ignored by git.
+[tool.hatch.build.targets.sdist]
+include = [
+    "src/fasteit",
+    "tests",
+    "README.md",
+    "LICENSE",
+    "NOTICE",
+    "CITATION.cff",
+    "pyproject.toml",
+]
+exclude = ["src/fasteit/test_files"]
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 markers = [
