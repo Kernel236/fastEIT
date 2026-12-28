@@ -75,6 +75,21 @@ Dräger `.eit` files (raw measurements) are read but not analysed; an experiment
 reconstruction through pyEIT is described on the
 [parsers page](https://kernel236.github.io/fastEIT/latest/parsers/).
 
+## How to cite
+
+If you use fastEIT in a publication, cite the version you used, with its DOI on Zenodo, and
+the papers of the methods you report: they are listed in [CITATION.cff](CITATION.cff) and on
+each method page. fastEIT reimplements steps of eitprocessing and checks them against it;
+when you report those steps, cite Somhorst et al., J Open Source Softw 2026, DOI:
+10.21105/joss.08179.
+
+## Author and AI assistance
+
+fastEIT is designed and maintained by Riccardo Del Signore: the scientific choices, the
+architecture and the review of every change are his. He wrote the first parsers; most of the
+later code was written with an AI coding assistant (Claude, Anthropic, through Claude Code)
+under his direction, and every change was reviewed and tested before it was merged.
+
 ## Contributing
 
 Contributions are welcome: see [CONTRIBUTING.md](CONTRIBUTING.md). This project follows the
@@ -87,4 +102,5 @@ validated for clinical decision-making.
 
 ## License
 
-Apache License 2.0 - see [LICENSE](LICENSE).
+Copyright 2026 Riccardo Del Signore. Licensed under the Apache License 2.0 - see
+[LICENSE](LICENSE) and [NOTICE](NOTICE).
