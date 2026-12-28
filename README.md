@@ -21,7 +21,7 @@ ventilation and lung monitoring.
 
 ```bash
 pip install fasteit                                        # the latest version
-pip install fasteit==0.7.0a8                               # a fixed version
+pip install fasteit==1.0.0                               # a fixed version
 pip install git+https://github.com/Kernel236/fastEIT.git   # the development version
 ```
 

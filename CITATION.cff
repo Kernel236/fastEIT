@@ -11,7 +11,8 @@ authors:
   - family-names: "Del Signore"
     given-names: "Riccardo"
     orcid: "https://orcid.org/0009-0003-0177-4008"
-version: "0.7.0a8"
+version: "1.0.0"
+date-released: "2026-12-28"
 license: Apache-2.0
 repository-code: "https://github.com/Kernel236/fastEIT"
 url: "https://kernel236.github.io/fastEIT/"
