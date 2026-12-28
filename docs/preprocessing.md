@@ -19,10 +19,8 @@ check them against it.
 ## 1. Inputs
 
 `preprocess(raw, config, exclusions, context)`, in use in [analyse a recording](guide/analyse.md).
-The same inputs always give the same output, so an application only needs to store them
-(file, config, exclusions, context) and can recompute the rest. `PreprocessingConfig` holds
-the choices a study may change (heart rate, quality flags, lung mask threshold, exclusion
-margin); the details of the methods taken from eitprocessing or fixed by the evidence are
+The same inputs always give the same output. `PreprocessingConfig` holds the choices that
+can be changed (heart rate, quality flags, lung mask threshold, exclusion margin); the details of the methods taken from eitprocessing or fixed by the evidence are
 constants of their modules, with their source.
 
 ## 2. Steps
@@ -31,21 +29,14 @@ constants of their modules, with their source.
 |---|------|--------|--------|
 | 1 | Time in seconds, pixels copied with the Dräger "no data" values as NaN | `pipeline` | - |
 | 2 | Device exclusions: frames with missing pixels (filled with the nearest frame), timing errors, gaps in the frame times | `exclusions` | - |
-| 3 | Respiratory rate from the Welch spectrum | `cardiac_filter` | eitprocessing `RateDetection` |
-| 4 | Cardiac step: MDN filter if the user gives the heart rate, otherwise a 0.1 s moving average (the heart is **not** removed) | `cardiac_filter` | Wisse et al., *Physiol Meas* 2024, DOI: 10.1088/1361-6579/ad46e3 |
-| 5 | Breath detection on the sum of all pixels: valley, peak, next valley | `breaths` | eitprocessing `BreathDetection`, gross outliers around the median ([notebook 05](https://github.com/Kernel236/fastEIT/blob/dev/notebooks/05_preprocessing_choices.ipynb) §8b) |
-| 6 | Quality flags and exclusions of each breath; `is_valid` = no flag and not excluded | `breath_quality`, `exclusions` | [notebook 05](https://github.com/Kernel236/fastEIT/blob/dev/notebooks/05_preprocessing_choices.ipynb) §8 |
-| 7 | Lung mask from the valid breaths: watershed of the TIV and amplitude maps at 15 % of the maximum TIV, islands < 10 pixels removed | `lung_mask` | eitprocessing `WatershedLungspace`, `FilterROIBySize`, pixel timing on the valid breaths without their EELI ([notebook 05](https://github.com/Kernel236/fastEIT/blob/dev/notebooks/05_preprocessing_choices.ipynb) §7c) |
-| 8 | Regions of interest inside the mask and their signals | `regions` | [notebook 05](https://github.com/Kernel236/fastEIT/blob/dev/notebooks/05_preprocessing_choices.ipynb) §9 |
-| 9 | Auxiliary signals (pressures, flow, volume, device breath markers): "no data" values as NaN, channels without data left out, not filtered, the same units for every vendor | `auxiliary` | - |
-| 10 | Airway pressures of each breath: PEEP, plateau, driving pressure | `breath_pressures` | [notebook 06](https://github.com/Kernel236/fastEIT/blob/dev/notebooks/06_peep_trial_segmentation.ipynb) §2, §4 |
-| 11 | Inspiratory tidal volume of each breath | `tidal_volume` | - |
-
-Two changes from eitprocessing keep a change of EELI (a new PEEP, a recalibration) or a
-long artifact from spoiling the whole recording: the timing of each pixel is found on the
-valid breaths only, without their EELI (a step of EELI could leave most of the lung out of
-the mask: [notebook 05](https://github.com/Kernel236/fastEIT/blob/dev/notebooks/05_preprocessing_choices.ipynb) §7c), and gross outliers
-are found around the median of the signal, not its mean (§8b).
+| 3 | Cardiac step: MDN filter if the user gives the heart rate (with the respiratory rate estimated from the signal), otherwise a 0.1 s moving average (the heart is **not** removed) | `cardiac_filter` | Wisse et al., *Physiol Meas* 2024, DOI: 10.1088/1361-6579/ad46e3 |
+| 4 | Breath detection on the sum of all pixels: valley, peak, next valley; gross outliers of the signal found around its median | `breaths` | eitprocessing `BreathDetection`, [notebook 05](https://github.com/Kernel236/fastEIT/blob/dev/notebooks/05_preprocessing_choices.ipynb) §8b |
+| 5 | Quality flags and exclusions of each breath; `is_valid` = no flag and not excluded | `breath_quality`, `exclusions` | [notebook 05](https://github.com/Kernel236/fastEIT/blob/dev/notebooks/05_preprocessing_choices.ipynb) §8 |
+| 6 | Lung mask from the valid breaths: watershed of the TIV and amplitude maps at 15 % of the maximum TIV, the timing of each pixel found on these breaths without their EELI; islands < 10 pixels removed | `lung_mask` | eitprocessing `WatershedLungspace`, `FilterROIBySize`, [notebook 05](https://github.com/Kernel236/fastEIT/blob/dev/notebooks/05_preprocessing_choices.ipynb) §7c |
+| 7 | Regions of interest inside the mask and their signals | `regions` | [notebook 05](https://github.com/Kernel236/fastEIT/blob/dev/notebooks/05_preprocessing_choices.ipynb) §9 |
+| 8 | Auxiliary signals (pressures, flow, volume, device breath markers): "no data" values as NaN, channels without data left out, not filtered, the same units for every vendor | `auxiliary` | - |
+| 9 | Airway pressures of each breath: PEEP, plateau, driving pressure | `breath_pressures` | [notebook 06](https://github.com/Kernel236/fastEIT/blob/dev/notebooks/06_peep_trial_segmentation.ipynb) §2, §4 |
+| 10 | Inspiratory tidal volume of each breath | `tidal_volume` | - |
 
 There is one lung mask per recording, from the valid breaths of the whole recording:
 `preprocess()` does not know the phases. When a recording holds more than the part to
@@ -55,12 +46,6 @@ outside it if the mask must come from that part only.
 ![Mean TIV map, the lung mask drawn on it, and the four quarters of the halves of the lung](assets/lung_mask_regions.png)
 
 *A supine PEEP trial; images seen from the feet, ventral on top, the patient's right on the left.*
-
-Breaths are **flagged, never removed**: the clinician decides what to use. Every
-exclusion is widened by 0.5 s on each side (`exclusion_margin_seconds`) and a breath that
-touches it is excluded. In the later layers a breath belongs to a phase or a PEEP step
-when it starts and ends inside it. The user-facing rules are in
-[cut a recording](guide/segments.md#rules).
 
 Quality flags of each breath:
 
@@ -173,20 +158,3 @@ from fasteit.preprocessing.lung_mask import breath_tiv_map
 
 image = breath_tiv_map(recording, breath.breath_id)  # (32, 32)
 ```
-
-## 5. Limits
-
-- The EIT steps are checked against eitprocessing, not against a gold standard. Adults
-  only (respiratory rate 6-60/min).
-- Breaths are timed on the impedance, not on the ventilator: asynchrony is not detected,
-  and breaths within about 15 s of a sudden change of EELI are unreliable.
-- PEEP is read at the airway opening, without intrinsic PEEP (with intrinsic PEEP the
-  driving pressure is overestimated); the driving pressure is that of the respiratory
-  system, in a passive patient.
-- The plateau needs a hold of at least 0.2 s (or a flat pressure in pressure control) and
-  is not validated against the ventilator.
-- Real recordings are Dräger PulmoVista 500 files. Timpel files, pressure control, the
-  Medibus pressures and the tidal volume from the curves are tested on synthetic data
-  only.
-- The tidal volume is the one the ventilator measures, leaks and circuit compression
-  included.
