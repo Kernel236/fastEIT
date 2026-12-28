@@ -1598,7 +1598,9 @@ each step its <code>peep_set</code>: see <a href="../analyse/#2-a-peep-trial">an
   the edge of a phase or of a step is left out.</li>
 <li><strong>Exclusions are widened by 0.5 s on each side</strong> (filters spread an artifact over the
   next samples), and every breath that touches them is excluded. To exclude one breath
-  only, use a short interval around its peak, not the whole breath.</li>
+  only, use a short interval around its peak, not the whole breath; with an inspiration
+  shorter than about 0.5 s the widened interval reaches the breath before, which is
+  excluded too.</li>
 <li><strong>Excluding is not cutting</strong>: the signal stays whole, with its original times, and the
   excluded breaths stay in the tables marked <code>excluded</code>.</li>
 <li><strong>A step placed by hand is the selection of breaths to analyse</strong>: all its valid breaths,

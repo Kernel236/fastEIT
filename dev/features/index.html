@@ -1657,8 +1657,8 @@ over the <strong>valid breaths</strong> (no quality flag, not excluded) of the p
 tidal volume is the one typed in <code>RecordingContext.tidal_volume_ml</code>, otherwise the one
 measured on the ventilator curves.</p>
 <h2 id="4-peep-trials">4. PEEP trials<a class="headerlink" href="#4-peep-trials" title="Permanent link">&para;</a></h2>
-<p><code>peep_trial_features(trial)</code> gives the indices of every breath (with <code>peep_step</code> and
-<code>analysed</code>) and, for each step, from its analysed breaths:</p>
+<p><code>peep_trial_features(trial)</code> gives the indices of every breath (the step of each breath and
+whether it was analysed are in <code>trial.breaths</code>) and, for each step, from its analysed breaths:</p>
 <table>
 <thead>
 <tr>
@@ -1769,8 +1769,9 @@ every step has one, otherwise on the PEEP of the steps.</p>
 given in <code>AnalysisConfig</code> (<code>ri_peep_high</code>, <code>ri_peep_low</code>): 15 and 5 in the original
 method, for example 14 and 4 in a trial with steps of 2 from 16. The steps are those at the
 two levels, never the nearest ones, so that every patient uses the same pair; without
-exactly one step at each level there is no R/I (a warning). The drop of PEEP is the
-measured one (<code>peep</code>).</p>
+exactly one step at each level there is no R/I (a warning). The drop of PEEP is computed
+on <code>peep</code>: measured for the steps found from the pressure, typed for the steps placed by
+hand.</p>
 <div class="highlight"><pre><span></span><code><span class="n">dEELV</span> <span class="o">=</span> <span class="p">(</span><span class="n">EELI_high</span> <span class="o">-</span> <span class="n">EELI_low</span><span class="p">)</span> <span class="n">x</span> <span class="n">Vt_low</span> <span class="o">/</span> <span class="n">TIV_low</span>        <span class="p">(</span><span class="n">Wang</span> <span class="mi">2020</span><span class="p">)</span>
 <span class="n">recruited</span> <span class="n">volume</span> <span class="o">=</span> <span class="n">dEELV</span> <span class="o">-</span> <span class="n">C_low</span> <span class="n">x</span> <span class="n">dPEEP</span>                 <span class="n">C_low</span> <span class="o">=</span> <span class="n">Vt_low</span> <span class="o">/</span> <span class="n">driving_low</span>
 <span class="n">R</span><span class="o">/</span><span class="n">I</span> <span class="o">=</span> <span class="p">(</span><span class="n">recruited</span> <span class="n">volume</span> <span class="o">/</span> <span class="n">dPEEP</span><span class="p">)</span> <span class="o">/</span> <span class="n">C_low</span> <span class="o">=</span> <span class="p">(</span><span class="n">EELI_high</span> <span class="o">-</span> <span class="n">EELI_low</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="n">C_EIT</span><span class="p">,</span><span class="n">low</span> <span class="n">x</span> <span class="n">dPEEP</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span>
