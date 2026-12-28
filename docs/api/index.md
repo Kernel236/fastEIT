@@ -1,6 +1,8 @@
 # API reference
 
-Generated from the docstrings of the code, layer by layer. The entry points:
+Generated from the docstrings of the code: the functions and objects of an analysis, layer
+by layer. The functions the pipeline is made of are in [building blocks](../building_blocks.md).
+The entry points:
 
 | Layer | Function | Returns |
 |-------|----------|---------|
@@ -10,5 +12,5 @@ Generated from the docstrings of the code, layer by layer. The entry points:
 | 3 | [`tidal_features`](features.md#fasteit.features.pipeline.tidal_features), [`peep_trial_features`](features.md#fasteit.features.pipeline.peep_trial_features) | `TidalFeatures`, `PeepTrialFeatures` |
 | 4 | [`recording_tables`](export.md#fasteit.export.tables.recording_tables), [`combine_tables`](export.md#fasteit.export.tables.combine_tables), [`write_csv`](export.md#fasteit.export.tables.write_csv) | tables (`dict` of DataFrames), CSV files |
 
-The parameters a study may change are in the [configuration](config.md); the fixed details
+The parameters of an analysis are in the [configuration](config.md); the fixed details
 of each method are constants of its module, with their source.

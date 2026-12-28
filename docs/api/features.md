@@ -1,9 +1,5 @@
 # Clinical indices (layer 3)
 
-::: fasteit.features.pipeline
+::: fasteit.features.pipeline.tidal_features
 
-::: fasteit.features.breath_indices
-
-::: fasteit.features.costa
-
-::: fasteit.features.recruitment
+::: fasteit.features.pipeline.peep_trial_features

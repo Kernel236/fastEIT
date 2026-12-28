@@ -50,7 +50,7 @@ nav:
       - Clinical indices (layer 3): features.md
   - API reference:
       - api/index.md
-      - Parsers: api/parsers.md
+      - Reading files: api/parsers.md
       - Models: api/models.md
       - Preprocessing: api/preprocessing.md
       - Segmentation: api/segmentation.md
@@ -60,6 +60,7 @@ nav:
       - Configuration: api/config.md
   - Development:
       - Extend the parsers: parsing_layer.md
+      - Building blocks: building_blocks.md
       - Contributing: contributing.md
       - License: license.md
 

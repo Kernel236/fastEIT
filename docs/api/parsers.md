@@ -1,11 +1,10 @@
-# Parsers (layer 1)
+# Reading files (layer 1)
 
-::: fasteit.parsers.loader
+`load_data()` recognises the file and chooses its parser ([how a file is read](../parsers.md));
+the containers it returns are in [models](models.md).
 
-::: fasteit.parsers.draeger.bin.bin_parser
+::: fasteit.parsers.loader.load_data
 
-::: fasteit.parsers.draeger.eit.eit_parser
+::: fasteit.parsers.loader.load_many
 
-::: fasteit.parsers.draeger.asc.asc_parser
-
-::: fasteit.parsers.timpel.timpel_parser
+::: fasteit.parsers.loader.load_folder
