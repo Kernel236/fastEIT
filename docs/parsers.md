@@ -80,7 +80,23 @@ Timpel export has no time column, so it is 50 Hz.
 Only `ReconstructedFrameData` goes on to `preprocess()`. The fields of each container
 are in the [data model](data_model.md).
 
-## 4. More than one file
+## 4. How each format is read
+
+- **Dräger `.bin`**: binary frames of fixed size, with no header. Each frame holds a
+  timestamp, the 32x32 image reconstructed by the device, the device markers of the breath
+  and of the events, and the ventilator (Medibus) and PressurePod values. The layout is
+  found from the file size; the frames are memory-mapped.
+- **Dräger `.eit`**: a text header (device, frame rate, settings) followed by binary
+  frames of raw measurements. The transimpedances are calibrated (a primary set minus a
+  reference set, each scaled by a constant of the device), 208 per frame; the ventilator
+  values come with them.
+- **Dräger `.asc`**: a text table exported by the Dräger software, one row per frame:
+  global and regional impedance, markers, Medibus values. Column names become snake case.
+- **Timpel `.csv`, `.txt`, `.asc`**: a text table with one row per frame: the 1024 pixel
+  values of the 32x32 image, then airway pressure, flow, volume and the device markers.
+  There is no time column: the frames are at 50 Hz.
+
+## 5. More than one file
 
 `load_many(paths)` reads a list of files, in order, with `load_data()`; devices and
 formats can be mixed. `load_folder(folder, pattern="*")` reads every file of a folder,
@@ -98,7 +114,7 @@ recursive = load_folder("/data/", pattern="**/*.bin")
 All three functions take an optional `registry=`, to add a parser without changing the
 library ([extending the parsers](parsing_layer.md)).
 
-## 5. The `.eit` file
+## 6. The `.eit` file
 
 A Dräger `.eit` holds the raw measurements of the belt, not images. fastEIT reads it
 (we are not aware of another open-source Python reader), but the analysis starts from
