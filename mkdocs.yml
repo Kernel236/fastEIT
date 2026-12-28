@@ -42,17 +42,12 @@ nav:
       - Cut a recording: guide/segments.md
       - Review figures: review.md
       - Export for statistical analysis: export.md
-      - "Worked example: from a file to the tables": notebooks/08_export.ipynb
   - How it works:
       - Data model: data_model.md
       - Parsers (layer 1): parsers.md
       - Preprocessing (layer 2): preprocessing.md
       - PEEP trial segmentation (layer 2b): segmentation.md
       - Clinical indices (layer 3): features.md
-      - Evidence notebooks:
-          - Preprocessing choices: notebooks/05_preprocessing_choices.ipynb
-          - PEEP trial segmentation: notebooks/06_peep_trial_segmentation.ipynb
-          - Clinical indices: notebooks/07_clinical_indices.ipynb
   - API reference:
       - api/index.md
       - Parsers: api/parsers.md
@@ -65,10 +60,6 @@ nav:
       - Configuration: api/config.md
   - Development:
       - Extend the parsers: parsing_layer.md
-      - Parser checks:
-          - Parsers on real files: notebooks/01_real_data_verification.ipynb
-          - "Benchmark: memmap vs struct": notebooks/02_benchmark_parsing.ipynb
-          - The .eit parser: notebooks/03_eit_parser_validation.ipynb
       - Contributing: contributing.md
       - License: license.md
 
@@ -87,12 +78,6 @@ plugins:
   - mike:
       alias_type: symlink
       canonical_version: latest
-  # The notebooks of notebooks/ (linked in docs/notebooks/), shown with their saved outputs:
-  # never executed when the site is built.
-  - mkdocs-jupyter:
-      include: ["*.ipynb"]
-      execute: false
-      include_source: true
   - mkdocstrings:
       handlers:
         python:

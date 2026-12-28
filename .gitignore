@@ -53,5 +53,3 @@ Thumbs.db
 # MkDocs build output
 site/
 
-# mkdocs-jupyter cache of the rendered notebooks
-.cache/
