@@ -3,8 +3,9 @@
 ## Install
 
 ```bash
-pip install "fasteit @ git+https://github.com/Kernel236/fastEIT.git@v0.7.0a8"   # a fixed version
-pip install git+https://github.com/Kernel236/fastEIT.git                        # the latest dev
+pip install fasteit                                        # the latest version
+pip install fasteit==0.7.0a8                               # a fixed version
+pip install git+https://github.com/Kernel236/fastEIT.git   # the development version
 ```
 
 Python 3.10 to 3.14.
