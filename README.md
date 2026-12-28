@@ -86,9 +86,9 @@ when you report those steps, cite Somhorst et al., J Open Source Softw 2026, DOI
 ## Author and AI assistance
 
 fastEIT is designed and maintained by Riccardo Del Signore: the scientific choices, the
-architecture and the review of every change are his. He wrote the first parsers; most of the
-later code was written with an AI coding assistant (Claude, Anthropic, through Claude Code)
-under his direction, and every change was reviewed and tested before it was merged.
+architecture and the review of every change are his. He wrote part of the code; the rest was
+written with an AI coding assistant (Claude, Anthropic, through Claude Code) under his
+direction.
 
 ## Contributing
 
