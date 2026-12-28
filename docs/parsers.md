@@ -120,7 +120,7 @@ A Dräger `.eit` holds the raw measurements of the belt, not images. fastEIT rea
 (we are not aware of another open-source Python reader), but the analysis starts from
 images. As an example of what the measurements allow,
 `fasteit.parsers.draeger.eit.eit_pyeit_bridge` reconstructs them with GREIT through pyEIT
-(`pip install "fasteit[pyeit]"`; Adler et al., *Physiol. Meas.* 2009;30:S35-S55, DOI:
+(`pip install "fasteit-lib[pyeit]"`; Adler et al., *Physiol. Meas.* 2009;30:S35-S55, DOI:
 [10.1088/0967-3334/30/6/S03](https://doi.org/10.1088/0967-3334/30/6/S03)). It uses a
 generic circular mesh, not the device's: its images are not those of the `.bin`, and
 the pipeline does not use them.

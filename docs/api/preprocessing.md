@@ -4,8 +4,8 @@
 
 ## For viewers
 
-For applications that show a recording without analysing it: the global signal, single
-images, the time axis, the auxiliary signals in common units, the tidal image of one breath.
+To show a recording without analysing it: the global signal, single images, the time
+axis, the auxiliary signals in common units, the tidal image of one breath.
 
 ::: fasteit.preprocessing.pipeline.global_impedance
     options:

@@ -53,3 +53,9 @@ Thumbs.db
 # MkDocs build output
 site/
 
+# Never public: trained ML models and their caches, private notebooks, local tool state
+.ml_cache/
+notebooks/private/
+*.npz
+*.joblib
+.superpowers/

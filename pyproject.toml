@@ -3,8 +3,8 @@ requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [project]
-name = "fasteit"
-version = "0.7.0a8"
+name = "fasteit-lib"
+version = "1.0.0"
 description = "EIT data parsing, preprocessing, and clinical feature extraction for Dräger PulmoVista"
 authors = [{ name = "Riccardo Del Signore" }]
 readme = "README.md"
@@ -12,7 +12,7 @@ license = { file = "LICENSE" }
 requires-python = ">=3.10"
 keywords = ["EIT", "electrical impedance tomography", "mechanical ventilation", "clinical", "ICU"]
 classifiers = [
-    "Development Status :: 3 - Alpha",
+    "Development Status :: 5 - Production/Stable",
     "Intended Audience :: Science/Research",
     "License :: OSI Approved :: Apache Software License",
     "Programming Language :: Python :: 3",
@@ -55,6 +55,20 @@ Documentation = "https://kernel236.github.io/fastEIT/"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/fasteit"]
+
+# The source archive holds only what is needed to build, test and cite the package: never
+# the local folders (test recordings, caches, private notebooks), even if not ignored by git.
+[tool.hatch.build.targets.sdist]
+include = [
+    "src/fasteit",
+    "tests",
+    "README.md",
+    "LICENSE",
+    "NOTICE",
+    "CITATION.cff",
+    "pyproject.toml",
+]
+exclude = ["src/fasteit/test_files"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

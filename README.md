@@ -2,7 +2,7 @@
 
 | | |
 |:---|:---|
-| **Status** | ![Alpha](https://img.shields.io/badge/Status-Alpha-orange) |
+| **Status** | ![Stable](https://img.shields.io/badge/Status-Stable-brightgreen) |
 | **License** | ![Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg) |
 | **Python** | ![Python](https://img.shields.io/badge/Python-3.10%20to%203.14-blue) |
 | **Docs** | [![Docs](https://github.com/Kernel236/fastEIT/actions/workflows/docs.yml/badge.svg)](https://kernel236.github.io/fastEIT/) |
@@ -20,12 +20,13 @@ ventilation and lung monitoring.
 ## Install
 
 ```bash
-pip install "fasteit @ git+https://github.com/Kernel236/fastEIT.git@v0.7.0a8"   # a fixed version
-pip install git+https://github.com/Kernel236/fastEIT.git                        # the latest dev
+pip install fasteit-lib                                    # the latest version
+pip install fasteit-lib==1.0.0                             # a fixed version
+pip install git+https://github.com/Kernel236/fastEIT.git   # the development version
 ```
 
-A study, or an app built on fastEIT, should install a fixed version: its results then do not change when the
-library does. Python 3.10 to 3.14. For development (tests, linting, the site):
+The package is installed as `fasteit-lib` and imported as `fasteit`. Python 3.10 to 3.14.
+For development (tests, linting, the site):
 
 ```bash
 git clone https://github.com/Kernel236/fastEIT.git && cd fastEIT
@@ -68,8 +69,9 @@ are checked against it.
 
 ## Status
 
-Alpha: the pipeline from a file to the tables is complete and tested; names and tables
-may still change before 1.0.
+Stable since 1.0: the pipeline from a file to the tables is complete and tested. Within 1.x
+the names of the functions and the columns of the exported tables do not change; a change
+of a method that changes the values is announced in the release notes.
 
 Dräger `.eit` files (raw measurements) are read but not analysed; an experimental
 reconstruction through pyEIT is described on the
