@@ -12,11 +12,9 @@ from fasteit.parsers.detection import detect_bin_format_from_size
 from fasteit.parsers.errors import AmbiguousFormatError, UnsupportedFrameSizeError
 
 from .bin_utils import (
-    _BIT_SENTINELS,
-    _FLOAT_SENTINELS,
     estimate_sampling_frequency_hz,
     normalize_frame_slice,
-    replace_no_data_sentinels,
+    replace_draeger_sentinels,
 )
 
 # Default sampling frequency used when fs cannot be estimated from timestamps.
@@ -24,6 +22,29 @@ from .bin_utils import (
 # (high-speed mode). 50 Hz is the safe upper bound; recordings with a
 # PressurePod always run at 50 Hz (device specification).
 _DEFAULT_FS_HZ: float = 50.0
+
+# Frames read to tell whether a PressurePod was connected: a sample, not the whole
+# file, so that parsing stays a memory map.
+_POD_CHECK_FRAMES: int = 200
+
+
+def _has_pressure_pod(
+    frames: np.ndarray, medibus_fields: tuple[str, ...] | None
+) -> bool:
+    """True if a PressurePod channel holds a value other than "no data".
+
+    The extended frame has room for the Pod channels whether or not a Pod is
+    connected; without it they hold the Draeger "no data" values. Checked on a
+    sample of frames spread over the file.
+    """
+    pod_columns = [
+        i for i, name in enumerate(medibus_fields or ()) if name.endswith("_pod")
+    ]
+    if not pod_columns:
+        return False
+    step = max(1, len(frames) // _POD_CHECK_FRAMES)
+    sample = replace_draeger_sentinels(frames["medibus_data"][::step, pod_columns])
+    return bool(np.isfinite(sample).any())
 
 
 class DragerBinParser(BaseParser):
@@ -42,10 +63,6 @@ class DragerBinParser(BaseParser):
     - Cross-referenced with eitprocessing (Apache-2.0):
       https://github.com/EIT-ALIVE/eitprocessing
     """
-
-    def __init__(self) -> None:
-        self._float_sentinels = _FLOAT_SENTINELS
-        self._bit_sentinels = _BIT_SENTINELS
 
     def validate(self, path: Path) -> bool:
         """Return True if file exists, is non-empty, and has a known frame size."""
@@ -99,7 +116,7 @@ class DragerBinParser(BaseParser):
         n_frames_to_load = stop - start
 
         # ── 4. Memory-map only the requested slice ────────────────────────────
-        # offset jumps directly to byte position of frame `start` — frames
+        # offset jumps directly to byte position of frame `start` - frames
         mapped_frames = np.memmap(
             path,
             dtype=spec.dtype,
@@ -119,35 +136,17 @@ class DragerBinParser(BaseParser):
         else:
             warnings_list = []
 
-        # ── 6. Copy memmap to writable array ──────────────────────────────────
-        frames = mapped_frames.copy()
-
-        # ── 7. Sanitize pixels: vectorized over all frames at once ────────────
-        frames["pixels"] = replace_no_data_sentinels(
-            mapped_frames["pixels"],
-            self._float_sentinels,
-            self._bit_sentinels,
-        )
-
-        # ── 8. Sanitize Medibus data if present (EXT format only) ─────────────
-        if spec.medibus_fields is not None:
-            frames["medibus_data"] = replace_no_data_sentinels(
-                frames["medibus_data"],
-                self._float_sentinels,
-                self._bit_sentinels,
-            )
-
-        # ── 9. Build aux_signals dict: {signal_name → array shape (N,)} ──────
+        # ── 6. Build aux_signals dict: {signal_name → array shape (N,)} ──────
         aux_signals = None
         if spec.medibus_fields is not None:
             aux_signals = {
-                field_name: frames["medibus_data"][:, field_idx]
+                field_name: mapped_frames["medibus_data"][:, field_idx]
                 for field_idx, field_name in enumerate(spec.medibus_fields)
             }
 
         # ── 10. Assemble and return result ────────────────────────────────────
         result = ReconstructedFrameData(
-            frames=frames,
+            frames=mapped_frames,
             aux_signals=aux_signals,
             fs=fs,
             filename=str(path),
@@ -156,7 +155,9 @@ class DragerBinParser(BaseParser):
                 "n_total_frames": n_total_frames,
                 "n_loaded_frames": n_frames_to_load,
                 "frame_format": spec.name,
-                "has_pressure_pod": spec.has_pressure_pod_fields,
+                "has_pressure_pod": _has_pressure_pod(
+                    mapped_frames, spec.medibus_fields
+                ),
             },
         )
 

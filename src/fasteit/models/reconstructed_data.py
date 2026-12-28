@@ -22,13 +22,16 @@ class ReconstructedFrameData(BaseData):
 
     ``aux_signals`` is a vendor-agnostic dict of named continuous signals that
     are frame-aligned with ``frames``. For Dräger .bin this is the Medibus dict;
-    for Timpel .txt this will hold the 5 device channels.
+    for Timpel tabular exports it holds the 6 device channels.
 
     Attributes:
         frames:      Structured numpy array, shape (N,). Required fields: ``ts``
                      (float64, timestamp), ``pixels`` (float32, 32×32 image).
         aux_signals: Dict mapping signal name → 1-D array of length N, or None
                      if the source file carries no auxiliary channels.
+        duration:    ``n_frames / fs``. When the device dropped frames (gaps in the
+                     frame times) the file lasts a little longer: the time of each
+                     frame is ``recording_time(raw)`` (``fasteit.preprocessing.pipeline``).
     """
 
     frames: np.ndarray | None = None
@@ -55,7 +58,7 @@ class ReconstructedFrameData(BaseData):
         """Timestamp per frame. Shape (N,).
 
         Convention depends on vendor:
-        - Dräger `.bin`: wall-clock time as fraction of day (0.0–1.0, float64)
+        - Dräger `.bin`: wall-clock time as fraction of day (0.0-1.0, float64)
         - Timpel `.csv`: seconds from start of recording (e.g. 2.0 s at frame
           100 with 50 Hz), generated as ``(first_frame + i) / fs``
         """
@@ -106,7 +109,12 @@ class ReconstructedFrameData(BaseData):
 
     @property
     def global_signal(self) -> np.ndarray:
-        """Sum of all pixels per frame (no lung mask applied). Shape (N,)."""
+        """Sum of the parsed pixels per frame, as stored (no lung mask). Shape (N,).
+
+        Draeger "no data" values are summed as they are (a false dip, or -inf for an
+        unconnected electrode). For the global impedance of a file use
+        ``global_impedance(raw)`` (``fasteit.preprocessing.pipeline``).
+        """
         return self._require_frames()["pixels"].sum(axis=(1, 2))
 
     @property
@@ -114,22 +122,24 @@ class ReconstructedFrameData(BaseData):
         """4 ventro-dorsal strip signals (equal horizontal strips). Shape (N, 4).
 
         Each strip sums 8 rows of the 32×32 image:
-          strip 0 = rows  0– 7 (ventral)
-          strip 1 = rows  8–15 (mid-ventral)
-          strip 2 = rows 16–23 (mid-dorsal)
-          strip 3 = rows 24–31 (dorsal)
+          strip 0 = rows  0- 7 (ventral)
+          strip 1 = rows  8-15 (mid-ventral)
+          strip 2 = rows 16-23 (mid-dorsal)
+          strip 3 = rows 24-31 (dorsal)
 
-        Note: these are horizontal *strips*, not the 2×2 TREND quadrants
-        (ROI1–ROI4 in Frerichs et al., Thorax 2017; doi:10.1136/thoraxjnl-2016-208357).
-        TREND quadrant decomposition is a separate future feature.
+        These are the four horizontal layers of the PulmoVista display (its ROI 1-4 are
+        strips 0-3 here), on the whole image. Regions of interest as layers or quadrants:
+        TREND consensus, Frerichs et al., Thorax 2017; doi:10.1136/thoraxjnl-2016-208357.
+        The regions of the lung (halves, layers on the lung extent, quadrants) are
+        computed in layer 2 (``EITRecording.roi_masks``).
         """
         p = self._require_frames()["pixels"]
         return np.column_stack(
             [
-                p[:, 0:8, :].sum(axis=(1, 2)),  # ROI 0 — ventral
-                p[:, 8:16, :].sum(axis=(1, 2)),  # ROI 1 — mid-ventral
-                p[:, 16:24, :].sum(axis=(1, 2)),  # ROI 2 — mid-dorsal
-                p[:, 24:32, :].sum(axis=(1, 2)),  # ROI 3 — dorsal
+                p[:, 0:8, :].sum(axis=(1, 2)),  # strip 0 - ventral
+                p[:, 8:16, :].sum(axis=(1, 2)),  # strip 1 - mid-ventral
+                p[:, 16:24, :].sum(axis=(1, 2)),  # strip 2 - mid-dorsal
+                p[:, 24:32, :].sum(axis=(1, 2)),  # strip 3 - dorsal
             ]
         )
 
@@ -137,10 +147,16 @@ class ReconstructedFrameData(BaseData):
         """Signal for a single ROI (0 = ventral … 3 = dorsal). Shape (N,).
 
         Args:
-            roi: ROI index in range 0–3.
+            roi: ROI index in range 0-3.
+
+        Returns:
+            The sum of the 8 rows of that strip, for each frame.
+
+        Raises:
+            ValueError: if ``roi`` is not 0-3.
         """
         if roi < 0 or roi > 3:
-            raise ValueError(f"roi must be 0–3, got {roi}")
+            raise ValueError(f"roi must be 0-3, got {roi}")
         start = roi * 8
         return self._require_frames()["pixels"][:, start : start + 8, :].sum(
             axis=(1, 2)

@@ -1,202 +1,35 @@
-# fastEIT — Parsing Layer: How It Works and How to Extend It
+# fastEIT - Extending the parsers
 
-This document explains the architecture of the parsing layer and provides
-step-by-step recipes for the most common extension tasks:
+How to add what the parsing layer does not read yet. How a file is recognised and read
+is in [parsers](parsers.md); every step below plugs into that flow.
 
-1. [How the parsing layer works](#1-how-the-parsing-layer-works)
-2. [Add a new Dräger `.bin` frame size](#2-add-a-new-drger-bin-frame-size)
-3. [Add a new parser](#3-add-a-new-parser)
-4. [Testing checklist](#4-testing-checklist)
-5. [File layout](#5-file-layout)
-
----
-
-## 1. How the parsing layer works
-
-### The single entry point
-
-Everything starts from `load_data(path)` in `parsers/loader.py`. You call it
-with a file path; it returns the right data container without you knowing which
-parser was used.
-
-```python
-from fasteit.parsers.loader import load_data
-
-data = load_data("patient01.bin")   # → ReconstructedFrameData
-data = load_data("patient01.asc")   # → ContinuousSignalData
-```
-
-Internally it does three things in sequence:
-
-```
-1. detect_vendor_and_format(path)   ← What file is this?
-2. build_parser_from_detection(...)  ← Which parser handles it?
-3. parser.parse_safe(path)           ← Read and return data
-```
-
-### Detection (`parsers/detection.py`)
-
-Detection maps a file to `(vendor, extension, optional_bin_format)`.
-The strategy depends on the extension:
-
-| Extension | Strategy | How it works |
-|-----------|----------|--------------|
-| `.bin` | size-based | `file_size % frame_size == 0` for each registered `FormatSpec` |
-| `.eit` | header-based | reads first bytes, looks for ASCII magic string |
-| `.asc` `.txt` `.csv` | content-based | reads first 40 lines, looks for vendor keyword |
-
-`.bin` is special: there is no header. The only way to identify the format is
-that the file size must be an exact multiple of the frame size in bytes. The
-`BIN_FORMAT_SPECS` list in `parsers/bin_formats.py` holds every known frame
-size. If only one spec matches → that's the format. If zero match → error.
-If more than one match → `AmbiguousFormatError` (rare, requires two frame
-sizes that divide the same file size).
-
-### Parser registry (`parsers/loader.py`)
-
-`default_parser_registry()` returns a plain dict:
-
-```python
-{
-    ("draeger", ".bin"): lambda: DragerBinParser(),
-    ("draeger", ".eit"): lambda: DragerEitParser(),
-    ("draeger", ".asc"): lambda: DragerAscParser(),
-    ("draeger", ".txt"): lambda: DragerAscParser(),
-    ("draeger", ".csv"): lambda: DragerAscParser(),
-    ("timpel",  ".csv"): lambda: TimpelTabularParser(),
-    ("timpel",  ".txt"): lambda: TimpelTabularParser(),
-    ("timpel",  ".asc"): lambda: TimpelTabularParser(),
-}
-```
-
-Key = `(vendor_lowercase, extension_with_dot_lowercase)`.
-Value = zero-argument factory that returns a fresh parser instance.
-
-### `BaseParser` and `parse_safe`
-
-Every parser inherits from `BaseParser` (Template Method pattern):
-
-```
-BaseParser
-  ├── validate(path) → bool        ← you implement this
-  ├── parse(path) → BaseData       ← you implement this
-  └── parse_safe(path) → BaseData  ← free: validates then parses
-```
-
-`parse_safe` raises `FileNotFoundError` if the file is missing and
-`ValueError` if `validate()` returns False. Callers always use `parse_safe`
-(or `load_data`, which calls it). Direct `parse()` skips validation and is
-used internally or in tests.
-
-### Data flow summary
-
-```
-load_data("patient01.bin")
-    │
-    ├─ detect_vendor_and_format()
-    │   └─ file_size 4358000 % 4358 == 0
-    │       → FormatSpec("Draeger_base_4358", vendor="draeger", frame_size=4358)
-    │       → FileDetection(extension=".bin", vendor="draeger", bin_format=spec)
-    │
-    ├─ build_parser_from_detection()
-    │   └─ registry[("draeger", ".bin")] → DragerBinParser()
-    │
-    ├─ parser.parse_safe("patient01.bin")
-    │   ├─ validate() → file exists, size divisible by known frame size → True
-    │   └─ parse()
-    │       ├─ np.memmap with spec.dtype
-    │       ├─ sentinel → NaN substitution
-    │       ├─ fs estimation from timestamps
-    │       └─ ReconstructedFrameData(frames, aux_signals, fs, ...)
-    │
-    └─ attach detected vendor/extension to data.metadata
-       return ReconstructedFrameData
-```
-
-### Multi-file loaders
-
-Two convenience wrappers built on top of `load_data()`:
-
-**`load_many(paths)`** — takes an explicit list of paths, returns a list of
-`BaseData` in the same order. Vendor and format can be mixed freely.
-
-```python
-from fasteit.parsers.loader import load_many
-
-recordings = load_many([
-    "patient01.bin",
-    "patient02.bin",
-    "patient01.asc",
-])
-```
-
-**`load_folder(folder, pattern="*")`** — scans a directory (alphabetically),
-parses every file that has a registered parser, and **silently skips** files
-that raise any error (no registered parser, malformed file, wrong extension).
-Skipped files print a one-line warning to `stderr` but never abort the scan.
-
-```python
-from fasteit.parsers.loader import load_folder
-
-# All files in a folder (mixed formats)
-recordings = load_folder("/data/session01/")
-
-# Only .bin files
-recordings = load_folder("/data/session01/", pattern="*.bin")
-
-# Recursive search
-recordings = load_folder("/data/", pattern="**/*.bin")
-```
-
-Both functions accept the same optional `registry=` argument as `load_data()`,
-making it easy to inject a custom parser registry for testing or for formats
-not yet registered by default.
-
----
-
-## 2. Add a new Dräger `.bin` frame size
+## 1. Add a new Dräger `.bin` frame size
 
 If a new PulmoVista firmware introduces a new frame layout (e.g., 4406
 bytes with 6 additional Medibus fields).
 
 **Files to change: 2. Everything else is automatic.**
 
-### Step 1 — Define the dtype
+### Step 1 - Define the dtype
 
 File: `src/fasteit/parsers/draeger/bin/draeger_dtypes.py`
 
-Add the new structured dtype and field list following the existing pattern.
-The layout must sum exactly to the new frame size — verify with a comment.
+Add the new structured dtype and its Medibus field list, following the existing ones.
+The layout must add up exactly to the new frame size: check it with an assertion.
 
 ```python
-# New extended frame (4406 bytes) — hypothetical example
-FRAME_NEWEXT_DTYPE = np.dtype([
-    ("ts",           "<f8"),          #   8 bytes
-    ("dummy",        "<f4"),          #   4 bytes
-    ("pixels",       "<f4", (32, 32)),# 4096 bytes
-    ("min_max_flag", "<i4"),          #   4 bytes
-    ("event_marker", "<i4"),          #   4 bytes
-    ("event_text",   "S30"),          #  30 bytes
-    ("timing_error", "<i4"),          #   4 bytes
-    ("medibus_data", "<f4", (64,)),   # 256 bytes  ← was 208 or 232
-])
-# Total: 8+4+4096+4+4+30+4+256 = 4406 bytes
+# New extended frame (4406 bytes) - hypothetical example: the fields of the existing
+# extended frame, with a larger Medibus block.
+FRAME_NEWEXT_DTYPE = np.dtype([*FRAME_EXT_DTYPE.descr[:-1], ("medibus_data", "<f4", (64,))])
+assert FRAME_NEWEXT_DTYPE.itemsize == 4406
 
 MEDIBUS_NEWEXT_FIELDS: list[tuple[str, str, bool]] = _MEDIBUS_COMMON + [
-    # idx 51: first new field
-    ("high_pressure", "mbar", False),
-    # idx 52-63: remaining new fields ...
+    ("high_pressure", "mbar", False),  # (name, unit, is_continuous) of each new channel
+    # ...
 ]
-
-MEDIBUS_NEWEXT_INDEX: dict[str, int] = {
-    name: i for i, (name, _, _) in enumerate(MEDIBUS_NEWEXT_FIELDS)
-}
 ```
 
-**Rule:** the frame layout must be byte-exact. Add the arithmetic comment
-(`# Total: ...`) and verify it matches the new frame size before continuing.
-
-### Step 2 — Register the format spec
+### Step 2 - Register the format spec
 
 File: `src/fasteit/parsers/bin_formats.py`
 
@@ -221,18 +54,17 @@ BIN_FORMAT_SPECS: tuple[FormatSpec, ...] = (
         frame_size_bytes=4406,
         dtype=FRAME_NEWEXT_DTYPE,
         medibus_fields=tuple(name for name, _, _ in MEDIBUS_NEWEXT_FIELDS),
-        has_pressure_pod_fields=True,
     ),
 )
 ```
 
 **That's it.** `detect_bin_format_from_size()` picks it up automatically.
 `DragerBinParser.parse()` uses `spec.dtype` and `spec.medibus_fields` from
-the spec — no parser changes needed.
+the spec - no parser changes needed.
 
 ---
 
-## 3. Add a new parser
+## 2. Add a new parser
 
 This recipe covers any combination: new vendor or existing vendor, binary or
 tabular. The five steps are always the same; only the content of steps 1 and 2
@@ -243,58 +75,102 @@ differs by format type.
 | Format | Return type | Example |
 |--------|-------------|---------|
 | Binary frame sequence | `ReconstructedFrameData` | Dräger `.bin`, AcmEIT `.acm` |
-| Tabular (CSV / TXT) | `ContinuousSignalData` | Dräger `.asc`, Hamilton export, SERVO-U export, capnograph |
+| Tabular (CSV / TXT), signals only | `ContinuousSignalData` | Dräger `.asc`, Hamilton export, SERVO-U export, capnograph |
+| Tabular with pixel columns | `ReconstructedFrameData` | Timpel `.csv` |
 
-Tabular parsers are common for any device that exports to a plain-text table —
+Tabular parsers are common for any device that exports to a plain-text table -
 including standalone ventilators (Hamilton, Maquet SERVO, Dräger Evita) that
 export continuous waveforms (Flow, Paw, Volume) and/or breath-averaged
 parameters (TV, RR, PEEP, compliance) in the same file.
 
-**Files to change: 4–5.**
+**Files to change: 4-5.**
 
 ---
 
-### Step 1 — Detection
+### Step 1 - Detection
 
-File: `src/fasteit/parsers/detection.py`
+Detection works the same way for all three file families: **register a spec, the
+generic function finds it automatically**. You rarely need to touch `detection.py`.
 
-How detection works depends on the file type:
+---
 
-**Binary with a recognisable header** — add a branch in `detect_vendor_and_format()`
-and a helper that reads the magic bytes:
+**`.eit`-style (header + binary frames, same `.eit` extension, new vendor)**
+
+File: `src/fasteit/parsers/header_formats.py`
+
+Just add a `HeaderFormatSpec` and append it to `HEADER_FORMAT_SPECS`.
+`detect_vendor_from_eit_header()` iterates the list and returns the first match -
+no changes to `detection.py` needed.
 
 ```python
-# In detect_vendor_and_format():
-if extension == ".acm":
-    vendor = _detect_vendor_from_acm_header(path)
-    return FileDetection(path=path, extension=extension, vendor=vendor)
+CAREFUSION_EIT_SPEC = HeaderFormatSpec(
+    name="Carefusion_EIT_v1",
+    vendor="carefusion",
+    magic_string="CareFusion",      # ASCII substring in first magic_search_bytes bytes
+    magic_search_bytes=256,
+    encoding="utf-8",
+    frame_size_bytes=5120,          # byte-exact frame size for this firmware
+    n_electrodes=16,
+    n_measurements=208,
+)
 
-def _detect_vendor_from_acm_header(path: Path) -> str:
-    with path.open("rb") as f:
-        magic = f.read(8)
-    if magic == b"ACMEIT\x01\x00":
-        return "acmeit"
-    raise ValueError(f"Unrecognised .acm header in '{path}'.")
+HEADER_FORMAT_SPECS: tuple[HeaderFormatSpec, ...] = (
+    DRAEGER_EIT_HEADER_SPEC,
+    CAREFUSION_EIT_SPEC,            # ← add here; detection is automatic
+)
 ```
 
-**Binary without a header (size-based)** — add a `FormatSpec` to
-`BIN_FORMAT_SPECS` (see section 2). No detection function needed.
+`HeaderFormatSpec` fields:
 
-**Tabular** — extend `detect_vendor_from_tabular()` with a keyword found in the
-file header (first 40 lines):
+| Field | Purpose |
+|-------|---------|
+| `magic_string` | ASCII substring searched in the first `magic_search_bytes` |
+| `magic_search_bytes` | How many bytes to read for detection (keep it small) |
+| `encoding` | Header text encoding (usually `"latin-1"` or `"utf-8"`) |
+| `frame_size_bytes` | Byte-exact size of one binary frame - used by the parser |
+| `n_electrodes` / `n_measurements` | Protocol geometry metadata |
+
+---
+
+**`.eit`-style but with a new extension (e.g. `.acm`)**
+
+Add one branch in `detect_vendor_and_format()` that calls the same generic
+`detect_vendor_from_eit_header()` (if the magic-string approach works for this format):
+
+```python
+# In detect_vendor_and_format() - detection.py:
+if extension == ".acm":
+    vendor = detect_vendor_from_eit_header(path)  # reuses HEADER_FORMAT_SPECS
+    return FileDetection(path=path, extension=extension, vendor=vendor)
+```
+
+Then add the `HeaderFormatSpec` to `HEADER_FORMAT_SPECS` as above.
+
+---
+
+**Binary without a header (size-based, `.bin`)**
+
+Add a `FormatSpec` to `BIN_FORMAT_SPECS` (see [section 2](#1-add-a-new-dräger-bin-frame-size)).
+No changes to `detection.py` needed.
+
+---
+
+**Tabular (CSV / TXT / ASC)**
+
+File: `src/fasteit/parsers/detection.py` - extend `detect_vendor_from_tabular()`
+with a keyword found in the first 40 lines:
 
 ```python
 # In detect_vendor_from_tabular():
-for line in lines[:40]:
-    if "hamilton medical" in line.lower():
-        return "hamilton"
+if "hamilton medical" in normalized:
+    return "hamilton"
 ```
 
 ---
 
-### Step 2 — Schema definition
+### Step 2 - Schema definition
 
-**Binary** — define a numpy structured dtype (byte-exact) and a Medibus-style
+**Binary** - define a numpy structured dtype (byte-exact) and a Medibus-style
 field list. File: `src/fasteit/parsers/acmeit/acmeit_dtypes.py` (new)
 
 ```python
@@ -309,8 +185,8 @@ ACMEIT_FRAME_DTYPE = np.dtype([
 # Total: 8 + 4096 + 4 + 4 = 4112 bytes
 ```
 
-**Tabular** — define a `(snake_case_name, unit, is_continuous)` field list.
-*(Optional but recommended — makes the schema self-documenting and testable.)*
+**Tabular** - define a `(snake_case_name, unit, is_continuous)` field list.
+*(Optional but recommended - makes the schema self-documenting and testable.)*
 File: `src/fasteit/parsers/hamilton/hamilton_dtypes.py` (new)
 
 ```python
@@ -329,7 +205,7 @@ breath-averaged values without touching the parser.
 
 ---
 
-### Step 3 — Parser class
+### Step 3 - Parser class
 
 File: `src/fasteit/parsers/<vendor>/<vendor>_parser.py` (new)
 
@@ -352,7 +228,8 @@ class AcmEitParser(BaseParser):
         return True
 
     def parse(self, path: Path) -> ReconstructedFrameData:
-        # np.memmap with ACMEIT_FRAME_DTYPE, sentinel → NaN, fs estimation ...
+        # np.memmap with ACMEIT_FRAME_DTYPE, fs estimation ...
+        # (keep sentinel values as-is: NaN replacement belongs to preprocessing)
         return ReconstructedFrameData(
             frames=frames,
             aux_signals=aux_signals,
@@ -395,7 +272,7 @@ class HamiltonParser(BaseParser):
         )
         df = pd.read_csv(
             io.StringIO("".join(lines[header_idx:])),
-            sep=";",            # or "\t" — check the real file
+            sep=";",            # or "\t" - check the real file
             decimal=",",
             na_values=["-", "---"],
             index_col=False,
@@ -419,7 +296,7 @@ class HamiltonParser(BaseParser):
 
 ---
 
-### Step 4 — Register in loader
+### Step 4 - Register in loader
 
 File: `src/fasteit/parsers/loader.py`
 
@@ -440,7 +317,7 @@ to the same parser factory.
 
 ---
 
-### Step 5 — Export from package `__init__`
+### Step 5 - Export from package `__init__`
 
 File: `src/fasteit/parsers/__init__.py`
 
@@ -460,21 +337,47 @@ correct parser is called.
 
 ---
 
-## 4. Testing checklist
+## 3. Testing checklist
 
 Every new parser must have tests before it is considered done.
 Minimal coverage for a tabular parser:
 
-- [ ] `test_validate_returns_true_on_valid_file` — synthetic file, happy path
-- [ ] `test_validate_returns_false_on_wrong_extension` — wrong extension
-- [ ] `test_validate_returns_false_on_wrong_vendor_keyword` — wrong content
-- [ ] `test_parse_returns_continuous_signal_data` — correct type and `file_format`
-- [ ] `test_parse_fs_estimated` — `fs` is a reasonable integer (e.g. 50)
-- [ ] `test_parse_column_names_normalised` — no spaces or special characters
-- [ ] `test_parse_time_column_present` — `"time"` in `data.table.columns`
-- [ ] `test_parse_continuous_channels_present` — at least one signal channel
-- [ ] `test_parse_raises_on_missing_table_section` — `ValueError` on malformed file
-- [ ] `test_load_data_routes_to_parser` — `load_data(path).vendor == "myvendor"`
+- [ ] `test_validate_returns_true_on_valid_file` - synthetic file, happy path
+- [ ] `test_validate_returns_false_on_wrong_extension` - wrong extension
+- [ ] `test_validate_returns_false_on_wrong_vendor_keyword` - wrong content
+- [ ] `test_parse_returns_continuous_signal_data` - correct type and `file_format`
+- [ ] `test_parse_fs_estimated` - `fs` is a reasonable integer (e.g. 50)
+- [ ] `test_parse_column_names_normalised` - no spaces or special characters
+- [ ] `test_parse_time_column_present` - `"time"` in `data.table.columns`
+- [ ] `test_parse_continuous_channels_present` - at least one signal channel
+- [ ] `test_parse_raises_on_missing_table_section` - `ValueError` on malformed file
+- [ ] `test_load_data_routes_to_parser` - `load_data(path).vendor == "myvendor"`
 
 ---
 
+## 4. Where a new device goes
+
+Create `parsers/<vendor>/` like the existing ones: one `<vendor>_parser.py`, one
+`<vendor>_dtypes.py`, one `__init__.py`. Then follow the steps of
+[section 2](#2-add-a-new-parser). The files of the parsing layer today:
+
+```
+src/fasteit/
+├── models/
+│   ├── base_data.py              BaseData: fields common to every container
+│   ├── reconstructed_data.py     ReconstructedFrameData: images
+│   ├── continuous_data.py        ContinuousSignalData: signals only
+│   └── raw_impedance_data.py     RawImpedanceData: raw measurements
+└── parsers/
+    ├── loader.py                 load_data, load_many, load_folder, the registry
+    ├── detection.py              detect_vendor_and_format: what file is this?
+    ├── base.py                   BaseParser: validate, parse, parse_safe
+    ├── bin_formats.py            the known .bin frame layouts
+    ├── header_formats.py         the known .eit headers
+    ├── errors.py                 ParserError and its subclasses
+    ├── draeger/
+    │   ├── bin/                  DragerBinParser, frame layouts, timestamps
+    │   ├── eit/                  DragerEitParser, header and calibration, GREIT bridge
+    │   └── asc/                  DragerAscParser
+    └── timpel/                   TimpelTabularParser, auxiliary columns
+```

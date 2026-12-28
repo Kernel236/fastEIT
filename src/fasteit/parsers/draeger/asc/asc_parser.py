@@ -58,11 +58,11 @@ class DragerAscParser(BaseParser):
     """Parser for Dräger PulmoVista 500 `.asc` tabular exports.
 
     The `.asc` file contains several sections:
-    - ASCII header       — recording metadata (file, length, filter settings)
-    - Dynamic Image      — 32×32 pixel table, one row per frame (skipped)
-    - Tidal Image        — 32×32 pixel table, breath-averaged (skipped)
-    - Tidal Variations   — breath-averaged summary (~11 columns, skipped)
-    - Continuous waveforms — frame-by-frame signal table (~68 columns, parsed)
+    - ASCII header       - recording metadata (file, length, filter settings)
+    - Dynamic Image      - 32×32 pixel table, one row per frame (skipped)
+    - Tidal Image        - 32×32 pixel table, breath-averaged (skipped)
+    - Tidal Variations   - breath-averaged summary (~11 columns, skipped)
+    - Continuous waveforms - frame-by-frame signal table (~68 columns, parsed)
 
     This parser targets the continuous waveforms section, identified by its
     header row starting with ``Image`` and containing more than 20 tab-separated
@@ -75,6 +75,14 @@ class DragerAscParser(BaseParser):
     """
 
     def validate(self, path: Path) -> bool:
+        """Whether the file looks like a Dräger ``.asc`` export.
+
+        Args:
+            path: The file.
+
+        Returns:
+            True for a non-empty ``.asc``, ``.txt`` or ``.csv`` whose header is Dräger's.
+        """
         path = Path(path)
         if not path.exists() or path.stat().st_size == 0:
             return False
@@ -88,6 +96,18 @@ class DragerAscParser(BaseParser):
         return vendor == "draeger"
 
     def parse(self, path: Path) -> ContinuousSignalData:
+        """Read the continuous signals of a Dräger ``.asc`` export (no images).
+
+        Args:
+            path: The file.
+
+        Returns:
+            The signals, one row per frame, with the header metadata.
+
+        Raises:
+            ValueError: if the file has no continuous waveform table, or the table has no
+                data rows.
+        """
         path = Path(path)
 
         with path.open("r", encoding="latin1", errors="replace") as f:

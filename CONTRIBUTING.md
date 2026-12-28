@@ -34,7 +34,21 @@ ruff check src/ tests/
 ruff format src/ tests/
 ```
 
-Both checks run automatically on every push via GitHub Actions.
+GitHub Actions runs `ruff check` and `ruff format --check` on every pull request
+to `dev` or `main`, and on every push to those branches.
+
+## Documentation
+
+The site is built with [MkDocs](https://www.mkdocs.org/) from `docs/` and from the
+docstrings of the code (Google style). To see it while editing:
+
+```bash
+pip install -e ".[docs]"
+mkdocs serve
+```
+
+A pull request is checked with `mkdocs build --strict`: a broken link or a docstring
+parameter that is not in the signature fails the build.
 
 ## Running tests
 
@@ -43,24 +57,25 @@ pytest tests/
 ```
 
 Tests that require real patient files are skipped automatically if the files
-are not present (they are gitignored).
+are not present (they are gitignored). Use `pytest -rs` to see which tests were
+skipped and why.
 
 ## Adding a new parser
 
-See [docs/parsing_layer.md](docs/parsing_layer.md) for a step-by-step recipe
-covering detection, schema definition, parser class, loader registration, and
-the testing checklist.
+See [docs/parsing_layer.md](https://github.com/Kernel236/fastEIT/blob/dev/docs/parsing_layer.md)
+for a step-by-step recipe covering detection, schema definition, parser class,
+loader registration, and the testing checklist.
 
 ## Pull request process
 
-Please ensure to discuss about your idea with an Github issue before opening a PR. 
+Please open a GitHub issue to discuss your idea before opening a PR.
 
 1. Fork the repository and create a branch from `dev`
 2. Make your changes with tests
-3. Ensure `ruff check` and `pytest` pass locally
+3. Ensure `ruff check`, `ruff format --check` and `pytest` pass locally
 4. Open a PR targeting `dev` (not `main`)
 5. Describe what changed and why
 
 ## Code of Conduct
 
-This project follows the [Contributor Covenant](CODE_OF_CONDUCT.md).
+This project follows the [Contributor Covenant](https://github.com/Kernel236/fastEIT/blob/dev/CODE_OF_CONDUCT.md).

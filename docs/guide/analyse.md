@@ -1,0 +1,127 @@
+# Analyse a recording
+
+## 1. A tidal recording
+
+```python
+from fasteit.config import PreprocessingConfig
+from fasteit.features import tidal_features
+from fasteit.models import RecordingContext
+from fasteit.parsers.loader import load_data
+from fasteit.preprocessing import preprocess
+
+raw = load_data("P01_T0.bin")
+recording = preprocess(
+    raw,
+    config=PreprocessingConfig(heart_rate_bpm=85),   # optional: removes the cardiac component
+    context=RecordingContext(patient_id="P01", label="T0", tidal_volume_ml=450),
+)
+tidal = tidal_features(recording)
+```
+
+| What | Where |
+|------|-------|
+| the breaths: times, quality flags, PEEP, plateau, driving pressure, tidal volume | `recording.breaths` |
+| EELI, TIV, GI, centre of ventilation and compliance of each breath | `tidal.breaths` |
+| the same for the ventral, dorsal, right and left halves | `tidal.regions` |
+| median and quartiles over the valid breaths | `tidal.summary` |
+| what each step did, with its warnings | `recording.log`, `tidal.log` |
+
+**Heart rate.** With `heart_rate_bpm` the MDN filter removes the cardiac component. Without
+it the signal is only smoothed (0.1 s moving average) and the cardiac component stays.
+
+## 2. A PEEP trial
+
+```python
+from fasteit.config import AnalysisConfig, SegmentationConfig
+from fasteit.features import peep_trial_features
+from fasteit.models import RecordingContext
+from fasteit.parsers.loader import load_data
+from fasteit.preprocessing import preprocess
+from fasteit.segmentation import segment_peep_trial
+
+recording = preprocess(
+    load_data("P01_trial.bin"),
+    context=RecordingContext(patient_id="P01", label="supine", protocol="peep_trial",
+                             tidal_volume_ml=450),
+)
+trial = segment_peep_trial(
+    recording,
+    SegmentationConfig(peep_levels=(16, 14, 12, 10, 8, 6, 4, 2, 0)),   # the protocol
+)
+trial_features = peep_trial_features(
+    trial, AnalysisConfig(ri_peep_high=14, ri_peep_low=4)   # the two levels of R/I
+)
+```
+
+| What | Where |
+|------|-------|
+| the PEEP steps: measured level, level of the protocol (`peep_set`), breaths analysed, driving pressure, tidal volume | `trial.steps` |
+| the breaths, with their step and whether they were analysed | `trial.breaths` |
+| each step: compliance, Costa collapse and overdistension, changes between steps | `trial_features.steps` |
+| crossing PEEP, best PEEP, recruitment-to-inflation ratio (R/I) | `trial_features.summary` |
+
+The steps are found on the airway pressure. Without it, or to choose the breaths yourself,
+place them by hand ([cut a recording](segments.md)). `peep_levels` gives each step its
+level of the protocol, so that patients can be compared. R/I is computed between the two
+levels of `AnalysisConfig`, which must be levels of the protocol.
+
+## 3. A recording with two parts
+
+A baseline and a PEEP trial in the same file: preprocess the whole file once, then analyse
+each part. Times are in seconds from the start of the file ([cut a recording](segments.md)).
+
+```python
+from fasteit.config import AnalysisConfig, SegmentationConfig
+from fasteit.features import peep_trial_features, tidal_features
+from fasteit.models import RecordingContext, Segment
+from fasteit.parsers.loader import load_data
+from fasteit.preprocessing import preprocess
+from fasteit.segmentation import segment_peep_trial
+
+recording = preprocess(
+    load_data("P02_T0.bin"),
+    exclusions=[Segment(285, 300, label="movement")],
+    context=RecordingContext(patient_id="P02", label="T0", tidal_volume_ml=450),
+)
+baseline = tidal_features(recording, phase=Segment(0, 290, "phase", "tidal"))
+trial = segment_peep_trial(
+    recording,
+    SegmentationConfig(peep_levels=(16, 14, 12, 10, 8, 6, 4, 2, 0)),
+    phase=Segment(300, 1500, "phase", "peep_trial"),
+)
+trial_features = peep_trial_features(trial, AnalysisConfig(ri_peep_high=14, ri_peep_low=4))
+```
+
+A breath belongs to a part when it starts and ends inside it. In the tables the parts are
+told apart by the name of the phase.
+
+## 4. Check the result
+
+```python
+from fasteit.plotting import plot_breaths
+
+plot_breaths(tidal)           # section 1: breaths used, flagged, excluded; lung mask
+plot_breaths(trial)           # section 2: the same, with the steps and their level
+```
+
+Look at the figure before trusting the numbers: if unstable breaths were analysed, exclude
+them and preprocess again ([review figures](../review.md)). Then read the logs
+(`recording.log`, `trial.log`, `features.log`): each `WARNING:` says what is missing or
+wrong and what it changes.
+
+## 5. Save the tables
+
+```python
+from fasteit.export import combine_tables, recording_tables, write_csv
+
+write_csv(recording_tables(tidal), "results/P01_T0/")          # one analysis (section 1)
+
+tables = combine_tables([                                       # two parts (section 3)
+    recording_tables(baseline, phase="baseline"),
+    recording_tables(trial_features, phase="trial"),
+])
+write_csv(tables, "results/P02_T0/")
+```
+
+Every row starts with `patient_id`, `label` and `phase`, so the tables of many recordings
+can be put together and joined with the clinical data ([export](../export.md)).

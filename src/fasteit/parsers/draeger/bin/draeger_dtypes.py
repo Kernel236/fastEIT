@@ -5,10 +5,9 @@ Each .bin file is a flat sequence of frames. Two frame sizes exist:
 - 4382 bytes: extended format with PressurePod
     (FRAME_EXT_DTYPE, +24 bytes = 6 extra Medibus fields)
 
-Layout confirmed from three independent sources:
+Layout confirmed from two independent sources:
 1. EIDORS read_draeger_bin (MATLAB, GPL - format study only, no code copied)
-2. eitprocessing draeger.py v0.3 (Apache-2.0)
-3. Shared professional MATLAB analysis scripts
+2. eitprocessing draeger.py v1.8.7 (Apache-2.0; unchanged in v1.8.8)
 """
 
 from __future__ import annotations
@@ -52,8 +51,8 @@ FRAME_EXT_DTYPE = np.dtype(
 # Index in this list == index in medibus_data array.
 #
 # Architecture (confirmed vs. eitprocessing draeger.py, Apache-2.0):
-#   BASE (4358 bytes, "original"):      52 fields — idx 51 = time_at_low_pressure (Tlow)
-#   EXT  (4382 bytes, "pressure_pod"):  58 fields — idx 51 = high_pressure (PHigh),
+#   BASE (4358 bytes, "original"):      52 fields - idx 51 = time_at_low_pressure (Tlow)
+#   EXT  (4382 bytes, "pressure_pod"):  58 fields - idx 51 = high_pressure (PHigh),
 #                                                    idx 52 = low_pressure (Plow),
 #                                                    idx 53 = time_at_low_pressure (Tlow, shifted!),
 #                                                    idx 54-57 = PressurePod continuous channels
@@ -113,7 +112,7 @@ _MEDIBUS_COMMON: list[tuple[str, str, bool]] = [
     ("time_constant", "s", False),
     ("upper_20pct_compliance_ratio", "", False),
     ("end_inspiratory_pressure", "mbar", False),
-    ("expiratory_tidal_volume", "mL", False),  # idx 50 — last common field
+    ("expiratory_tidal_volume", "mL", False),  # idx 50 - last common field
 ]  # 51 fields
 
 # ── BASE tail: idx 51 ──────────────────────────────────────────────────────────
@@ -147,4 +146,9 @@ MEDIBUS_BASE_INDEX: dict[str, int] = {
 
 MEDIBUS_EXT_INDEX: dict[str, int] = {
     name: i for i, (name, _unit, _continuous) in enumerate(MEDIBUS_EXT_FIELDS)
+}
+
+# Unit of each Medibus field, by name (the two formats give the same unit to a name).
+MEDIBUS_UNITS: dict[str, str] = {
+    name: unit for name, unit, _continuous in MEDIBUS_BASE_FIELDS + MEDIBUS_EXT_FIELDS
 }

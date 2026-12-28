@@ -1,6 +1,6 @@
 """RawImpedanceData: container for raw transimpedance measurements.
 
-Produced by: DragerEitParser (.eit), TimpelRawParser (.x).
+Produced by: DragerEitParser (.eit).
 Primary use case: pyEIT interface for image reconstruction.
 """
 
@@ -21,12 +21,19 @@ class RawImpedanceData(BaseData):
     before any image reconstruction. The intended consumer is pyEIT.
 
     Attributes:
-        measurements: Raw transimpedance array, shape (N_frames, 208).
+        measurements: Calibrated transimpedance array, shape (N_frames, 208).
+                      Values are gain-corrected (for Dräger: the primary set minus the
+                      reference set, each scaled by an empirical constant), not raw ADC counts and not yet image-reconstructed.
                       208 = 16 electrodes × 13 measurement pairs
-                      (adjacent drive, standard Dräger/Timpel pattern).
+                      (adjacent drive, standard Dräger pattern).
+        aux_signals:  Optional dict of auxiliary waveforms keyed by signal
+                      name, e.g. ``{"timestamp": ..., "frame_counter": ...,
+                      "medibus_Paw": ...}``. Each value is a 1-D array of
+                      length N_frames.
     """
 
     measurements: np.ndarray | None = None
+    aux_signals: dict[str, np.ndarray] | None = None
 
     def __post_init__(self) -> None:
         if self.measurements is not None:

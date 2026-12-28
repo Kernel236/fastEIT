@@ -2,7 +2,7 @@
 
 Column layout (1030 columns per frame, comma-separated CSV, no header):
 
-  cols  0–1023  pixel impedance — 32×32 reconstructed image (row-major)
+  cols  0-1023  pixel impedance - 32×32 reconstructed image (row-major)
   col  1024     airway_pressure  (cmH₂O)
   col  1025     flow             (L/s)
   col  1026     volume           (L)
@@ -42,7 +42,7 @@ TIMPEL_MAX_FLAG_COL: int = 1028
 TIMPEL_QRS_FLAG_COL: int = 1029
 
 TIMPEL_NAN_SENTINEL: float = -1000.0
-TIMPEL_DEFAULT_SAMPLE_FREQUENCY: float = 50.0  # Hz — fixed by device firmware
+TIMPEL_DEFAULT_SAMPLE_FREQUENCY: float = 50.0  # Hz - fixed by device firmware
 
 # ---------------------------------------------------------------------------
 # Ordered auxiliary signal field names (maps col offset → dict key)
@@ -57,6 +57,16 @@ TIMPEL_AUX_FIELDS: tuple[str, ...] = (
     "max_flag",  # col 1028, binary (inspiration peak)
     "qrs_flag",  # col 1029, binary (QRS complex)
 )
+
+# Unit of each auxiliary field ("" for the binary flags).
+TIMPEL_AUX_UNITS: dict[str, str] = {
+    "airway_pressure": "cmH2O",
+    "flow": "L/s",
+    "volume": "L",
+    "min_flag": "",
+    "max_flag": "",
+    "qrs_flag": "",
+}
 
 # ---------------------------------------------------------------------------
 # Structured dtype for ReconstructedFrameData.frames

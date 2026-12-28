@@ -2,11 +2,9 @@
 .claude/
 CLAUDE.md
 
-# Test files (patient data — never commit)
-/src/fasteit/test_files/*
+# Test files (patient data - never commit): the folder, or a link with its name
+/src/fasteit/test_files
 
-# Internal tools (not part of the library)
-tools/
 
 
 # (timpel scaffold now tracked — implementation in progress)
@@ -40,6 +38,9 @@ coverage.xml
 .ipynb_checkpoints/
 *.ipynb~
 
+
+/docs/reverse_eng/infivision_rec_format.ipynb
+
 # OS
 .DS_Store
 Thumbs.db
@@ -48,3 +49,13 @@ Thumbs.db
 .vscode/
 .idea/
 *.swp
+
+# MkDocs build output
+site/
+
+# Never public: trained ML models and their caches, private notebooks, local tool state
+.ml_cache/
+notebooks/private/
+*.npz
+*.joblib
+.superpowers/

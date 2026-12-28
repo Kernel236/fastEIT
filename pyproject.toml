@@ -3,30 +3,32 @@ requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [project]
-name = "fasteit"
-version = "0.1.0.dev0"
+name = "fasteit-lib"
+version = "1.0.0"
 description = "EIT data parsing, preprocessing, and clinical feature extraction for Dräger PulmoVista"
+authors = [{ name = "Riccardo Del Signore" }]
 readme = "README.md"
 license = { file = "LICENSE" }
 requires-python = ">=3.10"
 keywords = ["EIT", "electrical impedance tomography", "mechanical ventilation", "clinical", "ICU"]
 classifiers = [
-    "Development Status :: 2 - Pre-Alpha",
+    "Development Status :: 5 - Production/Stable",
     "Intended Audience :: Science/Research",
     "License :: OSI Approved :: Apache Software License",
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
     "Topic :: Scientific/Engineering :: Medical Science Apps.",
 ]
 dependencies = [
     "numpy>=1.24",
     "scipy>=1.10",
     "pandas>=2.0",
-    "pyarrow>=12.0",
     "matplotlib>=3.7",
-    "h5py>=3.8",
+    "scikit-image>=0.22",  # watershed lung mask (preprocessing/lung_mask.py)
 ]
 
 [project.optional-dependencies]
@@ -38,17 +40,35 @@ dev = [
     "pytest-cov>=4.1",
     "ruff>=0.4",
     "coverage[toml]>=7.3",
+    "eitprocessing==1.8.8",  # reference for the equivalence tests (tests/preprocessing)
 ]
-
-tools = [
-    "streamlit>=1.32",
+docs = [
+    "mkdocs>=1.6",
+    "mkdocs-material>=9.5",
+    "mkdocstrings[python]>=0.26",
+    "mike>=2.1",
 ]
 
 [project.urls]
 Repository = "https://github.com/Kernel236/fastEIT"
+Documentation = "https://kernel236.github.io/fastEIT/"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/fasteit"]
+
+# The source archive holds only what is needed to build, test and cite the package: never
+# the local folders (test recordings, caches, private notebooks), even if not ignored by git.
+[tool.hatch.build.targets.sdist]
+include = [
+    "src/fasteit",
+    "tests",
+    "README.md",
+    "LICENSE",
+    "NOTICE",
+    "CITATION.cff",
+    "pyproject.toml",
+]
+exclude = ["src/fasteit/test_files"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
