@@ -1,9 +1,5 @@
 # Analyse a recording
 
-One recording, from the file to the tables, with the functions of each step called one
-after the other. Every value is in the objects and in the exported tables; nothing has
-to be computed by hand.
-
 ## 1. A tidal recording
 
 ```python
@@ -24,17 +20,14 @@ tidal = tidal_features(recording)
 
 | What | Where |
 |------|-------|
-| breaths found, with times, quality flags, PEEP, plateau, driving pressure, tidal volume | `recording.breaths` |
-| EELI, TIV, GI, centre of ventilation, compliance of each breath | `tidal.breaths` |
-| the same by region: ventral, dorsal, right, left (the objects also hold layers and quadrants; the exported tables have the four halves only) | `tidal.regions` |
+| the breaths: times, quality flags, PEEP, plateau, driving pressure, tidal volume | `recording.breaths` |
+| EELI, TIV, GI, centre of ventilation and compliance of each breath | `tidal.breaths` |
+| the same for the ventral, dorsal, right and left halves | `tidal.regions` |
 | median and quartiles over the valid breaths | `tidal.summary` |
-| what each step did: checks passed (`OK:`), facts, warnings (`WARNING:`) | `recording.log`, `tidal.log` |
+| what each step did, with its warnings | `recording.log`, `tidal.log` |
 
-**Optional inputs.** Without `heart_rate_bpm` the cardiac component is not removed (a
-0.1 s moving average only). Without a tidal volume (typed, or measured on the ventilator
-curves) the values in mL stay empty and compliance is in EIT units only.
-`PreprocessingConfig` cannot be changed once made: for another value make a new one, e.g.
-`dataclasses.replace(config, heart_rate_bpm=80)`.
+**Heart rate.** With `heart_rate_bpm` the MDN filter removes the cardiac component. Without
+it the signal is only smoothed (0.1 s moving average) and the cardiac component stays.
 
 ## 2. A PEEP trial
 
@@ -62,26 +55,20 @@ trial_features = peep_trial_features(
 
 | What | Where |
 |------|-------|
-| PEEP steps: measured level, level of the protocol (`peep_set`), breaths analysed, driving pressure, tidal volume | `trial.steps` |
-| breaths with their step and whether they were analysed | `trial.breaths` |
-| each step: compliance and % of the best, Costa collapse and overdistension, changes between steps | `trial_features.steps` |
-| crossing PEEP, best PEEP, recruitment-to-inflation ratio (global and by region; only with the two levels of `AnalysisConfig`) | `trial_features.summary` |
+| the PEEP steps: measured level, level of the protocol (`peep_set`), breaths analysed, driving pressure, tidal volume | `trial.steps` |
+| the breaths, with their step and whether they were analysed | `trial.breaths` |
+| each step: compliance, Costa collapse and overdistension, changes between steps | `trial_features.steps` |
+| crossing PEEP, best PEEP, recruitment-to-inflation ratio (R/I) | `trial_features.summary` |
 
-The steps are found on the airway pressure. Without a pressure signal, or to choose the
-breaths yourself, place the steps by hand ([cut a recording](segments.md)). With the
-levels of the protocol (`peep_levels`), each step also gets the level of the protocol
-(`peep_set`), and crossing PEEP and best PEEP are given on those levels when every step
-matches one; otherwise they are given on the PEEP of the steps (measured, or typed with
-the steps placed by hand), and the log says which. Without `peep_levels`, `peep_set` is
-empty and the PEEP of the steps is used. The recruitment-to-inflation ratio needs both:
-it is computed between the steps at the two levels of `AnalysisConfig`, which must be
-levels of the protocol (no R/I without them).
+The steps are found on the airway pressure. Without it, or to choose the breaths yourself,
+place them by hand ([cut a recording](segments.md)). `peep_levels` gives each step its
+level of the protocol, so that patients can be compared. R/I is computed between the two
+levels of `AnalysisConfig`, which must be levels of the protocol.
 
 ## 3. A recording with two parts
 
-A baseline at one PEEP and a PEEP trial in the same file: preprocess the whole file once
-(same filters, same lung mask), then analyse each part. Times are in seconds from the
-start of the file; [cut a recording](segments.md) shows how to find them.
+A baseline and a PEEP trial in the same file: preprocess the whole file once, then analyse
+each part. Times are in seconds from the start of the file ([cut a recording](segments.md)).
 
 ```python
 from fasteit.config import AnalysisConfig, SegmentationConfig
@@ -105,10 +92,8 @@ trial = segment_peep_trial(
 trial_features = peep_trial_features(trial, AnalysisConfig(ri_peep_high=14, ri_peep_low=4))
 ```
 
-Each part is an analysis of its own. A breath belongs to a part when it starts and ends
-inside it. In the exported tables the parts are told apart by the name of the phase
-(section 5). The exclusion is widened by 0.5 s on each side: see
-[cut a recording](segments.md#rules).
+A breath belongs to a part when it starts and ends inside it. In the tables the parts are
+told apart by the name of the phase.
 
 ## 4. Check the result
 
@@ -119,14 +104,10 @@ plot_breaths(tidal)           # section 1: breaths used, flagged, excluded; lung
 plot_breaths(trial)           # section 2: the same, with the steps and their level
 ```
 
-Look at the figure before trusting the numbers: if a stretch of unstable breaths was
-analysed, exclude it and preprocess again ([review figures](../review.md)). Then read the
-logs (`recording.log`, `trial.log`, `features.log`): a recording with all it needs and no
-problem has only checks (`OK:`) and facts; each `WARNING:` says what is missing or wrong
-and what it changes, once, where it is found. These logs belong to the result and are
-exported with it ([export](../export.md)). The technical messages of the library go
-through Python `logging` (loggers `fasteit.*`), which fastEIT never configures: the script
-or the application decides where they go, e.g. `logging.basicConfig(level=logging.INFO)`.
+Look at the figure before trusting the numbers: if unstable breaths were analysed, exclude
+them and preprocess again ([review figures](../review.md)). Then read the logs
+(`recording.log`, `trial.log`, `features.log`): each `WARNING:` says what is missing or
+wrong and what it changes.
 
 ## 5. Save the tables
 
@@ -139,13 +120,8 @@ tables = combine_tables([                                       # two parts (sec
     recording_tables(baseline, phase="baseline"),
     recording_tables(trial_features, phase="trial"),
 ])
-write_csv(tables, "results/study/")
+write_csv(tables, "results/P02_T0/")
 ```
 
 Every row starts with `patient_id`, `label` and `phase`, so the tables of many recordings
-can be put together and joined with the clinical data ([export](../export.md)). Only
-Dräger `.bin` and Timpel files can be analysed; `.eit` and `.asc` are read but not
-analysed ([supported files](../getting_started.md#supported-files)).
-
-How each step works: [preprocessing](../preprocessing.md),
-[segmentation](../segmentation.md), [clinical indices](../features.md).
+can be put together and joined with the clinical data ([export](../export.md)).
