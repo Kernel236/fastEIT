@@ -25,9 +25,8 @@ pip install fasteit-lib==1.0.0                             # a fixed version
 pip install git+https://github.com/Kernel236/fastEIT.git   # the development version
 ```
 
-The package is installed as `fasteit-lib` and imported as `fasteit`. A study, or an app
-built on fastEIT, should install a fixed version: its results then do not change when the
-library does. Python 3.10 to 3.14. For development (tests, linting, the site):
+The package is installed as `fasteit-lib` and imported as `fasteit`. Python 3.10 to 3.14.
+For development (tests, linting, the site):
 
 ```bash
 git clone https://github.com/Kernel236/fastEIT.git && cd fastEIT

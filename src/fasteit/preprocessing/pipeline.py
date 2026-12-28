@@ -17,7 +17,7 @@ Fixed order of the steps (notebooks/05_preprocessing_choices.ipynb):
 
 Every step writes what it did in ``EITRecording.log`` (saved with the results) and
 in the Python logger ``fasteit.preprocessing.pipeline`` (technical log, configured by
-the application, not here).
+the script that calls fastEIT, not here).
 """
 
 from __future__ import annotations
@@ -558,8 +558,7 @@ def preprocess(
 ) -> EITRecording:
     """Preprocess one recording: cardiac step, breaths, quality, lung mask, regions.
 
-    Same inputs give the same output, so an application only needs to store the
-    inputs (file, config, exclusions, context).
+    Same inputs give the same output.
 
     Args:
         raw:        Parsed recording with pixels (Draeger ``.bin`` or Timpel).
