@@ -51,4 +51,6 @@ jobs:
           path: dist/
 
       - name: Publish on PyPI
-        uses: pypa/gh-action-pypi-publish@release/v1
+        # Pinned to the commit of release v1.14.3 (a third-party action with the right to publish):
+        # update it on purpose, after checking the new release.
+        uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086  # v1.14.3
