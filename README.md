@@ -3,6 +3,8 @@
 | | |
 |:---|:---|
 | **Status** | ![Stable](https://img.shields.io/badge/Status-Stable-brightgreen) |
+| **Citation** | [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25733369.svg)](https://doi.org/10.5281/zenodo.25733369) |
+| **PyPI** | [![PyPI](https://img.shields.io/pypi/v/fasteit-lib)](https://pypi.org/project/fasteit-lib/) |
 | **License** | ![Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg) |
 | **Python** | ![Python](https://img.shields.io/badge/Python-3.10%20to%203.14-blue) |
 | **Docs** | [![Docs](https://github.com/Kernel236/fastEIT/actions/workflows/docs.yml/badge.svg)](https://kernel236.github.io/fastEIT/) |
@@ -84,6 +86,9 @@ the papers of the methods you report: they are listed in [CITATION.cff](CITATION
 each method page. fastEIT reimplements steps of eitprocessing and checks them against it;
 when you report those steps, cite Somhorst et al., J Open Source Softw 2026, DOI:
 10.21105/joss.08179.
+
+For version 1.0.0: Del Signore R. fastEIT (version 1.0.0) [software]. Zenodo; 2026.
+DOI: 10.5281/zenodo.25733370. All versions: DOI: 10.5281/zenodo.25733369.
 
 ## Author and AI assistance
 

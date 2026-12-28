@@ -6,6 +6,9 @@ each method page. fastEIT reimplements steps of eitprocessing and checks them ag
 when you report those steps, cite Somhorst et al., J Open Source Softw 2026, DOI:
 10.21105/joss.08179.
 
+For version 1.0.0: Del Signore R. fastEIT (version 1.0.0) [software]. Zenodo; 2026.
+DOI: 10.5281/zenodo.25733370. All versions: DOI: 10.5281/zenodo.25733369.
+
 On GitHub, "Cite this repository" (on the right of the repository page) gives the
 citation of fastEIT in APA and BibTeX, from the same file.
 
