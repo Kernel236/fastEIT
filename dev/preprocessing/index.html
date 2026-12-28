@@ -23,7 +23,7 @@
       
       
       <link rel="icon" href="../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -55,7 +55,7 @@
     
       <link rel="stylesheet" href="../assets/_mkdocstrings.css">
     
-    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -425,6 +425,8 @@
       
         
       
+        
+      
     
     
     
@@ -597,6 +599,34 @@
     
   
     Export for statistical analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../citing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How to cite
   
 
     
@@ -809,10 +839,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#1-entry-point" class="md-nav__link">
+  <a href="#1-inputs" class="md-nav__link">
     <span class="md-ellipsis">
       
-        1. Entry point
+        1. Inputs
       
     </span>
   </a>
@@ -846,39 +876,6 @@
     <span class="md-ellipsis">
       
         4. Output
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#5-logs" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        5. Logs
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#6-limits" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        6. Limits
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#7-file-layout" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        7. File layout
       
     </span>
   </a>
@@ -1054,7 +1051,7 @@
   <span class="md-ellipsis">
     
   
-    Parsers
+    Reading files
   
 
     
@@ -1286,6 +1283,8 @@
       
         
       
+        
+      
     
     
     
@@ -1346,6 +1345,34 @@
     
   
     Extend the parsers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../building_blocks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Building blocks
   
 
     
@@ -1449,10 +1476,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#1-entry-point" class="md-nav__link">
+  <a href="#1-inputs" class="md-nav__link">
     <span class="md-ellipsis">
       
-        1. Entry point
+        1. Inputs
       
     </span>
   </a>
@@ -1486,39 +1513,6 @@
     <span class="md-ellipsis">
       
         4. Output
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#5-logs" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        5. Logs
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#6-limits" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        6. Limits
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#7-file-layout" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        7. File layout
       
     </span>
   </a>
@@ -1559,47 +1553,17 @@ protocol (tidal breathing, PEEP trial): each breath gets its EIT timings and qua
 and its ventilator values (PEEP, plateau, driving pressure, tidal volume). The
 segmentation by protocol and the clinical indices (EELI, TIV, GI, CoV, compliance)
 come in the next layers.</p>
-<p>The evidence for every choice is in <code>notebooks/05_preprocessing_choices.ipynb</code>
+<p>The evidence for every choice is in <a href="https://github.com/Kernel236/fastEIT/blob/dev/notebooks/05_preprocessing_choices.ipynb">notebook 05</a>
 (11 real recordings); for the pressures of each breath, in
-<code>notebooks/06_peep_trial_segmentation.ipynb</code> (four PEEP trials). The EIT steps
+<a href="https://github.com/Kernel236/fastEIT/blob/dev/notebooks/06_peep_trial_segmentation.ipynb">notebook 06</a> (four PEEP trials). The EIT steps
 reimplement <a href="https://github.com/EIT-ALIVE/eitprocessing">eitprocessing</a> v1.8.8
 (Somhorst et al., <em>JOSS</em> 2026;11(117):8179, DOI: 10.21105/joss.08179) and the tests
 check them against it.</p>
-<ol>
-<li><a href="#1-entry-point">Entry point</a></li>
-<li><a href="#2-steps">Steps</a></li>
-<li><a href="#3-ventilator-values-of-each-breath">Ventilator values of each breath</a></li>
-<li><a href="#4-output">Output</a></li>
-<li><a href="#5-logs">Logs</a></li>
-<li><a href="#6-limits">Limits</a></li>
-<li><a href="#7-file-layout">File layout</a></li>
-</ol>
-<hr />
-<h2 id="1-entry-point">1. Entry point<a class="headerlink" href="#1-entry-point" title="Permanent link">&para;</a></h2>
-<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">fasteit.config</span><span class="w"> </span><span class="kn">import</span> <span class="n">PreprocessingConfig</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">fasteit.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">RecordingContext</span><span class="p">,</span> <span class="n">Segment</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">fasteit.parsers.loader</span><span class="w"> </span><span class="kn">import</span> <span class="n">load_data</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">fasteit.preprocessing</span><span class="w"> </span><span class="kn">import</span> <span class="n">preprocess</span>
-
-<span class="n">raw</span> <span class="o">=</span> <span class="n">load_data</span><span class="p">(</span><span class="s2">"patient01.bin"</span><span class="p">)</span>
-<span class="n">recording</span> <span class="o">=</span> <span class="n">preprocess</span><span class="p">(</span>
-    <span class="n">raw</span><span class="p">,</span>                                             <span class="c1"># never modified</span>
-    <span class="n">config</span><span class="o">=</span><span class="n">PreprocessingConfig</span><span class="p">(</span><span class="n">heart_rate_bpm</span><span class="o">=</span><span class="mi">85</span><span class="p">),</span>   <span class="c1"># the choices of a study, with their source</span>
-    <span class="n">exclusions</span><span class="o">=</span><span class="p">[</span><span class="n">Segment</span><span class="p">(</span><span class="mi">120</span><span class="p">,</span> <span class="mi">180</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"cough"</span><span class="p">)],</span>   <span class="c1"># parts chosen by the user</span>
-    <span class="n">context</span><span class="o">=</span><span class="n">RecordingContext</span><span class="p">(</span>
-        <span class="n">patient_id</span><span class="o">=</span><span class="s2">"PZ01"</span><span class="p">,</span>
-        <span class="n">protocol</span><span class="o">=</span><span class="s2">"tidal"</span><span class="p">,</span>
-        <span class="n">tidal_volume_ml</span><span class="o">=</span><span class="mi">450</span><span class="p">,</span>                         <span class="c1"># optional: e.g. set in volume control</span>
-    <span class="p">),</span>
-<span class="p">)</span>
-</code></pre></div>
-<p>The same inputs always give the same output, so an application only needs to store
-the inputs (file, config, exclusions, context) and can recompute the rest.
-<code>PreprocessingConfig</code> is frozen: to change a parameter make a new one, e.g.
-<code>dataclasses.replace(config, heart_rate_bpm=80)</code>. It holds the choices a study may change
-(heart rate, quality flags, lung mask threshold, exclusion margin); the details of the
-methods taken from eitprocessing or fixed by the evidence are constants of their modules,
-with their source.</p>
+<h2 id="1-inputs">1. Inputs<a class="headerlink" href="#1-inputs" title="Permanent link">&para;</a></h2>
+<p><code>preprocess(raw, config, exclusions, context)</code>, in use in <a href="../guide/analyse/">analyse a recording</a>.
+The same inputs always give the same output. <code>PreprocessingConfig</code> holds the choices that
+can be changed (heart rate, quality flags, lung mask threshold, exclusion margin); the details of the methods taken from eitprocessing or fixed by the evidence are
+constants of their modules, with their source.</p>
 <h2 id="2-steps">2. Steps<a class="headerlink" href="#2-steps" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -1625,76 +1589,60 @@ with their source.</p>
 </tr>
 <tr>
 <td>3</td>
-<td>Respiratory rate from the Welch spectrum</td>
-<td><code>cardiac_filter</code></td>
-<td>eitprocessing <code>RateDetection</code></td>
-</tr>
-<tr>
-<td>4</td>
-<td>Cardiac step: MDN filter if the user gives the heart rate, otherwise a 0.1 s moving average (the heart is <strong>not</strong> removed)</td>
+<td>Cardiac step: MDN filter if the user gives the heart rate (with the respiratory rate estimated from the signal), otherwise a 0.1 s moving average (the heart is <strong>not</strong> removed)</td>
 <td><code>cardiac_filter</code></td>
 <td>Wisse et al., <em>Physiol Meas</em> 2024, DOI: 10.1088/1361-6579/ad46e3</td>
 </tr>
 <tr>
-<td>5</td>
-<td>Breath detection on the sum of all pixels: valley, peak, next valley</td>
+<td>4</td>
+<td>Breath detection on the sum of all pixels: valley, peak, next valley; gross outliers of the signal found around its median</td>
 <td><code>breaths</code></td>
-<td>eitprocessing <code>BreathDetection</code>, gross outliers around the median (notebook 05 §8b)</td>
+<td>eitprocessing <code>BreathDetection</code>, <a href="https://github.com/Kernel236/fastEIT/blob/dev/notebooks/05_preprocessing_choices.ipynb">notebook 05</a> §8b</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Quality flags and exclusions of each breath; <code>is_valid</code> = no flag and not excluded</td>
+<td><code>breath_quality</code>, <code>exclusions</code></td>
+<td><a href="https://github.com/Kernel236/fastEIT/blob/dev/notebooks/05_preprocessing_choices.ipynb">notebook 05</a> §8</td>
 </tr>
 <tr>
 <td>6</td>
-<td>Quality flags and exclusions of each breath; <code>is_valid</code> = no flag and not excluded</td>
-<td><code>breath_quality</code>, <code>exclusions</code></td>
-<td>notebook 05 §8</td>
+<td>Lung mask from the valid breaths: watershed of the TIV and amplitude maps at 15 % of the maximum TIV, the timing of each pixel found on these breaths without their EELI; islands &lt; 10 pixels removed</td>
+<td><code>lung_mask</code></td>
+<td>eitprocessing <code>WatershedLungspace</code>, <code>FilterROIBySize</code>, <a href="https://github.com/Kernel236/fastEIT/blob/dev/notebooks/05_preprocessing_choices.ipynb">notebook 05</a> §7c</td>
 </tr>
 <tr>
 <td>7</td>
-<td>Lung mask from the valid breaths: watershed of the TIV and amplitude maps at 15 % of the maximum TIV, islands &lt; 10 pixels removed</td>
-<td><code>lung_mask</code></td>
-<td>eitprocessing <code>WatershedLungspace</code>, <code>FilterROIBySize</code>, pixel timing on the valid breaths without their EELI (notebook 05 §7c)</td>
+<td>Regions of interest inside the mask and their signals</td>
+<td><code>regions</code></td>
+<td><a href="https://github.com/Kernel236/fastEIT/blob/dev/notebooks/05_preprocessing_choices.ipynb">notebook 05</a> §9</td>
 </tr>
 <tr>
 <td>8</td>
-<td>Regions of interest inside the mask and their signals</td>
-<td><code>regions</code></td>
-<td>notebook 05 §9</td>
-</tr>
-<tr>
-<td>9</td>
 <td>Auxiliary signals (pressures, flow, volume, device breath markers): "no data" values as NaN, channels without data left out, not filtered, the same units for every vendor</td>
 <td><code>auxiliary</code></td>
 <td>-</td>
 </tr>
 <tr>
-<td>10</td>
+<td>9</td>
 <td>Airway pressures of each breath: PEEP, plateau, driving pressure</td>
 <td><code>breath_pressures</code></td>
-<td>notebook 06 §2, §4</td>
+<td><a href="https://github.com/Kernel236/fastEIT/blob/dev/notebooks/06_peep_trial_segmentation.ipynb">notebook 06</a> §2, §4</td>
 </tr>
 <tr>
-<td>11</td>
+<td>10</td>
 <td>Inspiratory tidal volume of each breath</td>
 <td><code>tidal_volume</code></td>
 <td>-</td>
 </tr>
 </tbody>
 </table>
-<p>Two changes from eitprocessing keep a change of EELI (a new PEEP, a recalibration) or a
-long artifact from spoiling the whole recording. The timing of each pixel, needed for the
-amplitude map, is found on the valid breaths only and without their EELI, so excluded parts
-count nowhere; eitprocessing uses the whole recording, where a step of EELI can leave most
-of the lung out of the mask. Gross outliers are found around the median of the signal, not
-its mean, which an artifact on a few percent of the recording can move enough to make every
-sample invalid.</p>
 <p>There is one lung mask per recording, from the valid breaths of the whole recording:
 <code>preprocess()</code> does not know the phases. When a recording holds more than the part to
 analyse (a baseline before a PEEP trial, a part at another setting), exclude what is
 outside it if the mask must come from that part only.</p>
-<p>Breaths are <strong>flagged, never removed</strong>: the clinician decides what to use. Every
-exclusion is widened by 0.5 s on each side (<code>exclusion_margin_seconds</code>) and a breath that
-touches it is excluded. In the later layers a breath belongs to a phase or a PEEP step
-when it starts and ends inside it. The user-facing rules are in
-<a href="../guide/segments/#rules">cut a recording</a>.</p>
+<p><img alt="Mean TIV map, the lung mask drawn on it, and the four quarters of the halves of the lung" src="../assets/lung_mask_regions.png" /></p>
+<p><em>A supine PEEP trial; images seen from the feet, ventral on top, the patient's right on the left.</em></p>
 <p>Quality flags of each breath:</p>
 <table>
 <thead>
@@ -1790,13 +1738,9 @@ sensor cancels in the driving pressure:</p>
 <li><strong>start of inspiration</strong>: the last minimum of the pressure before its steepest rise,
   searched near the EIT valley;</li>
 <li><strong>PEEP</strong>: the median pressure in the 0.2 s before it;</li>
-<li><strong>start of expiration</strong>: the start of the last large fall of the pressure that
-  starts before it comes back near PEEP. A fall is large when it brings the
-  pressure down towards PEEP (counting only the part above PEEP + 2) at least a quarter
-  as much as the largest fall after the peak. So the fall from the peak (resistive
-  pressure), which can be steeper than the expiration, a slow end of expiration and a
-  dip below PEEP after it never move it. It is the start of the fall, not its steepest
-  point, so that an expiration that speeds up does not put the reading on the fall;</li>
+<li><strong>start of expiration</strong>: the start of the last large fall of the pressure towards PEEP,
+  not the fall from the peak (resistive pressure) nor a slow end of the expiration
+  (<a href="https://github.com/Kernel236/fastEIT/blob/dev/notebooks/06_peep_trial_segmentation.ipynb">notebook 06</a> §4; the rule in detail is in <code>breath_pressures</code>);</li>
 <li><strong>plateau</strong>: the median pressure from 0.25 to 0.05 s before the start of
   expiration, never in the first 0.15 s after the peak, only after an end-inspiratory
   hold of at least 0.2 s (ventilators often set 0.2-0.3 s; a short hold gives a
@@ -1804,20 +1748,17 @@ sensor cancels in the driving pressure:</p>
   is read the same way;</li>
 <li><strong>driving pressure</strong> = plateau - PEEP. The peak pressure is never used instead.</li>
 </ul>
+<p><img alt="Five breaths of a PEEP trial: the PEEP reading in blue, the plateau reading in orange" src="../assets/pressure_readings.png" /></p>
 <p>Where each was read, to check the method on the curve: <code>peep_from</code>, <code>peep_to</code>,
 <code>plateau_from</code>, <code>plateau_to</code> (seconds, from included to excluded, on the same time axis
 as <code>start_time</code>), NaN without a reading and for the values computed by the ventilator,
 which are not read on a curve. <code>plot_pressure_readings()</code> draws them
 (<a href="../review/">review figures</a>).</p>
-<p>The tidal volume is read in a window from half an expiration before the EIT breath
-(but not before the middle of the expiration before) to the middle of its own
-expiration, so that it holds the whole inspiration even when the EIT valley falls a
-little after the start of the inspiratory flow, and nothing of the inspirations around
-it. On the flow curve only the run of inspiratory flow around its peak is integrated,
-so that noise and cardiac oscillations around zero flow are not counted. In volume
-control it is the volume delivered, the one set on the ventilator. If the flow does
-not rise during the EIT inspiration of most breaths (inspiration recorded as
-negative), the log gives a warning.</p>
+<p>The tidal volume is read around each EIT breath, wide enough to hold the whole
+inspiration and nothing of the breaths around it; on the flow curve only the inspiratory
+flow around its peak is integrated, so that noise around zero flow is not counted. In
+volume control it is the volume delivered. If the flow does not rise during the EIT
+inspiration of most breaths (inspiration recorded as negative), the log gives a warning.</p>
 <p>A tidal volume typed by the user for the whole recording goes in
 <code>RecordingContext.tidal_volume_ml</code>: the volume set in volume control, or the mean on
 the case report form, only when it is the same for the whole recording (in pressure
@@ -1888,7 +1829,7 @@ typed volume outside 100-1500 mL gives a warning (litres typed instead of mL?).<
 </tr>
 <tr>
 <td><code>log</code></td>
-<td>what each step did: checks passed, facts, warnings (section 5)</td>
+<td>what each step did: checks passed, facts, warnings (<a href="../guide/analyse/#4-check-the-result">check the result</a>)</td>
 </tr>
 </tbody>
 </table>
@@ -1906,56 +1847,6 @@ e.g. a suspected artefact:</p>
 
 <span class="n">image</span> <span class="o">=</span> <span class="n">breath_tiv_map</span><span class="p">(</span><span class="n">recording</span><span class="p">,</span> <span class="n">breath</span><span class="o">.</span><span class="n">breath_id</span><span class="p">)</span>  <span class="c1"># (32, 32)</span>
 </code></pre></div>
-<h2 id="5-logs">5. Logs<a class="headerlink" href="#5-logs" title="Permanent link">&para;</a></h2>
-<p>There are two kinds of record, kept apart on purpose:</p>
-<ul>
-<li><strong><code>EITRecording.log</code></strong> belongs to the result: it says which filter ran, what was
-  excluded and every warning, and is saved with the data. Each message has a level:
-  <code>OK:</code> for a check that passed (no missing frames, respiratory rate inside the searched
-  range, heart rate away from it, pressure and volume read, every region with lung
-  pixels), no prefix for a fact (counts, sources), <code>WARNING:</code> for a check that failed or
-  a missing input with its consequence (e.g. no airway pressure). A missing input is
-  warned once, where it is read. A recording with all it needs and no problem has no
-  warning; the logs of segmentation and indices follow the same rules.</li>
-<li><strong>Technical logs</strong> go through Python <code>logging</code> (logger names
-  <code>fasteit.preprocessing.*</code>). The library never configures logging: the script or
-  application decides where the messages go, e.g. <code>logging.basicConfig(level=logging.INFO)</code>
-  in a notebook, or stdout collected by Docker in an application.</li>
-</ul>
-<h2 id="6-limits">6. Limits<a class="headerlink" href="#6-limits" title="Permanent link">&para;</a></h2>
-<ul>
-<li>The EIT steps are checked against eitprocessing, not against a gold standard. Adults
-  only (respiratory rate 6-60/min).</li>
-<li>Breaths are timed on the impedance, not on the ventilator: asynchrony is not detected,
-  and breaths within about 15 s of a sudden change of EELI are unreliable.</li>
-<li>PEEP is read at the airway opening, without intrinsic PEEP (with intrinsic PEEP the
-  driving pressure is overestimated); the driving pressure is that of the respiratory
-  system, in a passive patient.</li>
-<li>The plateau needs a hold of at least 0.2 s (or a flat pressure in pressure control) and
-  is not validated against the ventilator.</li>
-<li>Real recordings are Dräger PulmoVista 500 files. Timpel files, pressure control, the
-  Medibus pressures and the tidal volume from the curves are tested on synthetic data
-  only.</li>
-<li>The tidal volume is the one the ventilator measures, leaks and circuit compression
-  included.</li>
-</ul>
-<h2 id="7-file-layout">7. File layout<a class="headerlink" href="#7-file-layout" title="Permanent link">&para;</a></h2>
-<div class="highlight"><pre><span></span><code><span class="n">src</span><span class="o">/</span><span class="n">fasteit</span><span class="o">/</span>
-<span class="err">├──</span> <span class="n">config</span><span class="o">.</span><span class="n">py</span>                  <span class="n">PreprocessingConfig</span><span class="p">:</span> <span class="n">the</span> <span class="n">choices</span> <span class="n">of</span> <span class="n">a</span> <span class="n">study</span><span class="p">,</span> <span class="k">with</span> <span class="n">their</span> <span class="n">source</span>
-<span class="err">├──</span> <span class="n">models</span><span class="o">/</span><span class="n">eit_recording</span><span class="o">.</span><span class="n">py</span>    <span class="n">Segment</span><span class="p">,</span> <span class="n">RecordingContext</span><span class="p">,</span> <span class="n">EITRecording</span>
-<span class="err">└──</span> <span class="n">preprocessing</span><span class="o">/</span>
-    <span class="err">├──</span> <span class="n">cardiac_filter</span><span class="o">.</span><span class="n">py</span>      <span class="n">respiratory</span> <span class="n">rate</span><span class="p">,</span> <span class="n">MDN</span><span class="p">,</span> <span class="n">moving</span> <span class="n">average</span><span class="p">,</span> <span class="n">heart</span> <span class="n">rate</span> <span class="n">warnings</span>
-    <span class="err">├──</span> <span class="n">exclusions</span><span class="o">.</span><span class="n">py</span>          <span class="n">device</span> <span class="ow">and</span> <span class="n">manual</span> <span class="n">exclusions</span>
-    <span class="err">├──</span> <span class="n">breaths</span><span class="o">.</span><span class="n">py</span>             <span class="n">breath</span> <span class="n">detection</span>
-    <span class="err">├──</span> <span class="n">breath_quality</span><span class="o">.</span><span class="n">py</span>      <span class="n">quality</span> <span class="n">flags</span>
-    <span class="err">├──</span> <span class="n">lung_mask</span><span class="o">.</span><span class="n">py</span>           <span class="n">watershed</span> <span class="n">lung</span> <span class="n">mask</span>
-    <span class="err">├──</span> <span class="n">regions</span><span class="o">.</span><span class="n">py</span>             <span class="n">regions</span> <span class="n">of</span> <span class="n">interest</span>
-    <span class="err">├──</span> <span class="n">auxiliary</span><span class="o">.</span><span class="n">py</span>           <span class="n">pressures</span><span class="p">,</span> <span class="n">flow</span><span class="p">,</span> <span class="n">volume</span> <span class="ow">and</span> <span class="n">device</span> <span class="n">markers</span><span class="p">,</span> <span class="n">cleaned</span><span class="p">,</span> <span class="n">common</span> <span class="n">units</span>
-    <span class="err">├──</span> <span class="n">breath_pressures</span><span class="o">.</span><span class="n">py</span>    <span class="n">PEEP</span> <span class="ow">and</span> <span class="n">plateau</span> <span class="n">of</span> <span class="n">each</span> <span class="n">breath</span>
-    <span class="err">├──</span> <span class="n">tidal_volume</span><span class="o">.</span><span class="n">py</span>        <span class="n">inspiratory</span> <span class="n">tidal</span> <span class="n">volume</span> <span class="n">of</span> <span class="n">each</span> <span class="n">breath</span>
-    <span class="err">└──</span> <span class="n">pipeline</span><span class="o">.</span><span class="n">py</span>            <span class="n">preprocess</span><span class="p">()</span>
-</code></pre></div>
-<p><em>Research use only - not a medical device.</em></p>
 
 
 
@@ -2031,7 +1922,7 @@ e.g. a suspected artefact:</p>
       <div class="md-copyright">
   
     <div class="md-copyright__highlight">
-      Research use only - not a medical device
+      Copyright 2026 Riccardo Del Signore - Apache License 2.0 - research use only, not a medical device
     </div>
   
   

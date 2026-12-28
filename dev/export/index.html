@@ -16,14 +16,14 @@
         <link rel="prev" href="../review/">
       
       
-        <link rel="next" href="../data_model/">
+        <link rel="next" href="../citing/">
       
       
         
       
       
       <link rel="icon" href="../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -55,7 +55,7 @@
     
       <link rel="stylesheet" href="../assets/_mkdocstrings.css">
     
-    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -427,6 +427,8 @@
       
         
       
+        
+      
     
     
     
@@ -712,6 +714,34 @@
   
 </nav>
       
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../citing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How to cite
+  
+
+    
+  </span>
+  
+  
+
+      </a>
     </li>
   
 
@@ -1032,7 +1062,7 @@
   <span class="md-ellipsis">
     
   
-    Parsers
+    Reading files
   
 
     
@@ -1264,6 +1294,8 @@
       
         
       
+        
+      
     
     
     
@@ -1324,6 +1356,34 @@
     
   
     Extend the parsers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../building_blocks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Building blocks
   
 
     
@@ -1507,50 +1567,39 @@
 
 
 <h1 id="export-for-statistical-analysis">Export for statistical analysis<a class="headerlink" href="#export-for-statistical-analysis" title="Permanent link">&para;</a></h1>
-<p>The export (layer 4) takes the results of an analysis (<a href="../guide/analyse/">analyse a recording</a>)
-and writes them as tables: one analysis at a time, or a whole study at once. In the
-analysis objects each value is stored once, in the table of the step that computes it;
-here the tables are joined, so that a breath or a PEEP step is one row with everything.
-Only recordings that can be analysed (Dräger <code>.bin</code>, Timpel) have tables.</p>
-<ol>
-<li><a href="#1-entry-point">Entry point</a></li>
-<li><a href="#2-keys-patient-recording-phase">Keys: patient, recording, phase</a></li>
-<li><a href="#3-tables">Tables</a></li>
-<li><a href="#4-column-names">Column names</a></li>
-<li><a href="#5-csv-files">CSV files</a></li>
-</ol>
-<hr />
+<p>The export (layer 4) turns the results of the analyses (<a href="../guide/analyse/">analyse a recording</a>)
+into tables: one row per recording, breath and PEEP step, with everything about it, for one
+recording or for a collection of recordings.</p>
 <h2 id="1-entry-point">1. Entry point<a class="headerlink" href="#1-entry-point" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">fasteit.config</span><span class="w"> </span><span class="kn">import</span> <span class="n">AnalysisConfig</span><span class="p">,</span> <span class="n">SegmentationConfig</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">fasteit.export</span><span class="w"> </span><span class="kn">import</span> <span class="n">combine_tables</span><span class="p">,</span> <span class="n">recording_tables</span><span class="p">,</span> <span class="n">write_csv</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">fasteit.features</span><span class="w"> </span><span class="kn">import</span> <span class="n">peep_trial_features</span><span class="p">,</span> <span class="n">tidal_features</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">fasteit.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">RecordingContext</span><span class="p">,</span> <span class="n">Segment</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">fasteit.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">RecordingContext</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">fasteit.parsers.loader</span><span class="w"> </span><span class="kn">import</span> <span class="n">load_data</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">fasteit.preprocessing</span><span class="w"> </span><span class="kn">import</span> <span class="n">preprocess</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">fasteit.segmentation</span><span class="w"> </span><span class="kn">import</span> <span class="n">segment_peep_trial</span>
 
-<span class="n">context</span> <span class="o">=</span> <span class="n">RecordingContext</span><span class="p">(</span><span class="n">patient_id</span><span class="o">=</span><span class="s2">"P01"</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"T0"</span><span class="p">,</span> <span class="n">tidal_volume_ml</span><span class="o">=</span><span class="mi">450</span><span class="p">)</span>
-<span class="n">recording</span> <span class="o">=</span> <span class="n">preprocess</span><span class="p">(</span><span class="n">load_data</span><span class="p">(</span><span class="s2">"P01_T0.bin"</span><span class="p">),</span> <span class="n">context</span><span class="o">=</span><span class="n">context</span><span class="p">)</span>
+<span class="c1"># One recording.</span>
+<span class="n">tidal</span> <span class="o">=</span> <span class="n">tidal_features</span><span class="p">(</span>
+    <span class="n">preprocess</span><span class="p">(</span><span class="n">load_data</span><span class="p">(</span><span class="s2">"P01_T0.bin"</span><span class="p">),</span> <span class="n">context</span><span class="o">=</span><span class="n">RecordingContext</span><span class="p">(</span><span class="n">patient_id</span><span class="o">=</span><span class="s2">"P01"</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"T0"</span><span class="p">))</span>
+<span class="p">)</span>
+<span class="n">write_csv</span><span class="p">(</span><span class="n">recording_tables</span><span class="p">(</span><span class="n">tidal</span><span class="p">),</span> <span class="s2">"results/P01_T0/"</span><span class="p">)</span>
 
-<span class="c1"># A baseline, then a PEEP trial, in the same recording: one analysis per phase.</span>
-<span class="n">baseline</span> <span class="o">=</span> <span class="n">tidal_features</span><span class="p">(</span><span class="n">recording</span><span class="p">,</span> <span class="n">phase</span><span class="o">=</span><span class="n">Segment</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">290</span><span class="p">,</span> <span class="s2">"phase"</span><span class="p">,</span> <span class="s2">"tidal"</span><span class="p">))</span>
-<span class="n">protocol</span> <span class="o">=</span> <span class="n">SegmentationConfig</span><span class="p">(</span><span class="n">peep_levels</span><span class="o">=</span><span class="p">(</span><span class="mi">16</span><span class="p">,</span> <span class="mi">14</span><span class="p">,</span> <span class="mi">12</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">0</span><span class="p">))</span>
+<span class="c1"># A collection of recordings: the analyses of each one, in one set of tables.</span>
 <span class="n">trial</span> <span class="o">=</span> <span class="n">peep_trial_features</span><span class="p">(</span>
-    <span class="n">segment_peep_trial</span><span class="p">(</span><span class="n">recording</span><span class="p">,</span> <span class="n">protocol</span><span class="p">,</span> <span class="n">phase</span><span class="o">=</span><span class="n">Segment</span><span class="p">(</span><span class="mi">320</span><span class="p">,</span> <span class="mi">1500</span><span class="p">,</span> <span class="s2">"phase"</span><span class="p">,</span> <span class="s2">"peep_trial"</span><span class="p">)),</span>
+    <span class="n">segment_peep_trial</span><span class="p">(</span>
+        <span class="n">preprocess</span><span class="p">(</span><span class="n">load_data</span><span class="p">(</span><span class="s2">"P01_trial.bin"</span><span class="p">),</span>
+                   <span class="n">context</span><span class="o">=</span><span class="n">RecordingContext</span><span class="p">(</span><span class="n">patient_id</span><span class="o">=</span><span class="s2">"P01"</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"supine"</span><span class="p">)),</span>
+        <span class="n">SegmentationConfig</span><span class="p">(</span><span class="n">peep_levels</span><span class="o">=</span><span class="p">(</span><span class="mi">16</span><span class="p">,</span> <span class="mi">14</span><span class="p">,</span> <span class="mi">12</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">0</span><span class="p">)),</span>
+    <span class="p">),</span>
     <span class="n">AnalysisConfig</span><span class="p">(</span><span class="n">ri_peep_high</span><span class="o">=</span><span class="mi">14</span><span class="p">,</span> <span class="n">ri_peep_low</span><span class="o">=</span><span class="mi">4</span><span class="p">),</span>   <span class="c1"># R/I between these two levels</span>
 <span class="p">)</span>
-
-<span class="n">tables</span> <span class="o">=</span> <span class="n">combine_tables</span><span class="p">([</span>
-    <span class="n">recording_tables</span><span class="p">(</span><span class="n">baseline</span><span class="p">,</span> <span class="n">phase</span><span class="o">=</span><span class="s2">"baseline"</span><span class="p">),</span>
-    <span class="n">recording_tables</span><span class="p">(</span><span class="n">trial</span><span class="p">,</span> <span class="n">phase</span><span class="o">=</span><span class="s2">"trial"</span><span class="p">),</span>
-<span class="p">])</span>
-<span class="n">write_csv</span><span class="p">(</span><span class="n">tables</span><span class="p">,</span> <span class="s2">"results/"</span><span class="p">)</span>   <span class="c1"># results/recordings.csv, breaths.csv, steps.csv, ...</span>
+<span class="n">tables</span> <span class="o">=</span> <span class="n">combine_tables</span><span class="p">([</span><span class="n">recording_tables</span><span class="p">(</span><span class="n">tidal</span><span class="p">),</span> <span class="n">recording_tables</span><span class="p">(</span><span class="n">trial</span><span class="p">)])</span>
+<span class="n">write_csv</span><span class="p">(</span><span class="n">tables</span><span class="p">,</span> <span class="s2">"results/"</span><span class="p">)</span>   <span class="c1"># recordings.csv, breaths.csv, steps.csv, settings.csv, log.csv</span>
 </code></pre></div>
-<p>The tables on real recordings (11 tidal recordings, four PEEP trials) are in
-<code>notebooks/08_export.ipynb</code>.</p>
-<p>A study is the same call with the analyses of every recording: one or a hundred, the
-tables are the same. For a simple tidal recording <code>recording_tables(tidal_features(recording))</code>
-is enough.</p>
+<p>One recording or a hundred, the tables are the same. The tables of real recordings (11
+tidal recordings, four PEEP trials) are in
+<a href="https://github.com/Kernel236/fastEIT/blob/dev/notebooks/08_export.ipynb">notebook 08</a>.</p>
 <h2 id="2-keys-patient-recording-phase">2. Keys: patient, recording, phase<a class="headerlink" href="#2-keys-patient-recording-phase" title="Permanent link">&para;</a></h2>
 <p>Every row starts with three keys:</p>
 <table>
@@ -1575,18 +1624,13 @@ is enough.</p>
 <tr>
 <td><code>phase</code></td>
 <td>the part of the recording analysed</td>
-<td><code>recording_tables(..., phase="baseline")</code>; by default the protocol, <code>tidal</code> or <code>peep_trial</code></td>
+<td>by default its protocol, <code>tidal</code> or <code>peep_trial</code>; or <code>recording_tables(..., phase="baseline")</code></td>
 </tr>
 </tbody>
 </table>
-<p>By default the phase is the protocol, so a tidal baseline and a PEEP trial of the same
-recording are told apart already; two parts of the same protocol (e.g. a baseline and a
-recovery) need a name. Naming every part (<code>baseline</code>, <code>trial</code>) makes the tables easier to
-read: see <a href="../guide/segments/">cut a recording</a>.
-<code>combine_tables()</code> refuses two analyses with the same three keys.</p>
-<p>The clinical data (side, position, interface, outcome) stay in the case report form and
-are joined at the time of the analysis on <code>patient_id</code> and <code>label</code>: one row per
-recording here, one row per patient in R or SPSS (<code>tidyr::pivot_wider()</code> on <code>label</code>).</p>
+<p><code>combine_tables()</code> refuses two analyses with the same three keys. The clinical data (side,
+position, interface, outcome) are not in the tables: join them at analysis time on
+<code>patient_id</code> and <code>label</code>.</p>
 <h2 id="3-tables">3. Tables<a class="headerlink" href="#3-tables" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -1624,11 +1668,9 @@ recording here, one row per patient in R or SPSS (<code>tidyr::pivot_wider()</co
 </tr>
 </tbody>
 </table>
-<p><strong>Each value once.</strong> The tables hold what was measured (one row per breath and per
-step) and the results of the PEEP-trial methods (Costa collapse and overdistension in
-<code>steps</code>; crossing PEEP, best PEEP and recruitment-to-inflation ratio, R/I, in
-<code>recordings</code>, one value per trial). Summaries of these rows are made
-at analysis time, with the choices of the study (median or mean, which breaths):</p>
+<p><strong>Summaries are made at analysis time.</strong> The tables hold the values of each breath and
+each step, and the results of a PEEP trial (crossing PEEP, best PEEP, R/I) in
+<code>recordings</code>. Medians, means or the choice of breaths are made in R or SPSS:</p>
 <div class="highlight"><pre><span></span><code><span class="n">breaths</span><span class="w"> </span><span class="o">|&gt;</span><span class="w"> </span><span class="nf">filter</span><span class="p">(</span><span class="n">used</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="m">1</span><span class="p">)</span><span class="w"> </span><span class="o">|&gt;</span>
 <span class="w">  </span><span class="nf">group_by</span><span class="p">(</span><span class="n">patient_id</span><span class="p">,</span><span class="w"> </span><span class="n">label</span><span class="p">,</span><span class="w"> </span><span class="n">phase</span><span class="p">)</span><span class="w"> </span><span class="o">|&gt;</span>
 <span class="w">  </span><span class="nf">summarise</span><span class="p">(</span><span class="nf">across</span><span class="p">(</span><span class="nf">c</span><span class="p">(</span><span class="n">tiv</span><span class="p">,</span><span class="w"> </span><span class="n">gi</span><span class="p">,</span><span class="w"> </span><span class="n">share__dorsal</span><span class="p">,</span><span class="w"> </span><span class="n">compliance_ml</span><span class="p">),</span><span class="w"> </span><span class="n">median</span><span class="p">))</span><span class="w">   </span><span class="c1"># one row per recording</span>
@@ -1637,10 +1679,9 @@ at analysis time, with the choices of the study (median or mean, which breaths):
 </code></pre></div>
 <p>In SPSS the same are <code>AGGREGATE</code> (breaths to one row per recording) and <code>CASESTOVARS</code>
 (steps to one column per PEEP level).</p>
-<p><strong>Breaths of the phase.</strong> Each analysis exports the breaths of its own phase, all of
-them (also the excluded ones and those between steps), so that in a recording with two
-phases no breath is exported twice. <code>used</code> marks the breaths that entered the indices:
-the valid breaths of a tidal phase, the breaths analysed in each step of a PEEP trial.</p>
+<p><strong>Breaths.</strong> Every breath of the phase is exported, also the excluded ones and those
+between steps; <code>used</code> marks the breaths that entered the indices (the valid breaths of a
+tidal recording, the breaths analysed in each step of a PEEP trial).</p>
 <p><strong>Steps.</strong> The step table is the curve of the trial: with <code>peep_set</code> on the x axis it
 gives the collapse and overdistension curves (Costa) and the crossing PEEP, and the
 regional compliance at each PEEP.</p>
@@ -1674,8 +1715,8 @@ regional compliance at each PEEP.</p>
 </table>
 <p>The regions exported are the halves of the lung: <code>ventral</code>, <code>dorsal</code>, <code>right</code>, <code>left</code>
 (patient right and left); the layers and the quadrants stay in the analysis objects
-(<code>features.regions</code>) and are not exported. Two underscores separate the index from the region, because an
-index can contain one (<code>compliance_ml</code>). Back to one row per region in R:</p>
+(<code>features.regions</code>). Two underscores separate the index from the region, because an index
+can contain one (<code>compliance_ml</code>). Back to one row per region in R:</p>
 <div class="highlight"><pre><span></span><code><span class="n">steps</span><span class="w"> </span><span class="o">|&gt;</span><span class="w"> </span><span class="nf">pivot_longer</span><span class="p">(</span><span class="nf">contains</span><span class="p">(</span><span class="s">"__"</span><span class="p">),</span><span class="w"> </span><span class="n">names_to</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="s">"index"</span><span class="p">,</span><span class="w"> </span><span class="s">"region"</span><span class="p">),</span><span class="w"> </span><span class="n">names_sep</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"__"</span><span class="p">)</span>
 </code></pre></div>
 <p>Names are in snake case, start with a letter and are shorter than 64 characters, as
@@ -1741,13 +1782,13 @@ tables.</p>
         
         
           
-          <a href="../data_model/" class="md-footer__link md-footer__link--next" aria-label="Next: Data model">
+          <a href="../citing/" class="md-footer__link md-footer__link--next" aria-label="Next: How to cite">
             <div class="md-footer__title">
               <span class="md-footer__direction">
                 Next
               </span>
               <div class="md-ellipsis">
-                Data model
+                How to cite
               </div>
             </div>
             <div class="md-footer__button md-icon">
@@ -1764,7 +1805,7 @@ tables.</p>
       <div class="md-copyright">
   
     <div class="md-copyright__highlight">
-      Research use only - not a medical device
+      Copyright 2026 Riccardo Del Signore - Apache License 2.0 - research use only, not a medical device
     </div>
   
   

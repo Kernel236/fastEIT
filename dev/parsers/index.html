@@ -23,7 +23,7 @@
       
       
       <link rel="icon" href="../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -55,7 +55,7 @@
     
       <link rel="stylesheet" href="../assets/_mkdocstrings.css">
     
-    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -425,6 +425,8 @@
       
         
       
+        
+      
     
     
     
@@ -597,6 +599,34 @@
     
   
     Export for statistical analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../citing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How to cite
   
 
     
@@ -814,10 +844,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#4-more-than-one-file" class="md-nav__link">
+  <a href="#4-how-each-format-is-read" class="md-nav__link">
     <span class="md-ellipsis">
       
-        4. More than one file
+        4. How each format is read
       
     </span>
   </a>
@@ -825,10 +855,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#5-the-eit-file" class="md-nav__link">
+  <a href="#5-more-than-one-file" class="md-nav__link">
     <span class="md-ellipsis">
       
-        5. The .eit file
+        5. More than one file
       
     </span>
   </a>
@@ -836,10 +866,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#6-file-layout" class="md-nav__link">
+  <a href="#6-the-eit-file" class="md-nav__link">
     <span class="md-ellipsis">
       
-        6. File layout
+        6. The .eit file
       
     </span>
   </a>
@@ -1043,7 +1073,7 @@
   <span class="md-ellipsis">
     
   
-    Parsers
+    Reading files
   
 
     
@@ -1275,6 +1305,8 @@
       
         
       
+        
+      
     
     
     
@@ -1335,6 +1367,34 @@
     
   
     Extend the parsers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../building_blocks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Building blocks
   
 
     
@@ -1471,10 +1531,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#4-more-than-one-file" class="md-nav__link">
+  <a href="#4-how-each-format-is-read" class="md-nav__link">
     <span class="md-ellipsis">
       
-        4. More than one file
+        4. How each format is read
       
     </span>
   </a>
@@ -1482,10 +1542,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#5-the-eit-file" class="md-nav__link">
+  <a href="#5-more-than-one-file" class="md-nav__link">
     <span class="md-ellipsis">
       
-        5. The .eit file
+        5. More than one file
       
     </span>
   </a>
@@ -1493,10 +1553,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#6-file-layout" class="md-nav__link">
+  <a href="#6-the-eit-file" class="md-nav__link">
     <span class="md-ellipsis">
       
-        6. File layout
+        6. The .eit file
       
     </span>
   </a>
@@ -1534,15 +1594,6 @@ format by itself, chooses the parser and returns a data container, without chang
 value: the "no data" values, the units of the device and the timestamps stay as in the
 file, and the preprocessing layer cleans them. Large <code>.bin</code> and <code>.eit</code> files are
 memory-mapped: the frames are read from disk when they are used.</p>
-<ol>
-<li><a href="#1-entry-point">Entry point</a></li>
-<li><a href="#2-steps">Steps</a></li>
-<li><a href="#3-output">Output</a></li>
-<li><a href="#4-more-than-one-file">More than one file</a></li>
-<li><a href="#5-the-eit-file">The <code>.eit</code> file</a></li>
-<li><a href="#6-file-layout">File layout</a></li>
-</ol>
-<hr />
 <h2 id="1-entry-point">1. Entry point<a class="headerlink" href="#1-entry-point" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">fasteit.parsers.loader</span><span class="w"> </span><span class="kn">import</span> <span class="n">load_data</span>
 
@@ -1675,7 +1726,23 @@ Timpel export has no time column, so it is 50 Hz.</p>
 </table>
 <p>Only <code>ReconstructedFrameData</code> goes on to <code>preprocess()</code>. The fields of each container
 are in the <a href="../data_model/">data model</a>.</p>
-<h2 id="4-more-than-one-file">4. More than one file<a class="headerlink" href="#4-more-than-one-file" title="Permanent link">&para;</a></h2>
+<h2 id="4-how-each-format-is-read">4. How each format is read<a class="headerlink" href="#4-how-each-format-is-read" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Dräger <code>.bin</code></strong>: binary frames of fixed size, with no header. Each frame holds a
+  timestamp, the 32x32 image reconstructed by the device, the device markers of the breath
+  and of the events, and the ventilator (Medibus) and PressurePod values. The layout is
+  found from the file size; the frames are memory-mapped.</li>
+<li><strong>Dräger <code>.eit</code></strong>: a text header (device, frame rate, settings) followed by binary
+  frames of raw measurements. The transimpedances are calibrated (a primary set minus a
+  reference set, each scaled by a constant of the device), 208 per frame; the ventilator
+  values come with them.</li>
+<li><strong>Dräger <code>.asc</code></strong>: a text table exported by the Dräger software, one row per frame:
+  global and regional impedance, markers, Medibus values. Column names become snake case.</li>
+<li><strong>Timpel <code>.csv</code>, <code>.txt</code>, <code>.asc</code></strong>: a text table with one row per frame: the 1024 pixel
+  values of the 32x32 image, then airway pressure, flow, volume and the device markers.
+  There is no time column: the frames are at 50 Hz.</li>
+</ul>
+<h2 id="5-more-than-one-file">5. More than one file<a class="headerlink" href="#5-more-than-one-file" title="Permanent link">&para;</a></h2>
 <p><code>load_many(paths)</code> reads a list of files, in order, with <code>load_data()</code>; devices and
 formats can be mixed. <code>load_folder(folder, pattern="*")</code> reads every file of a folder,
 sorted by name, and skips a file it cannot read with a one-line message on <code>stderr</code>, so
@@ -1683,12 +1750,12 @@ one bad file does not stop the others.</p>
 <div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">fasteit.parsers.loader</span><span class="w"> </span><span class="kn">import</span> <span class="n">load_folder</span><span class="p">,</span> <span class="n">load_many</span>
 
 <span class="n">recordings</span> <span class="o">=</span> <span class="n">load_many</span><span class="p">([</span><span class="s2">"patient01.bin"</span><span class="p">,</span> <span class="s2">"patient02.bin"</span><span class="p">])</span>
-<span class="n">all_bin</span> <span class="o">=</span> <span class="n">load_folder</span><span class="p">(</span><span class="s2">"/data/session01/"</span><span class="p">,</span> <span class="n">pattern</span><span class="o">=</span><span class="s2">"*.bin"</span><span class="p">)</span>
+<span class="n">all_bin</span> <span class="o">=</span> <span class="n">load_folder</span><span class="p">(</span><span class="s2">"/data/study/"</span><span class="p">,</span> <span class="n">pattern</span><span class="o">=</span><span class="s2">"*.bin"</span><span class="p">)</span>
 <span class="n">recursive</span> <span class="o">=</span> <span class="n">load_folder</span><span class="p">(</span><span class="s2">"/data/"</span><span class="p">,</span> <span class="n">pattern</span><span class="o">=</span><span class="s2">"**/*.bin"</span><span class="p">)</span>
 </code></pre></div>
 <p>All three functions take an optional <code>registry=</code>, to add a parser without changing the
 library (<a href="../parsing_layer/">extending the parsers</a>).</p>
-<h2 id="5-the-eit-file">5. The <code>.eit</code> file<a class="headerlink" href="#5-the-eit-file" title="Permanent link">&para;</a></h2>
+<h2 id="6-the-eit-file">6. The <code>.eit</code> file<a class="headerlink" href="#6-the-eit-file" title="Permanent link">&para;</a></h2>
 <p>A Dräger <code>.eit</code> holds the raw measurements of the belt, not images. fastEIT reads it
 (we are not aware of another open-source Python reader), but the analysis starts from
 images. As an example of what the measurements allow,
@@ -1697,27 +1764,6 @@ images. As an example of what the measurements allow,
 <a href="https://doi.org/10.1088/0967-3334/30/6/S03">10.1088/0967-3334/30/6/S03</a>). It uses a
 generic circular mesh, not the device's: its images are not those of the <code>.bin</code>, and
 the pipeline does not use them.</p>
-<h2 id="6-file-layout">6. File layout<a class="headerlink" href="#6-file-layout" title="Permanent link">&para;</a></h2>
-<div class="highlight"><pre><span></span><code><span class="n">src</span><span class="o">/</span><span class="n">fasteit</span><span class="o">/</span>
-<span class="err">├──</span> <span class="n">models</span><span class="o">/</span>
-<span class="err">│</span>   <span class="err">├──</span> <span class="n">base_data</span><span class="o">.</span><span class="n">py</span>              <span class="n">BaseData</span><span class="p">:</span> <span class="n">fields</span> <span class="n">common</span> <span class="n">to</span> <span class="n">every</span> <span class="n">container</span>
-<span class="err">│</span>   <span class="err">├──</span> <span class="n">reconstructed_data</span><span class="o">.</span><span class="n">py</span>     <span class="n">ReconstructedFrameData</span><span class="p">:</span> <span class="n">images</span>
-<span class="err">│</span>   <span class="err">├──</span> <span class="n">continuous_data</span><span class="o">.</span><span class="n">py</span>        <span class="n">ContinuousSignalData</span><span class="p">:</span> <span class="n">signals</span> <span class="n">only</span>
-<span class="err">│</span>   <span class="err">└──</span> <span class="n">raw_impedance_data</span><span class="o">.</span><span class="n">py</span>     <span class="n">RawImpedanceData</span><span class="p">:</span> <span class="n">raw</span> <span class="n">measurements</span>
-<span class="err">└──</span> <span class="n">parsers</span><span class="o">/</span>
-    <span class="err">├──</span> <span class="n">loader</span><span class="o">.</span><span class="n">py</span>                 <span class="n">load_data</span><span class="p">,</span> <span class="n">load_many</span><span class="p">,</span> <span class="n">load_folder</span><span class="p">,</span> <span class="n">the</span> <span class="n">registry</span>
-    <span class="err">├──</span> <span class="n">detection</span><span class="o">.</span><span class="n">py</span>              <span class="n">detect_vendor_and_format</span><span class="p">:</span> <span class="n">what</span> <span class="n">file</span> <span class="ow">is</span> <span class="n">this</span><span class="err">?</span>
-    <span class="err">├──</span> <span class="n">base</span><span class="o">.</span><span class="n">py</span>                   <span class="n">BaseParser</span><span class="p">:</span> <span class="n">validate</span><span class="p">,</span> <span class="n">parse</span><span class="p">,</span> <span class="n">parse_safe</span>
-    <span class="err">├──</span> <span class="n">bin_formats</span><span class="o">.</span><span class="n">py</span>            <span class="n">the</span> <span class="n">known</span> <span class="o">.</span><span class="n">bin</span> <span class="n">frame</span> <span class="n">layouts</span>
-    <span class="err">├──</span> <span class="n">header_formats</span><span class="o">.</span><span class="n">py</span>         <span class="n">the</span> <span class="n">known</span> <span class="o">.</span><span class="n">eit</span> <span class="n">headers</span>
-    <span class="err">├──</span> <span class="n">errors</span><span class="o">.</span><span class="n">py</span>                 <span class="n">ParserError</span> <span class="ow">and</span> <span class="n">its</span> <span class="n">subclasses</span>
-    <span class="err">├──</span> <span class="n">draeger</span><span class="o">/</span>
-    <span class="err">│</span>   <span class="err">├──</span> <span class="nb">bin</span><span class="o">/</span>                  <span class="n">DragerBinParser</span><span class="p">,</span> <span class="n">frame</span> <span class="n">layouts</span><span class="p">,</span> <span class="n">timestamps</span>
-    <span class="err">│</span>   <span class="err">├──</span> <span class="n">eit</span><span class="o">/</span>                  <span class="n">DragerEitParser</span><span class="p">,</span> <span class="n">header</span> <span class="ow">and</span> <span class="n">calibration</span><span class="p">,</span> <span class="n">GREIT</span> <span class="n">bridge</span>
-    <span class="err">│</span>   <span class="err">└──</span> <span class="n">asc</span><span class="o">/</span>                  <span class="n">DragerAscParser</span>
-    <span class="err">└──</span> <span class="n">timpel</span><span class="o">/</span>                   <span class="n">TimpelTabularParser</span><span class="p">,</span> <span class="n">auxiliary</span> <span class="n">columns</span>
-</code></pre></div>
-<p><em>Research use only - not a medical device.</em></p>
 
 
 
@@ -1793,7 +1839,7 @@ the pipeline does not use them.</p>
       <div class="md-copyright">
   
     <div class="md-copyright__highlight">
-      Research use only - not a medical device
+      Copyright 2026 Riccardo Del Signore - Apache License 2.0 - research use only, not a medical device
     </div>
   
   

@@ -23,7 +23,7 @@
       
       
       <link rel="icon" href="../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -55,7 +55,7 @@
     
       <link rel="stylesheet" href="../assets/_mkdocstrings.css">
     
-    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -425,6 +425,8 @@
       
         
       
+        
+      
     
     
     
@@ -597,6 +599,34 @@
     
   
     Export for statistical analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../citing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How to cite
   
 
     
@@ -837,10 +867,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#1-entry-point" class="md-nav__link">
+  <a href="#1-steps-placed-by-hand" class="md-nav__link">
     <span class="md-ellipsis">
       
-        1. Entry point
+        1. Steps placed by hand
       
     </span>
   </a>
@@ -885,17 +915,6 @@
     <span class="md-ellipsis">
       
         5. Output
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#6-limits" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        6. Limits
       
     </span>
   </a>
@@ -1043,7 +1062,7 @@
   <span class="md-ellipsis">
     
   
-    Parsers
+    Reading files
   
 
     
@@ -1275,6 +1294,8 @@
       
         
       
+        
+      
     
     
     
@@ -1335,6 +1356,34 @@
     
   
     Extend the parsers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../building_blocks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Building blocks
   
 
     
@@ -1438,10 +1487,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#1-entry-point" class="md-nav__link">
+  <a href="#1-steps-placed-by-hand" class="md-nav__link">
     <span class="md-ellipsis">
       
-        1. Entry point
+        1. Steps placed by hand
       
     </span>
   </a>
@@ -1492,17 +1541,6 @@
   
 </li>
       
-        <li class="md-nav__item">
-  <a href="#6-limits" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        6. Limits
-      
-    </span>
-  </a>
-  
-</li>
-      
     </ul>
   
 </nav>
@@ -1529,67 +1567,33 @@
 
 
 <h1 id="fasteit---segmentation-layer-peep-trials">fastEIT - Segmentation Layer (PEEP trials)<a class="headerlink" href="#fasteit---segmentation-layer-peep-trials" title="Permanent link">&para;</a></h1>
-<p>The segmentation layer (layer 2b) takes a preprocessed recording (<code>EITRecording</code>) and
-splits it by protocol. For a PEEP trial it finds the PEEP steps from the PEEP of each
-breath, chooses the breaths analysed in each step and gives each step its driving
-pressure and tidal volume. It is still preparation of the data: the clinical indices
-(EELI, TIV, compliance, Costa) come in layer 3 (<a href="../features/"><code>features.md</code></a>).</p>
-<p>The PEEP, plateau and tidal volume of each breath are read in layer 2
-(<a href="../preprocessing/"><code>preprocessing.md</code></a>, section 3), in cmH2O and mL for every
-vendor. The evidence for the pressure readings and the step detection is in
-<code>notebooks/06_peep_trial_segmentation.ipynb</code> (four decremental PEEP trials from two
-patients). The 15 s left out after each change, the 10 (at least 5) breaths analysed
-and the 0.5 cmH2O tolerance are protocol choices.</p>
-<ol>
-<li><a href="#1-entry-point">Entry point</a></li>
-<li><a href="#2-steps">Steps</a></li>
-<li><a href="#3-driving-pressure-and-tidal-volume-of-each-step">Driving pressure and tidal volume of each step</a></li>
-<li><a href="#4-recordings-with-more-than-one-protocol">Recordings with more than one protocol</a></li>
-<li><a href="#5-output">Output</a></li>
-<li><a href="#6-limits">Limits</a></li>
-</ol>
-<hr />
-<h2 id="1-entry-point">1. Entry point<a class="headerlink" href="#1-entry-point" title="Permanent link">&para;</a></h2>
-<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">fasteit.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">RecordingContext</span><span class="p">,</span> <span class="n">Segment</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">fasteit.parsers.loader</span><span class="w"> </span><span class="kn">import</span> <span class="n">load_data</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">fasteit.preprocessing</span><span class="w"> </span><span class="kn">import</span> <span class="n">preprocess</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">fasteit.segmentation</span><span class="w"> </span><span class="kn">import</span> <span class="n">segment_peep_trial</span>
-
-<span class="n">context</span> <span class="o">=</span> <span class="n">RecordingContext</span><span class="p">(</span><span class="n">protocol</span><span class="o">=</span><span class="s2">"peep_trial"</span><span class="p">,</span> <span class="n">tidal_volume_ml</span><span class="o">=</span><span class="mi">450</span><span class="p">)</span>  <span class="c1"># Vt optional</span>
-<span class="n">recording</span> <span class="o">=</span> <span class="n">preprocess</span><span class="p">(</span><span class="n">load_data</span><span class="p">(</span><span class="s2">"peep_trial.bin"</span><span class="p">),</span> <span class="n">context</span><span class="o">=</span><span class="n">context</span><span class="p">)</span>
-<span class="n">trial</span> <span class="o">=</span> <span class="n">segment_peep_trial</span><span class="p">(</span><span class="n">recording</span><span class="p">)</span>
-
-<span class="n">trial</span><span class="o">.</span><span class="n">steps</span>              <span class="c1"># one row per PEEP step: level, breaths, driving pressure, Vt</span>
-<span class="n">trial</span><span class="o">.</span><span class="n">analysed_breaths</span>   <span class="c1"># the breaths to analyse, with PEEP, plateau, driving pressure</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">trial</span><span class="o">.</span><span class="n">log</span><span class="p">))</span>
-</code></pre></div>
-<p>Without a pressure signal (or to choose the breaths yourself) the steps are placed by
-hand: for each step, a segment around the breaths to analyse (e.g. the 10 stable breaths
-chosen on the figure), with the PEEP level of the step (cmH2O):</p>
+<p>The segmentation layer (layer 2b) takes a preprocessed recording (<code>EITRecording</code>) and, for
+a PEEP trial, finds the PEEP steps, chooses the breaths analysed in each step and gives
+each step its driving pressure and tidal volume. The clinical indices come in layer 3
+(<a href="../features/"><code>features.md</code></a>). The evidence is in
+<a href="https://github.com/Kernel236/fastEIT/blob/dev/notebooks/06_peep_trial_segmentation.ipynb">notebook 06</a>
+(four decremental PEEP trials).</p>
+<h2 id="1-steps-placed-by-hand">1. Steps placed by hand<a class="headerlink" href="#1-steps-placed-by-hand" title="Permanent link">&para;</a></h2>
+<p>The steps are found from the airway pressure (section 2). Without a pressure signal, or to
+choose the breaths yourself, place them by hand: a segment around the breaths to analyse,
+with the PEEP level of the step (cmH2O). A step shorter than 3 breaths is never found from
+the pressure: place it by hand.</p>
 <div class="highlight"><pre><span></span><code><span class="n">steps</span> <span class="o">=</span> <span class="p">[</span>
     <span class="n">Segment</span><span class="p">(</span><span class="mi">60</span><span class="p">,</span> <span class="mi">100</span><span class="p">,</span> <span class="n">category</span><span class="o">=</span><span class="s2">"peep_step"</span><span class="p">,</span> <span class="n">parameters</span><span class="o">=</span><span class="p">{</span><span class="s2">"peep"</span><span class="p">:</span> <span class="mi">16</span><span class="p">}),</span>
     <span class="n">Segment</span><span class="p">(</span><span class="mi">110</span><span class="p">,</span> <span class="mi">150</span><span class="p">,</span> <span class="n">category</span><span class="o">=</span><span class="s2">"peep_step"</span><span class="p">,</span> <span class="n">parameters</span><span class="o">=</span><span class="p">{</span><span class="s2">"peep"</span><span class="p">:</span> <span class="mi">14</span><span class="p">}),</span>
 <span class="p">]</span>
 <span class="n">trial</span> <span class="o">=</span> <span class="n">segment_peep_trial</span><span class="p">(</span><span class="n">recording</span><span class="p">,</span> <span class="n">peep_steps</span><span class="o">=</span><span class="n">steps</span><span class="p">)</span>
 </code></pre></div>
-<p>Steps placed by hand replace the automatic ones, and a segment is the selection of
-breaths to analyse: every valid breath entirely inside it is analysed, with no time left
-out after the change of PEEP and no limit of 10 (those rules apply only to the steps found
-from the pressure). With a pressure curve, a warning says when a step analyses breaths
-that the steps found from the pressure would leave out: less than 15 s after the end of
-the PEEP before, or more than 0.5 cmH2O from the PEEP of the step (e.g. a segment that
-crosses a change; the PEEP of a step of 1-2 breaths is its typed level plus the offset common to
-the steps). A breath cut by the edge of the segment, or with a
-quality flag, is left out: draw the segment a little wider than the breaths chosen. An
-inspiratory hold is looked for only inside the segment: include its breath, or type the
-plateau or the driving pressure.
-When the pressure curve is missing or not reliable, the plateau read on the ventilator
-can be typed with the step, <code>parameters={"peep": 16, "plateau": 28}</code>, or directly the
-driving pressure, <code>parameters={"peep": 16, "driving_pressure": 12}</code> (e.g. in pressure
-control, where it is set), and so can the tidal volume,
-<code>parameters={"peep": 16, "tidal_volume": 450}</code>. A typed value is used before the curve
-(section 3); None is not typed. When there is a pressure signal, a typed PEEP more than
-1 cmH2O from the measured one gives a warning. Parameters are in <code>SegmentationConfig</code>.</p>
+<p>Steps placed by hand replace the automatic ones. Every valid breath entirely inside a
+segment is analysed, with no time left out after the change and no limit of 10: draw the
+segment a little wider than the breaths chosen. With a pressure curve, a warning says when
+a step analyses breaths that the automatic steps would leave out (less than 15 s after the
+change, or a PEEP more than 0.5 cmH2O from that of the step).</p>
+<p>When the pressure curve is missing or not reliable, type with the step the plateau or the
+driving pressure read on the ventilator, and the tidal volume: <code>{"peep": 16, "plateau": 28}</code>,
+<code>{"peep": 16, "driving_pressure": 12}</code> (e.g. in pressure control, where it is set),
+<code>{"peep": 16, "tidal_volume": 450}</code>. A typed value is used before the curve. An inspiratory
+hold counts only if its breath is inside the segment.</p>
 <h2 id="2-steps">2. Steps<a class="headerlink" href="#2-steps" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -1607,12 +1611,12 @@ control, where it is set), and so can the tidal volume,
 </tr>
 <tr>
 <td>2</td>
-<td>Steps: a new step when 3 breaths in a row are more than 1 cmH2O (half of the step of the protocol) from the current level and within 1 cmH2O of each other; level = median PEEP. Excluded breaths (maneuvers) do not count: they take the PEEP of the next breath</td>
+<td>Steps: a new step when 3 breaths in a row are more than 1 cmH2O (half the step of the protocol) from the current level and within 1 cmH2O of each other; level = median PEEP. Excluded breaths (maneuvers) take the PEEP of the next breath</td>
 <td><code>peep_steps</code></td>
 </tr>
 <tr>
 <td>3</td>
-<td>Breaths analysed: the first 15 s after each change are left out, counted from the first breath of the step measured at its PEEP and away from the PEEP of the step before (excluded or not, its PEEP is read), after the last excluded breath still at the PEEP before (without exclusions, the first breath of the step); then the last valid breaths whose PEEP is within 0.5 cmH2O of the step level (a breath without a PEEP reading is not analysed), up to 10; fewer than 5 give a warning</td>
+<td>Breaths analysed: the first 15 s after the change of PEEP are left out, then the last valid breaths whose PEEP is within 0.5 cmH2O of the step, up to 10 (fewer than 5 give a warning)</td>
 <td><code>peep_steps</code></td>
 </tr>
 <tr>
@@ -1622,20 +1626,12 @@ control, where it is set), and so can the tidal volume,
 </tr>
 </tbody>
 </table>
-<p><strong>Level of the protocol</strong> (<code>peep_set</code>). The PEEP trial follows the protocol, the same for
-every patient, while the measured level is noisy and in cmH2O (10 mbar set on a Dräger
-ventilator is 10.2 cmH2O). Each step gets the nearest PEEP level of the protocol, given
-as <code>SegmentationConfig(peep_levels=(16, 14, 12, 10, 8, 6, 4, 2, 0))</code>, after removing the
-offset common to all steps (in a trial of notebook 06 every step read 0.6 cmH2O above the
-set level, and 1.1 cmH2O at PEEP 0, nearer to 2 than to 0). A step more than
-<code>step_threshold</code> (half of the step of the protocol) from every level gets none, with a
-warning; without the levels of the protocol <code>peep_set</code> is empty. <code>peep_set</code> is the level to compare
-and average steps between patients; <code>peep</code> stays the measured one.</p>
-<p>The event texts typed on the device are not used to cut the steps: in the trials of the
-notebook they were written from 2 s after to 14 s before the change of pressure.</p>
+<p><strong>Level of the protocol</strong> (<code>peep_set</code>). Each step gets the nearest level of the protocol,
+given as <code>SegmentationConfig(peep_levels=(16, 14, 12, 10, 8, 6, 4, 2, 0))</code>, after removing
+the offset common to all steps (10 mbar set on a Dräger ventilator reads 10.2 cmH2O). It is
+the level to compare steps between patients; <code>peep</code> stays the measured one. A step far from
+every level gets none, and a level with no step gives a warning.</p>
 <h2 id="3-driving-pressure-and-tidal-volume-of-each-step">3. Driving pressure and tidal volume of each step<a class="headerlink" href="#3-driving-pressure-and-tidal-volume-of-each-step" title="Permanent link">&para;</a></h2>
-<p>The driving pressure of each step (the input of compliance in layer 3) works with the
-usual protocols. In order, as for the tidal volume:</p>
 <table>
 <thead>
 <tr>
@@ -1647,7 +1643,7 @@ usual protocols. In order, as for the tidal volume:</p>
 <tbody>
 <tr>
 <td>Typed with a step placed by hand</td>
-<td>the plateau typed minus the PEEP typed, or the driving pressure typed (the plateau wins if both are typed, with a warning if they disagree by more than 0.5 cmH2O; a driving pressure not positive is an error)</td>
+<td>the plateau typed minus the PEEP, or the driving pressure typed</td>
 <td><code>"typed"</code></td>
 </tr>
 <tr>
@@ -1657,69 +1653,53 @@ usual protocols. In order, as for the tidal volume:</p>
 </tr>
 <tr>
 <td>Volume control with one inspiratory hold per step</td>
-<td>when fewer than 5 analysed breaths have a plateau: median of every breath of the step with one that is not excluded (a hold, but also breaths of the first 15 s, or a single breath), one is enough; <code>n_driving_pressure</code> says how many</td>
+<td>when fewer than 5 analysed breaths have a plateau: the breaths of the step with a hold (one is enough)</td>
 <td><code>"hold"</code></td>
 </tr>
 <tr>
 <td>Pressure control</td>
-<td>the flat inspiratory pressure is read as plateau, valid if the flow is zero at the end of inspiration</td>
+<td>the flat inspiratory pressure read as plateau, valid if the flow is zero at the end of inspiration</td>
 <td><code>"breaths"</code></td>
 </tr>
 </tbody>
 </table>
-<p>A typed value comes first because it is typed on purpose, usually because the curve is
-missing or not reliable (an offset sensor, a damped line, an end-inspiratory pause too
-short). The curve is still read: <code>driving_pressure_measured</code> is the driving pressure of
-the curve (NaN without one), and a typed value more than 2 cmH2O from it gives a
-warning. <code>peep_measured</code> is the median PEEP of the breaths of the step that are not
-excluded: the measured level of a step placed by hand, close to <code>peep</code> for a step found
-from the pressure. A level of the protocol between the highest and the lowest step found
-that has no step (a step inside an exclusion, or too short to be found) gives a warning.</p>
-<p>The tidal volume of each step turns compliance into mL/cmH2O and EELI changes into
-mL. In order (<code>tidal_volume_source</code>):</p>
+<p>The curve is read also when a value is typed (<code>driving_pressure_measured</code>): a typed value
+more than 2 cmH2O from it gives a warning.</p>
 <table>
 <thead>
 <tr>
 <th>Source</th>
-<th>How</th>
+<th>Tidal volume of the step</th>
 <th><code>tidal_volume_source</code></th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>Typed for each step</td>
-<td>in the segment of a step placed by hand, or <code>segment_peep_trial(recording, tidal_volumes=[450, 460, None, ...])</code>, one per step in time order (e.g. the mean of each step on the case report form)</td>
+<td>in the segment of a step placed by hand, or <code>segment_peep_trial(..., tidal_volumes=[450, 460, None, ...])</code> in time order</td>
 <td><code>"typed"</code></td>
 </tr>
 <tr>
 <td>Typed for the recording</td>
-<td><code>RecordingContext(tidal_volume_ml=450)</code>: the volume set in volume control, only when it is the same in every step (in pressure control it changes with PEEP: type it per step)</td>
+<td><code>RecordingContext(tidal_volume_ml=450)</code>, when it is the same in every step (not in pressure control)</td>
 <td><code>"typed_recording"</code></td>
 </tr>
 <tr>
 <td>Measured</td>
-<td>median of the analysed breaths, from the volume or flow curve of the ventilator (layer 2)</td>
+<td>median of the analysed breaths, from the volume or flow curve</td>
 <td><code>"breaths"</code></td>
 </tr>
 </tbody>
 </table>
-<p>Without any of them the tidal volume is missing and compliance stays in EIT units. A
-typed volume outside 100-1500 mL, or more than 15 % from the one measured on the
-analysed breaths of the step, gives a warning: a typing
-error, or one volume typed for a trial in pressure control. How the tidal volume is
-used in layer 3, and the assumptions of each use (compliance of the respiratory
-system, volume of a region, change of EELI in mL), are in <a href="../features/"><code>features.md</code></a>.</p>
+<p>Without a tidal volume, compliance stays in EIT units. A typed volume outside 100-1500 mL,
+or more than 15 % from the measured one, gives a warning.</p>
 <h2 id="4-recordings-with-more-than-one-protocol">4. Recordings with more than one protocol<a class="headerlink" href="#4-recordings-with-more-than-one-protocol" title="Permanent link">&para;</a></h2>
-<p>A recording can contain, for example, a tidal baseline and then a PEEP trial. Each part
-is a <strong>phase</strong> with its own protocol, and the segmentation is limited to the PEEP trial
-phase:</p>
+<p>With a tidal baseline and then a PEEP trial in the same recording, the segmentation is
+limited to the PEEP trial phase; breaths outside it are never analysed (<code>peep_step = -1</code>).
+A part with no analysis (e.g. an airway opening pressure maneuver) is an exclusion.</p>
 <div class="highlight"><pre><span></span><code><span class="n">phase</span> <span class="o">=</span> <span class="n">Segment</span><span class="p">(</span><span class="mi">150</span><span class="p">,</span> <span class="mi">600</span><span class="p">,</span> <span class="n">category</span><span class="o">=</span><span class="s2">"phase"</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"peep_trial"</span><span class="p">)</span>
 <span class="n">trial</span> <span class="o">=</span> <span class="n">segment_peep_trial</span><span class="p">(</span><span class="n">recording</span><span class="p">,</span> <span class="n">phase</span><span class="o">=</span><span class="n">phase</span><span class="p">)</span>
 </code></pre></div>
-<p>Breaths outside the phase (or cut by its edges) have <code>peep_step = -1</code> and are never
-analysed. A part with no planned analysis (for example an airway opening pressure
-maneuver) is simply an exclusion of <code>preprocess()</code>: its breaths are never analysed and do
-not count when the steps are found. Without a phase the whole recording is segmented.</p>
 <h2 id="5-output">5. Output<a class="headerlink" href="#5-output" title="Permanent link">&para;</a></h2>
 <p><code>PeepTrial</code> fields:</p>
 <table>
@@ -1748,7 +1728,7 @@ not count when the steps are found. Without a phase the whole recording is segme
 </tr>
 <tr>
 <td><code>breaths</code></td>
-<td>the breath table of the recording (with <code>peep</code>, <code>plateau</code>, <code>driving_pressure</code>, <code>tidal_volume</code>) plus <code>peep_step</code>, <code>analysed</code></td>
+<td>the breath table of the recording plus <code>peep_step</code>, <code>analysed</code></td>
 </tr>
 <tr>
 <td><code>log</code></td>
@@ -1756,16 +1736,6 @@ not count when the steps are found. Without a phase the whole recording is segme
 </tr>
 </tbody>
 </table>
-<p>Pressures are in cmH2O and volumes in mL for every vendor (<code>preprocess()</code> converts the
-Dräger mbar, 1 mbar = 1.02 cmH2O). The channels they come from are
-<code>recording.pressure_channel</code> and <code>recording.tidal_volume_channel</code>.</p>
-<h2 id="6-limits">6. Limits<a class="headerlink" href="#6-limits" title="Permanent link">&para;</a></h2>
-<ul>
-<li>Real recordings are decremental trials in volume control with an end-inspiratory
-  pause and the Dräger PressurePod; other ventilation modes and pressure sources are
-  tested on synthetic data only.</li>
-</ul>
-<p><em>Research use only - not a medical device.</em></p>
 
 
 
@@ -1841,7 +1811,7 @@ Dräger mbar, 1 mbar = 1.02 cmH2O). The channels they come from are
       <div class="md-copyright">
   
     <div class="md-copyright__highlight">
-      Research use only - not a medical device
+      Copyright 2026 Riccardo Del Signore - Apache License 2.0 - research use only, not a medical device
     </div>
   
   

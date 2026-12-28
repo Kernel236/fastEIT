@@ -16,14 +16,14 @@
         <link rel="prev" href="../api/config/">
       
       
-        <link rel="next" href="../contributing/">
+        <link rel="next" href="../building_blocks/">
       
       
         
       
       
       <link rel="icon" href="../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -55,7 +55,7 @@
     
       <link rel="stylesheet" href="../assets/_mkdocstrings.css">
     
-    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -425,6 +425,8 @@
       
         
       
+        
+      
     
     
     
@@ -597,6 +599,34 @@
     
   
     Export for statistical analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../citing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How to cite
   
 
     
@@ -925,7 +955,7 @@
   <span class="md-ellipsis">
     
   
-    Parsers
+    Reading files
   
 
     
@@ -1152,6 +1182,8 @@
   
     
     
+      
+        
       
         
       
@@ -1433,6 +1465,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../building_blocks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Building blocks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../contributing/" class="md-nav__link">
         
   
@@ -1687,13 +1747,6 @@
 <h1 id="fasteit---extending-the-parsers">fastEIT - Extending the parsers<a class="headerlink" href="#fasteit---extending-the-parsers" title="Permanent link">&para;</a></h1>
 <p>How to add what the parsing layer does not read yet. How a file is recognised and read
 is in <a href="../parsers/">parsers</a>; every step below plugs into that flow.</p>
-<ol>
-<li><a href="#1-add-a-new-dräger-bin-frame-size">Add a new Dräger <code>.bin</code> frame size</a></li>
-<li><a href="#2-add-a-new-parser">Add a new parser</a></li>
-<li><a href="#3-testing-checklist">Testing checklist</a></li>
-<li><a href="#4-where-a-new-device-goes">Where a new device goes</a></li>
-</ol>
-<hr />
 <h2 id="1-add-a-new-dräger-bin-frame-size">1. Add a new Dräger <code>.bin</code> frame size<a class="headerlink" href="#1-add-a-new-dräger-bin-frame-size" title="Permanent link">&para;</a></h2>
 <p>If a new PulmoVista firmware introduces a new frame layout (e.g., 4406
 bytes with 6 additional Medibus fields).</p>
@@ -2010,10 +2063,28 @@ Minimal coverage for a tabular parser:</p>
 </ul>
 <hr />
 <h2 id="4-where-a-new-device-goes">4. Where a new device goes<a class="headerlink" href="#4-where-a-new-device-goes" title="Permanent link">&para;</a></h2>
-<p>Create <code>parsers/&lt;vendor&gt;/</code> like the existing ones (<a href="../parsers/#6-file-layout">file layout</a>):
-one <code>&lt;vendor&gt;_parser.py</code>, one <code>&lt;vendor&gt;_dtypes.py</code>, one <code>__init__.py</code>. Then follow the
-steps of <a href="#2-add-a-new-parser">section 2</a>.</p>
-<p><em>Research use only - not a medical device.</em></p>
+<p>Create <code>parsers/&lt;vendor&gt;/</code> like the existing ones: one <code>&lt;vendor&gt;_parser.py</code>, one
+<code>&lt;vendor&gt;_dtypes.py</code>, one <code>__init__.py</code>. Then follow the steps of
+<a href="#2-add-a-new-parser">section 2</a>. The files of the parsing layer today:</p>
+<div class="highlight"><pre><span></span><code><span class="n">src</span><span class="o">/</span><span class="n">fasteit</span><span class="o">/</span>
+<span class="err">├──</span> <span class="n">models</span><span class="o">/</span>
+<span class="err">│</span>   <span class="err">├──</span> <span class="n">base_data</span><span class="o">.</span><span class="n">py</span>              <span class="n">BaseData</span><span class="p">:</span> <span class="n">fields</span> <span class="n">common</span> <span class="n">to</span> <span class="n">every</span> <span class="n">container</span>
+<span class="err">│</span>   <span class="err">├──</span> <span class="n">reconstructed_data</span><span class="o">.</span><span class="n">py</span>     <span class="n">ReconstructedFrameData</span><span class="p">:</span> <span class="n">images</span>
+<span class="err">│</span>   <span class="err">├──</span> <span class="n">continuous_data</span><span class="o">.</span><span class="n">py</span>        <span class="n">ContinuousSignalData</span><span class="p">:</span> <span class="n">signals</span> <span class="n">only</span>
+<span class="err">│</span>   <span class="err">└──</span> <span class="n">raw_impedance_data</span><span class="o">.</span><span class="n">py</span>     <span class="n">RawImpedanceData</span><span class="p">:</span> <span class="n">raw</span> <span class="n">measurements</span>
+<span class="err">└──</span> <span class="n">parsers</span><span class="o">/</span>
+    <span class="err">├──</span> <span class="n">loader</span><span class="o">.</span><span class="n">py</span>                 <span class="n">load_data</span><span class="p">,</span> <span class="n">load_many</span><span class="p">,</span> <span class="n">load_folder</span><span class="p">,</span> <span class="n">the</span> <span class="n">registry</span>
+    <span class="err">├──</span> <span class="n">detection</span><span class="o">.</span><span class="n">py</span>              <span class="n">detect_vendor_and_format</span><span class="p">:</span> <span class="n">what</span> <span class="n">file</span> <span class="ow">is</span> <span class="n">this</span><span class="err">?</span>
+    <span class="err">├──</span> <span class="n">base</span><span class="o">.</span><span class="n">py</span>                   <span class="n">BaseParser</span><span class="p">:</span> <span class="n">validate</span><span class="p">,</span> <span class="n">parse</span><span class="p">,</span> <span class="n">parse_safe</span>
+    <span class="err">├──</span> <span class="n">bin_formats</span><span class="o">.</span><span class="n">py</span>            <span class="n">the</span> <span class="n">known</span> <span class="o">.</span><span class="n">bin</span> <span class="n">frame</span> <span class="n">layouts</span>
+    <span class="err">├──</span> <span class="n">header_formats</span><span class="o">.</span><span class="n">py</span>         <span class="n">the</span> <span class="n">known</span> <span class="o">.</span><span class="n">eit</span> <span class="n">headers</span>
+    <span class="err">├──</span> <span class="n">errors</span><span class="o">.</span><span class="n">py</span>                 <span class="n">ParserError</span> <span class="ow">and</span> <span class="n">its</span> <span class="n">subclasses</span>
+    <span class="err">├──</span> <span class="n">draeger</span><span class="o">/</span>
+    <span class="err">│</span>   <span class="err">├──</span> <span class="nb">bin</span><span class="o">/</span>                  <span class="n">DragerBinParser</span><span class="p">,</span> <span class="n">frame</span> <span class="n">layouts</span><span class="p">,</span> <span class="n">timestamps</span>
+    <span class="err">│</span>   <span class="err">├──</span> <span class="n">eit</span><span class="o">/</span>                  <span class="n">DragerEitParser</span><span class="p">,</span> <span class="n">header</span> <span class="ow">and</span> <span class="n">calibration</span><span class="p">,</span> <span class="n">GREIT</span> <span class="n">bridge</span>
+    <span class="err">│</span>   <span class="err">└──</span> <span class="n">asc</span><span class="o">/</span>                  <span class="n">DragerAscParser</span>
+    <span class="err">└──</span> <span class="n">timpel</span><span class="o">/</span>                   <span class="n">TimpelTabularParser</span><span class="p">,</span> <span class="n">auxiliary</span> <span class="n">columns</span>
+</code></pre></div>
 
 
 
@@ -2066,13 +2137,13 @@ steps of <a href="#2-add-a-new-parser">section 2</a>.</p>
         
         
           
-          <a href="../contributing/" class="md-footer__link md-footer__link--next" aria-label="Next: Contributing">
+          <a href="../building_blocks/" class="md-footer__link md-footer__link--next" aria-label="Next: Building blocks">
             <div class="md-footer__title">
               <span class="md-footer__direction">
                 Next
               </span>
               <div class="md-ellipsis">
-                Contributing
+                Building blocks
               </div>
             </div>
             <div class="md-footer__button md-icon">
@@ -2089,7 +2160,7 @@ steps of <a href="#2-add-a-new-parser">section 2</a>.</p>
       <div class="md-copyright">
   
     <div class="md-copyright__highlight">
-      Research use only - not a medical device
+      Copyright 2026 Riccardo Del Signore - Apache License 2.0 - research use only, not a medical device
     </div>
   
   

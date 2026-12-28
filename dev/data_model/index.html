@@ -13,7 +13,7 @@
         <link rel="canonical" href="https://kernel236.github.io/fastEIT/latest/data_model/">
       
       
-        <link rel="prev" href="../export/">
+        <link rel="prev" href="../citing/">
       
       
         <link rel="next" href="../parsers/">
@@ -23,7 +23,7 @@
       
       
       <link rel="icon" href="../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -55,7 +55,7 @@
     
       <link rel="stylesheet" href="../assets/_mkdocstrings.css">
     
-    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -425,6 +425,8 @@
       
         
       
+        
+      
     
     
     
@@ -597,6 +599,34 @@
     
   
     Export for statistical analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../citing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How to cite
   
 
     
@@ -797,10 +827,21 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#5-from-a-file-to-the-clinical-indices" class="md-nav__link">
+  <a href="#5-what-the-user-gives" class="md-nav__link">
     <span class="md-ellipsis">
       
-        5. From a file to the clinical indices
+        5. What the user gives
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-from-a-file-to-the-clinical-indices" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. From a file to the clinical indices
       
     </span>
   </a>
@@ -1032,7 +1073,7 @@
   <span class="md-ellipsis">
     
   
-    Parsers
+    Reading files
   
 
     
@@ -1264,6 +1305,8 @@
       
         
       
+        
+      
     
     
     
@@ -1324,6 +1367,34 @@
     
   
     Extend the parsers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../building_blocks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Building blocks
   
 
     
@@ -1471,10 +1542,21 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#5-from-a-file-to-the-clinical-indices" class="md-nav__link">
+  <a href="#5-what-the-user-gives" class="md-nav__link">
     <span class="md-ellipsis">
       
-        5. From a file to the clinical indices
+        5. What the user gives
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-from-a-file-to-the-clinical-indices" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. From a file to the clinical indices
       
     </span>
   </a>
@@ -1509,9 +1591,9 @@
 <h1 id="fasteit---data-model">fastEIT - Data Model<a class="headerlink" href="#fasteit---data-model" title="Permanent link">&para;</a></h1>
 <p>Specifications for all data containers. How a file is recognised and read is in
 <a href="../parsers/">parsers</a>; how to add a format, in <a href="../parsing_layer/">extending the parsers</a>.</p>
-<p>All containers of layer 1 inherit from <code>BaseData</code> (<code>models/base_data.py</code>). The
-objects of the later layers are in <a href="#5-from-a-file-to-the-clinical-indices">section 5</a>.</p>
-<hr />
+<p>All containers of layer 1 inherit from <code>BaseData</code> (<code>models/base_data.py</code>). What the
+user gives to the analysis is in <a href="#5-what-the-user-gives">section 5</a>, the objects of the
+later layers in <a href="#6-from-a-file-to-the-clinical-indices">section 6</a>.</p>
 <h2 id="1-basedata---common-base">1. <code>BaseData</code> - common base<a class="headerlink" href="#1-basedata---common-base" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><span class="n">filename</span>    <span class="nb">str</span>          <span class="n">Source</span> <span class="n">file</span> <span class="n">path</span>
 <span class="n">file_format</span> <span class="nb">str</span>          <span class="s2">"bin"</span> <span class="o">|</span> <span class="s2">"eit"</span> <span class="o">|</span> <span class="s2">"asc"</span> <span class="o">|</span> <span class="s2">"csv"</span> <span class="o">|</span> <span class="s2">"txt"</span>
@@ -1521,7 +1603,6 @@ objects of the later layers are in <a href="#5-from-a-file-to-the-clinical-indic
 <span class="n">n_frames</span>    <span class="nb">int</span>          <span class="n">Set</span> <span class="n">by</span> <span class="n">subclass</span> <span class="n">__post_init__</span> <span class="o">-</span> <span class="n">never</span> <span class="n">passed</span> <span class="n">by</span> <span class="n">caller</span>
 <span class="n">duration</span>    <span class="nb">float</span>        <span class="n">n_frames</span> <span class="o">/</span> <span class="n">fs</span>  <span class="p">(</span><span class="mf">0.0</span> <span class="k">if</span> <span class="n">fs</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">)</span>
 </code></pre></div>
-<hr />
 <h2 id="2-reconstructedframedata">2. <code>ReconstructedFrameData</code><a class="headerlink" href="#2-reconstructedframedata" title="Permanent link">&para;</a></h2>
 <p><strong>File:</strong> <code>models/reconstructed_data.py</code>
 <strong>Produced by:</strong> <code>DragerBinParser</code> (<code>.bin</code>), <code>TimpelTabularParser</code> (<code>.csv/.txt/.asc</code>)</p>
@@ -1580,13 +1661,12 @@ values included. On the parsed file, <code>fasteit.preprocessing.pipeline</code>
 <td>fraction of day (× 86400 for seconds)</td>
 </tr>
 <tr>
-<td>Timpel <code>.csv</code></td>
+<td>Timpel <code>.csv</code>, <code>.txt</code>, <code>.asc</code></td>
 <td>synthetic: <code>(frame_index + first_frame) / 50.0</code></td>
 <td>seconds from start</td>
 </tr>
 </tbody>
 </table>
-<hr />
 <h2 id="3-continuoussignaldata">3. <code>ContinuousSignalData</code><a class="headerlink" href="#3-continuoussignaldata" title="Permanent link">&para;</a></h2>
 <p><strong>File:</strong> <code>models/continuous_data.py</code>
 <strong>Produced by:</strong> <code>DragerAscParser</code> (<code>.asc</code>)</p>
@@ -1597,7 +1677,6 @@ values included. On the parsed file, <code>fasteit.preprocessing.pipeline</code>
                          <span class="o">+</span> <span class="n">Medibus</span> <span class="n">channels</span> <span class="n">when</span> <span class="n">ventilator</span> <span class="ow">is</span> <span class="n">connected</span> <span class="n">via</span> <span class="n">Medibus</span>
 </code></pre></div>
 <p><code>n_frames</code> = <code>len(table)</code>. <code>duration</code> = <code>n_frames / fs</code>.</p>
-<hr />
 <h2 id="4-rawimpedancedata">4. <code>RawImpedanceData</code><a class="headerlink" href="#4-rawimpedancedata" title="Permanent link">&para;</a></h2>
 <p><strong>File:</strong> <code>models/raw_impedance_data.py</code>
 <strong>Produced by:</strong> <code>DragerEitParser</code> (<code>.eit</code>)</p>
@@ -1626,23 +1705,57 @@ values included. On the parsed file, <code>fasteit.preprocessing.pipeline</code>
 requires optional <code>pyeit</code> dependency) or any external reconstruction library.
 For <code>.bin</code> and Timpel <code>.csv</code> files, fastEIT ingests vendor-reconstructed images
 and does not re-reconstruct them.</p>
-<hr />
-<h2 id="5-from-a-file-to-the-clinical-indices">5. From a file to the clinical indices<a class="headerlink" href="#5-from-a-file-to-the-clinical-indices" title="Permanent link">&para;</a></h2>
-<p>Each layer returns one object that holds the object of the layer before it, so the last
-one holds everything:</p>
-<div class="highlight"><pre><span></span><code><span class="n">Dräger</span> <span class="o">.</span><span class="n">bin</span><span class="p">,</span> <span class="n">Timpel</span> <span class="o">.</span><span class="n">csv</span> <span class="o">/</span> <span class="o">.</span><span class="n">txt</span> <span class="o">/</span> <span class="o">.</span><span class="n">asc</span>
- <span class="err">└─</span> <span class="n">load_data</span><span class="p">()</span> <span class="err">───────────►</span> <span class="n">ReconstructedFrameData</span>   <span class="n">layer</span> <span class="mi">1</span><span class="p">:</span> <span class="n">the</span> <span class="n">file</span> <span class="k">as</span> <span class="n">it</span> <span class="ow">is</span> <span class="p">(</span><span class="mi">32</span><span class="n">x32</span> <span class="n">images</span><span class="p">)</span>
-     <span class="err">└─</span> <span class="n">preprocess</span><span class="p">()</span> <span class="err">──────►</span> <span class="n">EITRecording</span>             <span class="n">layer</span> <span class="mi">2</span><span class="p">:</span> <span class="n">the</span> <span class="n">measured</span> <span class="n">breaths</span>
-          <span class="err">├─</span> <span class="n">tidal_features</span><span class="p">()</span> <span class="err">───────►</span> <span class="n">TidalFeatures</span>       <span class="n">layer</span> <span class="mi">3</span><span class="p">:</span> <span class="n">indices</span>
-          <span class="err">└─</span> <span class="n">segment_peep_trial</span><span class="p">()</span> <span class="err">───►</span> <span class="n">PeepTrial</span>           <span class="n">layer</span> <span class="mi">2</span><span class="n">b</span><span class="p">:</span> <span class="n">PEEP</span> <span class="n">steps</span>
-               <span class="err">└─</span> <span class="n">peep_trial_features</span><span class="p">()</span> <span class="err">►</span> <span class="n">PeepTrialFeatures</span>  <span class="n">layer</span> <span class="mi">3</span><span class="p">:</span> <span class="n">indices</span>
-                    <span class="err">└─</span> <span class="n">recording_tables</span><span class="p">()</span> <span class="err">►</span> <span class="n">tables</span><span class="p">,</span> <span class="n">CSV</span>        <span class="n">layer</span> <span class="mi">4</span><span class="p">:</span> <span class="n">export</span>
+<h2 id="5-what-the-user-gives">5. What the user gives<a class="headerlink" href="#5-what-the-user-gives" title="Permanent link">&para;</a></h2>
+<p><strong><code>Segment</code></strong>: a time interval in seconds from the start of the recording.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>start</code>, <code>end</code></td>
+<td>the interval, in seconds</td>
+</tr>
+<tr>
+<td><code>category</code></td>
+<td><code>"exclusion"</code> (the default), <code>"phase"</code> or <code>"peep_step"</code></td>
+</tr>
+<tr>
+<td><code>label</code></td>
+<td>for a phase its protocol (<code>"tidal"</code>, <code>"peep_trial"</code>); for an exclusion the reason (<code>"movement"</code>)</td>
+</tr>
+<tr>
+<td><code>parameters</code></td>
+<td>for a PEEP step placed by hand: <code>peep</code> (cmH2O) and, if read on the ventilator, <code>plateau</code> or <code>driving_pressure</code> (cmH2O) and <code>tidal_volume</code> (mL)</td>
+</tr>
+<tr>
+<td><code>source</code></td>
+<td><code>"manual"</code> (the default), <code>"device"</code> for the exclusions found in the file, <code>"auto"</code> for what fastEIT finds</td>
+</tr>
+</tbody>
+</table>
+<div class="highlight"><pre><span></span><code><span class="n">Segment</span><span class="p">(</span><span class="mi">285</span><span class="p">,</span> <span class="mi">300</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"movement"</span><span class="p">)</span>                          <span class="c1"># an exclusion</span>
+<span class="n">Segment</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">290</span><span class="p">,</span> <span class="s2">"phase"</span><span class="p">,</span> <span class="s2">"tidal"</span><span class="p">)</span>                            <span class="c1"># a phase</span>
+<span class="n">Segment</span><span class="p">(</span><span class="mi">60</span><span class="p">,</span> <span class="mi">100</span><span class="p">,</span> <span class="s2">"peep_step"</span><span class="p">,</span> <span class="n">parameters</span><span class="o">=</span><span class="p">{</span><span class="s2">"peep"</span><span class="p">:</span> <span class="mi">16</span><span class="p">})</span>       <span class="c1"># a PEEP step placed by hand</span>
 </code></pre></div>
-<p>The pipeline starts from reconstructed images. A Dräger <code>.eit</code> file holds the raw
-measurements (<code>RawImpedanceData</code>, 208 transimpedances per frame) and needs a
-reconstruction first; a Dräger <code>.asc</code> export holds signals only (<code>ContinuousSignalData</code>)
-and has no images (<a href="../parsers/">parsers</a>).</p>
-<p>Each value is stored once, in the table of the layer that produces it; tables are joined
+<p>How to choose them: <a href="../guide/segments/">cut a recording</a>.</p>
+<p><strong><code>RecordingContext</code></strong>: what the file does not say. <code>patient_id</code> and <code>label</code> (the
+recording for that patient, e.g. a time point) key the exported tables; <code>position</code>,
+<code>protocol</code> (<code>"tidal"</code> or <code>"peep_trial"</code>), <code>interface</code> and <code>notes</code> are kept with the
+results; <code>tidal_volume_ml</code> is the tidal volume of the whole recording, when it is known
+(e.g. set in volume control), and is used before the one measured on the curves.</p>
+<p><strong>Configs</strong>: the choices of an analysis, each with its source in the
+<a href="../api/config/">API reference</a>: <code>PreprocessingConfig</code> (heart rate, quality flags, lung
+mask threshold, exclusion margin), <code>SegmentationConfig</code> (the PEEP levels of the protocol,
+the step threshold, the breaths analysed in each step), <code>AnalysisConfig</code> (the two PEEP
+levels of R/I).</p>
+<h2 id="6-from-a-file-to-the-clinical-indices">6. From a file to the clinical indices<a class="headerlink" href="#6-from-a-file-to-the-clinical-indices" title="Permanent link">&para;</a></h2>
+<p>Each layer returns one object that holds the object of the layer before it, so the last
+one holds everything (the chain of the layers is on the <a href="../">home page</a>).
+Each value is stored once, in the table of the layer that produces it; tables are joined
 on <code>breath_id</code>, <code>step</code> (with <code>peep</code>) and <code>region</code>.</p>
 <table>
 <thead>
@@ -1706,7 +1819,7 @@ on <code>breath_id</code>, <code>step</code> (with <code>peep</code>) and <code>
 <tr>
 <td><code>PeepTrialFeatures.step_regions</code></td>
 <td>step and region</td>
-<td>the regional values of each step</td>
+<td>the regional values of each step, Costa collapse and overdistension as % of the region</td>
 </tr>
 <tr>
 <td><code>TidalFeatures.summary</code></td>
@@ -1716,7 +1829,7 @@ on <code>breath_id</code>, <code>step</code> (with <code>peep</code>) and <code>
 <tr>
 <td><code>PeepTrialFeatures.summary</code></td>
 <td>region and feature</td>
-<td>crossing PEEP, best PEEP, R/I steps (global), R/I and recruited volume (global and by region)</td>
+<td>crossing PEEP, best PEEP, R/I steps (global), R/I and recruited volume (global and by region), weight of each region in Costa</td>
 </tr>
 <tr>
 <td><code>PeepTrialFeatures.config</code></td>
@@ -1763,7 +1876,7 @@ by patient, recording and phase (<a href="../export/"><code>export.md</code></a>
       <nav class="md-footer__inner md-grid" aria-label="Footer" >
         
           
-          <a href="../export/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Export for statistical analysis">
+          <a href="../citing/" class="md-footer__link md-footer__link--prev" aria-label="Previous: How to cite">
             <div class="md-footer__button md-icon">
               
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
@@ -1773,7 +1886,7 @@ by patient, recording and phase (<a href="../export/"><code>export.md</code></a>
                 Previous
               </span>
               <div class="md-ellipsis">
-                Export for statistical analysis
+                How to cite
               </div>
             </div>
           </a>
@@ -1803,7 +1916,7 @@ by patient, recording and phase (<a href="../export/"><code>export.md</code></a>
       <div class="md-copyright">
   
     <div class="md-copyright__highlight">
-      Research use only - not a medical device
+      Copyright 2026 Riccardo Del Signore - Apache License 2.0 - research use only, not a medical device
     </div>
   
   

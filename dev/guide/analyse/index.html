@@ -23,7 +23,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -55,7 +55,7 @@
     
       <link rel="stylesheet" href="../../assets/_mkdocstrings.css">
     
-    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -427,6 +427,8 @@
       
         
       
+        
+      
     
     
     
@@ -704,6 +706,34 @@
     
   
     Export for statistical analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../citing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How to cite
   
 
     
@@ -1032,7 +1062,7 @@
   <span class="md-ellipsis">
     
   
-    Parsers
+    Reading files
   
 
     
@@ -1264,6 +1294,8 @@
       
         
       
+        
+      
     
     
     
@@ -1324,6 +1356,34 @@
     
   
     Extend the parsers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../building_blocks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Building blocks
   
 
     
@@ -1507,16 +1567,6 @@
 
 
 <h1 id="analyse-a-recording">Analyse a recording<a class="headerlink" href="#analyse-a-recording" title="Permanent link">&para;</a></h1>
-<p>One recording, from the file to the tables, with the functions of each step called one
-after the other. Every value is in the objects and in the exported tables; nothing has
-to be computed by hand.</p>
-<ol>
-<li><a href="#1-a-tidal-recording">A tidal recording</a></li>
-<li><a href="#2-a-peep-trial">A PEEP trial</a></li>
-<li><a href="#3-a-recording-with-two-parts">A recording with two parts</a></li>
-<li><a href="#4-check-the-result">Check the result</a></li>
-<li><a href="#5-save-the-tables">Save the tables</a></li>
-</ol>
 <h2 id="1-a-tidal-recording">1. A tidal recording<a class="headerlink" href="#1-a-tidal-recording" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">fasteit.config</span><span class="w"> </span><span class="kn">import</span> <span class="n">PreprocessingConfig</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">fasteit.features</span><span class="w"> </span><span class="kn">import</span> <span class="n">tidal_features</span>
@@ -1541,15 +1591,15 @@ to be computed by hand.</p>
 </thead>
 <tbody>
 <tr>
-<td>breaths found, with times, quality flags, PEEP, plateau, driving pressure, tidal volume</td>
+<td>the breaths: times, quality flags, PEEP, plateau, driving pressure, tidal volume</td>
 <td><code>recording.breaths</code></td>
 </tr>
 <tr>
-<td>EELI, TIV, GI, centre of ventilation, compliance of each breath</td>
+<td>EELI, TIV, GI, centre of ventilation and compliance of each breath</td>
 <td><code>tidal.breaths</code></td>
 </tr>
 <tr>
-<td>the same by region: ventral, dorsal, right, left (the objects also hold layers and quadrants; the exported tables have the four halves only)</td>
+<td>the same for the ventral, dorsal, right and left halves</td>
 <td><code>tidal.regions</code></td>
 </tr>
 <tr>
@@ -1557,14 +1607,13 @@ to be computed by hand.</p>
 <td><code>tidal.summary</code></td>
 </tr>
 <tr>
-<td>what each step did: checks passed (<code>OK:</code>), facts, warnings (<code>WARNING:</code>)</td>
+<td>what each step did, with its warnings</td>
 <td><code>recording.log</code>, <code>tidal.log</code></td>
 </tr>
 </tbody>
 </table>
-<p><strong>Optional inputs.</strong> Without <code>heart_rate_bpm</code> the cardiac component is not removed (a
-0.1 s moving average only). Without a tidal volume (typed, or measured on the ventilator
-curves) the values in mL stay empty and compliance is in EIT units only.</p>
+<p><strong>Heart rate.</strong> With <code>heart_rate_bpm</code> the MDN filter removes the cardiac component. Without
+it the signal is only smoothed (0.1 s moving average) and the cardiac component stays.</p>
 <h2 id="2-a-peep-trial">2. A PEEP trial<a class="headerlink" href="#2-a-peep-trial" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">fasteit.config</span><span class="w"> </span><span class="kn">import</span> <span class="n">AnalysisConfig</span><span class="p">,</span> <span class="n">SegmentationConfig</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">fasteit.features</span><span class="w"> </span><span class="kn">import</span> <span class="n">peep_trial_features</span>
@@ -1595,36 +1644,30 @@ curves) the values in mL stay empty and compliance is in EIT units only.</p>
 </thead>
 <tbody>
 <tr>
-<td>PEEP steps: measured level, level of the protocol (<code>peep_set</code>), breaths analysed, driving pressure, tidal volume</td>
+<td>the PEEP steps: measured level, level of the protocol (<code>peep_set</code>), breaths analysed, driving pressure, tidal volume</td>
 <td><code>trial.steps</code></td>
 </tr>
 <tr>
-<td>breaths with their step and whether they were analysed</td>
+<td>the breaths, with their step and whether they were analysed</td>
 <td><code>trial.breaths</code></td>
 </tr>
 <tr>
-<td>each step: compliance and % of the best, Costa collapse and overdistension, changes between steps</td>
+<td>each step: compliance, Costa collapse and overdistension, changes between steps</td>
 <td><code>trial_features.steps</code></td>
 </tr>
 <tr>
-<td>crossing PEEP, best PEEP, recruitment-to-inflation ratio (global and by region; only with the two levels of <code>AnalysisConfig</code>)</td>
+<td>crossing PEEP, best PEEP, recruitment-to-inflation ratio (R/I)</td>
 <td><code>trial_features.summary</code></td>
 </tr>
 </tbody>
 </table>
-<p>The steps are found on the airway pressure. Without a pressure signal, or to choose the
-breaths yourself, place the steps by hand (<a href="../segments/">cut a recording</a>). With the
-levels of the protocol (<code>peep_levels</code>), each step also gets the level of the protocol
-(<code>peep_set</code>), and crossing PEEP and best PEEP are given on those levels when every step
-matches one; otherwise they are given on the PEEP of the steps (measured, or typed with
-the steps placed by hand), and the log says which. Without <code>peep_levels</code>, <code>peep_set</code> is
-empty and the PEEP of the steps is used. The recruitment-to-inflation ratio needs both:
-it is computed between the steps at the two levels of <code>AnalysisConfig</code>, which must be
-levels of the protocol (no R/I without them).</p>
+<p>The steps are found on the airway pressure. Without it, or to choose the breaths yourself,
+place them by hand (<a href="../segments/">cut a recording</a>). <code>peep_levels</code> gives each step its
+level of the protocol, so that patients can be compared. R/I is computed between the two
+levels of <code>AnalysisConfig</code>, which must be levels of the protocol.</p>
 <h2 id="3-a-recording-with-two-parts">3. A recording with two parts<a class="headerlink" href="#3-a-recording-with-two-parts" title="Permanent link">&para;</a></h2>
-<p>A baseline at one PEEP and a PEEP trial in the same file: preprocess the whole file once
-(same filters, same lung mask), then analyse each part. Times are in seconds from the
-start of the file; <a href="../segments/">cut a recording</a> shows how to find them.</p>
+<p>A baseline and a PEEP trial in the same file: preprocess the whole file once, then analyse
+each part. Times are in seconds from the start of the file (<a href="../segments/">cut a recording</a>).</p>
 <div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">fasteit.config</span><span class="w"> </span><span class="kn">import</span> <span class="n">AnalysisConfig</span><span class="p">,</span> <span class="n">SegmentationConfig</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">fasteit.features</span><span class="w"> </span><span class="kn">import</span> <span class="n">peep_trial_features</span><span class="p">,</span> <span class="n">tidal_features</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">fasteit.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">RecordingContext</span><span class="p">,</span> <span class="n">Segment</span>
@@ -1645,21 +1688,18 @@ start of the file; <a href="../segments/">cut a recording</a> shows how to find 
 <span class="p">)</span>
 <span class="n">trial_features</span> <span class="o">=</span> <span class="n">peep_trial_features</span><span class="p">(</span><span class="n">trial</span><span class="p">,</span> <span class="n">AnalysisConfig</span><span class="p">(</span><span class="n">ri_peep_high</span><span class="o">=</span><span class="mi">14</span><span class="p">,</span> <span class="n">ri_peep_low</span><span class="o">=</span><span class="mi">4</span><span class="p">))</span>
 </code></pre></div>
-<p>Each part is an analysis of its own. A breath belongs to a part when it starts and ends
-inside it. In the exported tables the parts are told apart by the name of the phase
-(section 5). The exclusion is widened by 0.5 s on each side: see
-<a href="../segments/#rules">cut a recording</a>.</p>
+<p>A breath belongs to a part when it starts and ends inside it. In the tables the parts are
+told apart by the name of the phase.</p>
 <h2 id="4-check-the-result">4. Check the result<a class="headerlink" href="#4-check-the-result" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">fasteit.plotting</span><span class="w"> </span><span class="kn">import</span> <span class="n">plot_breaths</span>
 
 <span class="n">plot_breaths</span><span class="p">(</span><span class="n">tidal</span><span class="p">)</span>           <span class="c1"># section 1: breaths used, flagged, excluded; lung mask</span>
 <span class="n">plot_breaths</span><span class="p">(</span><span class="n">trial</span><span class="p">)</span>           <span class="c1"># section 2: the same, with the steps and their level</span>
 </code></pre></div>
-<p>Look at the figure before trusting the numbers: if a stretch of unstable breaths was
-analysed, exclude it and preprocess again (<a href="../../review/">review figures</a>). Then read the
-logs (<code>recording.log</code>, <code>trial.log</code>, <code>features.log</code>): a recording with all it needs and no
-problem has only checks (<code>OK:</code>) and facts; each <code>WARNING:</code> says what is missing or wrong
-and what it changes.</p>
+<p>Look at the figure before trusting the numbers: if unstable breaths were analysed, exclude
+them and preprocess again (<a href="../../review/">review figures</a>). Then read the logs
+(<code>recording.log</code>, <code>trial.log</code>, <code>features.log</code>): each <code>WARNING:</code> says what is missing or
+wrong and what it changes.</p>
 <h2 id="5-save-the-tables">5. Save the tables<a class="headerlink" href="#5-save-the-tables" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">fasteit.export</span><span class="w"> </span><span class="kn">import</span> <span class="n">combine_tables</span><span class="p">,</span> <span class="n">recording_tables</span><span class="p">,</span> <span class="n">write_csv</span>
 
@@ -1669,14 +1709,10 @@ and what it changes.</p>
     <span class="n">recording_tables</span><span class="p">(</span><span class="n">baseline</span><span class="p">,</span> <span class="n">phase</span><span class="o">=</span><span class="s2">"baseline"</span><span class="p">),</span>
     <span class="n">recording_tables</span><span class="p">(</span><span class="n">trial_features</span><span class="p">,</span> <span class="n">phase</span><span class="o">=</span><span class="s2">"trial"</span><span class="p">),</span>
 <span class="p">])</span>
-<span class="n">write_csv</span><span class="p">(</span><span class="n">tables</span><span class="p">,</span> <span class="s2">"results/study/"</span><span class="p">)</span>
+<span class="n">write_csv</span><span class="p">(</span><span class="n">tables</span><span class="p">,</span> <span class="s2">"results/P02_T0/"</span><span class="p">)</span>
 </code></pre></div>
 <p>Every row starts with <code>patient_id</code>, <code>label</code> and <code>phase</code>, so the tables of many recordings
-can be put together and joined with the clinical data (<a href="../../export/">export</a>). Only
-Dräger <code>.bin</code> and Timpel files can be analysed; <code>.eit</code> and <code>.asc</code> are read but not
-analysed (<a href="../../getting_started/#supported-files">supported files</a>).</p>
-<p>How each step works: <a href="../../preprocessing/">preprocessing</a>,
-<a href="../../segmentation/">segmentation</a>, <a href="../../features/">clinical indices</a>.</p>
+can be put together and joined with the clinical data (<a href="../../export/">export</a>).</p>
 
 
 
@@ -1752,7 +1788,7 @@ analysed (<a href="../../getting_started/#supported-files">supported files</a>).
       <div class="md-copyright">
   
     <div class="md-copyright__highlight">
-      Research use only - not a medical device
+      Copyright 2026 Riccardo Del Signore - Apache License 2.0 - research use only, not a medical device
     </div>
   
   
